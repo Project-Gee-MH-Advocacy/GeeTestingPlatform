@@ -10,7 +10,7 @@ export NODE_PATH="$suite/node_modules${NODE_PATH:+:$NODE_PATH}"
 
 if [[ ! -f outputs/tests/gee_contract/test_nova_raw.py || ! -f outputs/tests/public_resources.py ||
       ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
-      ! -f outputs/AWS/gee-com/build.py || ! -f outputs/AWS/dev/requirements.txt ]]; then
+      ! -f outputs/AWS/gee-com/build.py || ! -f outputs/AWS/gee-com/oracle-test.cjs || ! -f outputs/AWS/dev/requirements.txt ]]; then
   echo "Missing private release inputs. Use a complete current checkout containing outputs/." >&2
   exit 1
 fi
@@ -62,6 +62,7 @@ cfn-lint -r ca-central-1 -t "$out/gee-answer.json"
 python outputs/AWS/gee-com/test.py
 python outputs/AWS/gee-com/build.py "$out/gee-com.html"
 node outputs/AWS/gee-com/check.cjs "$out/gee-com.html"
+node outputs/AWS/gee-com/oracle-test.cjs "$out/gee-com.html"
 node outputs/AWS/gee-com/ai/browser.cjs "$out/gee-com.html"
 
 echo 'Checking routes, anonymous counters, authentication and templates'
