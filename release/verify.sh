@@ -9,7 +9,8 @@ export GEE_SOURCE_ROOT="$PWD"
 export NODE_PATH="$suite/node_modules${NODE_PATH:+:$NODE_PATH}"
 
 if [[ ! -f outputs/AWS/gee-com/ai/TestAi.java || ! -f outputs/tests/public_resources.py ||
-      ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
+      ! -f outputs/AWS/dev/templates.sh || ! -f outputs/AWS/dev/bundle.sh ||
+      ! -f outputs/tests/gee_contract/contract.sh || ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
       ! -f outputs/AWS/gee-com/build.sh || ! -f outputs/AWS/gee-com/oracle-test.cjs || ! -f outputs/AWS/dev/requirements.txt ]]; then
   echo "Missing private release inputs. Use a complete current checkout containing outputs/." >&2
   exit 1
@@ -48,14 +49,15 @@ python "$suite/services/run.py"
 
 echo 'Checking the 132 chat cases and 420 guided conversations'
 GEE_REPORT="$out/gee-contract-results.json" node outputs/tests/gee_contract/run.cjs --shared-dev
-python outputs/tests/test_gateway.py
-GUIDE_REPORT="$out/gee-guidance-results.json" python outputs/AWS/dev/gateway.py
+bash outputs/tests/gee_contract/contract.sh unit
+GUIDE_REPORT="$out/gee-guidance-results.json" bash outputs/tests/gee_contract/contract.sh gateway
 
 echo 'Building and testing the patient site and simulated answers'
 node --check outputs/app.js
 node --check outputs/AWS/gee-com/site.js
 cfn-lint -r ca-central-1 -t outputs/AWS/gee-com/Site.yml
 bash outputs/AWS/gee-com/build.sh answer "$tmp/answers"
+(cd "$tmp/answers" && if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi)
 cp "$tmp/answers/gee-answer.json" "$out/"
 cfn-lint -r ca-central-1 -t "$out/gee-answer.json"
 python outputs/AWS/gee-com/test.py
@@ -90,7 +92,7 @@ python outputs/tests/test_advocacy.py
 node outputs/tests/advocacy.cjs
 node --check outputs/AWS/dev/chat/capture.js
 python outputs/tests/dev_mail.py
-python outputs/AWS/dev/operations.py project-g-synthetic-dev-Records-Test "$tmp/operations.json"
+bash outputs/AWS/dev/templates.sh operations project-g-synthetic-dev-Records-Test "$tmp/operations.json"
 cfn-lint -r ca-central-1 -t "$tmp/operations.json"
 python outputs/tests/processing.py
 node outputs/tests/flows.cjs
@@ -108,7 +110,7 @@ python outputs/tests/public_resources.py "$tmp/public-preview" "$out/gee-com.htm
 bash outputs/AWS/prod/gateway/monitor.sh "$tmp/public-preview"
 bash outputs/AWS/prod/gateway/monitor.sh --stack > "$out/public-monitor.json"
 cfn-lint -r ca-central-1 -t "$out/public-monitor.json"
-python outputs/AWS/dev/bundle.py "$tmp/bundle" "$out/workers.zip"
+bash outputs/AWS/dev/bundle.sh "$tmp/bundle" "$out/workers.zip"
 test -s "$out/workers.zip"
 
 # Copy only the nine expected files after all checks succeed. No screenshots, logs or workspace.
