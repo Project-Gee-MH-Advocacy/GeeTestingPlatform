@@ -1,0 +1,49 @@
+name: Verify source finder integration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: GeeTestingPlatform
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Project-Gee-MH-Advocacy/GeeAgentTelemetry
+          ref: 0e94a1b21cd1c87d4fbc7c458cb235e25206f51d
+          path: GeeAgentTelemetry
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Project-Gee-MH-Advocacy/GeeFrontendWebApplication
+          ref: b62d476ac0c772201b4473d4e49460bf8bc56829
+          path: GeeFrontendWebApplication
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting
+          ref: 9a007399cb711281e7afc2cf555cac8387f5834a
+          path: GeeHorizontalPromptAndRouting
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Project-Gee-MH-Advocacy/GeePrivacySafeguards
+          ref: 8fd0738d40212f6768c641a0e3c85fcb3f57c641
+          path: GeePrivacySafeguards
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify source finder integration
+        working-directory: GeeTestingPlatform
+        run: bash modules/check.sh
