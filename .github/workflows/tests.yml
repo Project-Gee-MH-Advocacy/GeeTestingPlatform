@@ -90,8 +90,7 @@ jobs:
             exit 1
           fi
           grep -F 'Missing private release inputs' "$RUNNER_TEMP/preflight.log"
-      - name: Use JDK 21 for the agent contract
-        if: matrix.suite == 'agent'
+      - name: Use JDK 21 for contributor checks
         run: |
           echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"

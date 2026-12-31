@@ -12,7 +12,7 @@ done
 cd "$(dirname "$0")"
 compiler=$(javac -version 2>&1)
 printf '%s\n' "$compiler"
-[[ "$compiler" == "javac 21."* ]] || { echo 'Use JDK 21' >&2; exit 1; }
+[[ "$compiler" == "javac 21" || "$compiler" == "javac 21."* ]] || { echo 'Use JDK 21' >&2; exit 1; }
 classes=$(mktemp -d "${TMPDIR:-/tmp}/GeeAgentContract.XXXXXXXX")
 trap 'rm -rf -- "$classes"' EXIT
 javac --source 21 --target 21 -encoding UTF-8 -Xlint:all -Werror -d "$classes" \

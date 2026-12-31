@@ -39,9 +39,10 @@ flowchart TD
     B --> D["Compare browser counters"]
     E["Java observation labels"] --> D
     C --> F["Build the source finder"]
-    F --> G["Exercise the page controls"]
+    F --> G["Repeat a click and change topics"]
+    G --> K["Check the interpreter follow-up"]
     D --> H{"All checks passed?"}
-    G --> H
+    K --> H
     H -->|No| I["Inspect the failing boundary"]
     H -->|Yes| J["Review the rendered page"]
 ```
@@ -97,7 +98,7 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 
 ## Paused GitHub workflows
 
-The workflows below are paused, including manual and cross-repository calls. Before resuming, update the monitor job to call the Bash launcher and verify the private caller's release pin. Run the local commands above.
+The workflows below are paused, including manual and cross-repository calls. The private monitor uses the Bash launcher and JDK 21. Verify the caller pins this suite before any future release.
 Both the repository setting and the individual workflows are disabled. A missing run is expected.
 
 | Paused workflow | Local equivalent or purpose |
@@ -124,7 +125,10 @@ A successful local test supplies no evidence of a deployment or a live monitor r
 
 Run `bash agent/test.sh` with JDK 21. The [consumer contract](agent/README.md) checks a synthetic DEV response,
 rejects leaked drafts and tests recovery. This repository tests the contract against deliberately incorrect adapters.
-The private backend reruns the same checks against its packaged Java handler.
+The private backend reruns the same 17 requests against its packaged Java handler. It also checks
+24 cases for `GeeRpcFormat` v1, including version rejection and recovery. Those cases run in the
+[private DEV build](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#java-development-stack).
+A passing public adapter test covers the original scenario contract only.
 
 ## Scope
 

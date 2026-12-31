@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: Project-Gee-MH-Advocacy/GeeFrontendWebApplication
-          ref: 057cde03661640c52d3affc8c3401afa1e9be55a
+          ref: fc54539085090084cbae33c30d3daae369de1312
           path: GeeFrontendWebApplication
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6

@@ -6,6 +6,10 @@ The [Java consumer contract](src/com/projectgee/testing/AgentContract.java) exer
 development handler with a fixed library question. It checks exactly what a caller can see after
 success, withheld evidence, cancellation, interruption and recovery.
 
+The public adapter sends the original scenario-only messages. The private build also exercises
+versioned requests, validates the response envelope and checks legacy compatibility. Keep these counts
+separate when recording results. See the [DEV contract](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#java-development-stack).
+
 ## 1. Run the offline suite
 
 From the repository root, use Bash and JDK 21.
