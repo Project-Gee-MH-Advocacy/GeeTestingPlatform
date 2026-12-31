@@ -16,8 +16,8 @@ async function check(name, fn) {
 
 async function main() {
   await check('gate', require('./gate.cjs'))
-  await check('monitoring', () => execFileSync(process.env.TEST_PYTHON || 'python3',
-    ['-B', 'monitoring.py'], { cwd: __dirname, stdio: 'inherit' }))
+  await check('monitoring', () => execFileSync('bash',
+    ['monitoring.sh'], { cwd: __dirname, stdio: 'inherit' }))
   await check('TLS', require('./tls.cjs'))
   const browser = await chromium.launch()
   try {

@@ -21,7 +21,7 @@ A push, pull request or merge queue entry provides no test result. Include local
 | Source finder controls and module integration | [modules](modules/README.md) | `bash modules/check.sh` with sibling checkouts |
 | Privacy, urgency, clearing or output checks | [tests/contract.cjs](tests/contract.cjs) | `node run.cjs contract` |
 | Follow-ups, interruptions and citations | [tests/guidance.cjs](tests/guidance.cjs) | `node run.cjs guidance` |
-| Report validation and failure handling | [tests/test_gateway.py](tests/test_gateway.py) | `node run.cjs unit` |
+| Report validation and failure handling | [tests/TestGateway.java](tests/TestGateway.java) | `node run.cjs unit` |
 | Access rules, form challenges or saved plans | [journeys](journeys/) | `node run.cjs access forms advocacy` |
 | Browser interaction, consent and citations | [browser](browser/) | `node run.cjs browser` |
 | Service contracts | [services](services/) | `node run.cjs services` |
@@ -35,7 +35,7 @@ When enabled, GitHub reads that list to select suites and install Python, servic
 
 For a new browser case give it a stable ID. Contract cases are unique by mode and ID.
 A shared case runs twice. Guided IDs use the topic, group and position. Append new examples
-to preserve existing IDs. Update the expected counts in the test, [validator](tests/gateway.py),
+to preserve existing IDs. Update the expected counts in the test, [validator](tests/Gateway.java),
 unit tests and README together when extending a suite. Keep the existing coverage and assertions.
 
 ## Fixture boundaries

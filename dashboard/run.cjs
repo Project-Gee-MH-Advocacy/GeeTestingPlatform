@@ -106,8 +106,7 @@ async function check(page, data) {
 }
 
 async function main() {
-  const python = process.env.TEST_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
-  const input = execFileSync(python, ['-B', path.join(__dirname, 'fixture.py')], { encoding: 'utf8' })
+  const input = execFileSync('bash', [path.join(__dirname, '..', 'telemetry', 'run.sh'), 'dashboard'], { encoding: 'utf8' })
   assert.doesNotMatch(input, /fictional-marker/)
   const data = JSON.parse(input)
   const browser = await chromium.launch()

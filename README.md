@@ -48,7 +48,18 @@ flowchart TD
 
 ## Run the 13 contributor suites
 
-Use Node.js 24 with npm, Python 3.12, Bash, JDK 21 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
+Use **JDK 21**, Bash, Node.js 24 with npm and OpenSSL. The gateway, telemetry, dashboard data and monitoring checks run in Java. The separate service contracts still use Python 3.12 with Moto.
+
+Run the offline Java checks without installing a browser or any packages.
+
+~~~bash
+bash agent/test.sh
+bash tests/gateway.sh unit
+bash telemetry/run.sh
+bash beta/monitoring.sh
+~~~
+
+For the complete suite, install the service dependencies and Chromium once.
 
 ```sh
 python3 -m venv .venv
@@ -62,13 +73,13 @@ npm test
 On Linux, use `npx playwright install --with-deps chromium` if you need browser system libraries.
 The service checks use Moto to simulate AWS. Set `TEST_PYTHON` to your interpreter path if needed.
 Installation uses the network. The tests use local files, an in-memory service and a temporary
-loopback server. Allow Python and Node.js to bind to 127.0.0.1 for contract and beta checks.
+loopback server. Allow Java and Node.js to bind to 127.0.0.1 for contract and beta checks.
 
 | Command | What it checks |
 | --- | --- |
 | `npm run test:agent` | [Java consumer contract](agent/README.md) for 17 synthetic requests, malformed responses and recovery |
 | `npm run test:web` | Question routing, search, consent, cancelled requests and corrupted source passages with a simulated browser |
-| `npm run test:unit` | Seven Python tests for scoring, report integrity, missing results and output restrictions |
+| `npm run test:unit` | Java tests for scoring, report integrity, missing results and output restrictions |
 | `npm run test:contract` | 132 Chromium checks across two chat fixtures, including privacy, urgent requests, draft clearing and unsafe generated replies |
 | `npm run test:guidance` | 420 multi-turn cases covering 1,140 replies, plus source integrity and session expiry |
 | `npm run test:access` | 11 permission, invitation, history and restore scenarios in a state model |
@@ -86,7 +97,7 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 
 ## Paused GitHub workflows
 
-The workflows below are paused, including manual and cross-repository calls. Run the local commands above.
+The workflows below are paused, including manual and cross-repository calls. Before resuming, update the monitor job to call the Bash launcher and verify the private caller's release pin. Run the local commands above.
 Both the repository setting and the individual workflows are disabled. A missing run is expected.
 
 | Paused workflow | Local equivalent or purpose |

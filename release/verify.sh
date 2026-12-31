@@ -8,9 +8,9 @@ cd "$GEE_SOURCE_ROOT"
 export GEE_SOURCE_ROOT="$PWD"
 export NODE_PATH="$suite/node_modules${NODE_PATH:+:$NODE_PATH}"
 
-if [[ ! -f outputs/tests/gee_contract/test_nova_raw.py || ! -f outputs/tests/public_resources.py ||
+if [[ ! -f outputs/AWS/gee-com/ai/TestAi.java || ! -f outputs/tests/public_resources.py ||
       ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
-      ! -f outputs/AWS/gee-com/build.py || ! -f outputs/AWS/gee-com/oracle-test.cjs || ! -f outputs/AWS/dev/requirements.txt ]]; then
+      ! -f outputs/AWS/gee-com/build.sh || ! -f outputs/AWS/gee-com/oracle-test.cjs || ! -f outputs/AWS/dev/requirements.txt ]]; then
   echo "Missing private release inputs. Use a complete current checkout containing outputs/." >&2
   exit 1
 fi
@@ -48,7 +48,6 @@ python "$suite/services/run.py"
 
 echo 'Checking the 132 chat cases and 420 guided conversations'
 GEE_REPORT="$out/gee-contract-results.json" node outputs/tests/gee_contract/run.cjs --shared-dev
-python outputs/tests/gee_contract/test_nova_raw.py
 python outputs/tests/test_gateway.py
 GUIDE_REPORT="$out/gee-guidance-results.json" python outputs/AWS/dev/gateway.py
 
@@ -56,11 +55,11 @@ echo 'Building and testing the patient site and simulated answers'
 node --check outputs/app.js
 node --check outputs/AWS/gee-com/site.js
 cfn-lint -r ca-central-1 -t outputs/AWS/gee-com/Site.yml
-python outputs/AWS/gee-com/ai/test_ai.py
-python outputs/AWS/gee-com/ai/stack.py > "$out/gee-answer.json"
+bash outputs/AWS/gee-com/build.sh answer "$tmp/answers"
+cp "$tmp/answers/gee-answer.json" "$out/"
 cfn-lint -r ca-central-1 -t "$out/gee-answer.json"
 python outputs/AWS/gee-com/test.py
-python outputs/AWS/gee-com/build.py "$out/gee-com.html"
+bash outputs/AWS/gee-com/build.sh patient "$out/gee-com.html"
 node outputs/AWS/gee-com/check.cjs "$out/gee-com.html"
 node outputs/AWS/gee-com/oracle-test.cjs "$out/gee-com.html"
 node outputs/AWS/gee-com/ai/browser.cjs "$out/gee-com.html"
@@ -101,13 +100,13 @@ node outputs/tests/login_integration.cjs
 
 echo 'Packaging both previews and checking their sources and synthetic monitor'
 python -m pip install -r outputs/AWS/dev/requirements.txt --target "$tmp/bundle" --only-binary=:all:
-python outputs/AWS/prod/public.py "$out/public.zip"
+bash outputs/AWS/gee-com/build.sh founder "$out/public.zip"
 unzip -q "$out/public.zip" -d "$tmp/public-preview"
 node outputs/AWS/prod/test-public.cjs "$tmp/public-preview"
 node outputs/tests/source_checks.cjs "$tmp/public-preview" "$out/gee-com.html"
 python outputs/tests/public_resources.py "$tmp/public-preview" "$out/gee-com.html"
-python outputs/AWS/prod/gateway/monitor.py "$tmp/public-preview"
-python outputs/AWS/prod/gateway/monitor_stack.py > "$out/public-monitor.json"
+bash outputs/AWS/prod/gateway/monitor.sh "$tmp/public-preview"
+bash outputs/AWS/prod/gateway/monitor.sh --stack > "$out/public-monitor.json"
 cfn-lint -r ca-central-1 -t "$out/public-monitor.json"
 python outputs/AWS/dev/bundle.py "$tmp/bundle" "$out/workers.zip"
 test -s "$out/workers.zip"

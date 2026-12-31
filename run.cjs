@@ -8,22 +8,22 @@ const python = process.env.TEST_PYTHON || (process.platform === 'win32' ? 'pytho
 const suites = {
   agent: { args: ['bash', 'agent/test.sh'] },
   web: { args: [process.execPath, 'web/run.cjs'] },
-  unit: { args: [python, '-B', 'tests/test_gateway.py'] },
+  unit: { args: ['bash', 'tests/gateway.sh', 'unit'] },
   access: { args: [process.execPath, 'journeys/flows.cjs'] },
   forms: { args: [process.execPath, 'journeys/private_form.cjs'], chromium: true },
   advocacy: { args: [process.execPath, 'journeys/advocacy.cjs'], chromium: true },
-  telemetry: { args: [python, '-B', 'telemetry/run.py'] },
+  telemetry: { args: ['bash', 'telemetry/run.sh'] },
   services: { args: [python, '-B', 'services/run.py'], serviceDependencies: true },
   browser: { args: [process.execPath, 'browser/run.cjs'], chromium: true },
-  beta: { args: [process.execPath, 'beta/run.cjs'], chromium: true, serviceDependencies: true },
-  dashboard: { args: [process.execPath, 'dashboard/run.cjs'], chromium: true, python: true },
+  beta: { args: [process.execPath, 'beta/run.cjs'], chromium: true },
+  dashboard: { args: [process.execPath, 'dashboard/run.cjs'], chromium: true },
   contract: {
     args: [process.execPath, 'tests/contract.cjs'],
-    chromium: true, python: true,
+    chromium: true,
     report: 'gee-contract-results.json', variable: 'GEE_REPORT'
   },
   guidance: {
-    args: [python, '-B', 'tests/gateway.py'],
+    args: ['bash', 'tests/gateway.sh', 'guidance'],
     chromium: true,
     report: 'gee-guidance-results.json', variable: 'GUIDE_REPORT'
   }
@@ -39,7 +39,7 @@ if (chosen.length === 1 && chosen[0] === '--matrix') {
     }
     return {
       suite,
-      python: Boolean(spec.args[0] === python || spec.python || spec.serviceDependencies),
+      python: Boolean(spec.serviceDependencies),
       services: Boolean(spec.serviceDependencies),
       chromium: Boolean(spec.chromium)
     }
@@ -56,7 +56,8 @@ if (chosen.some(name => !Object.hasOwn(suites, name))) {
 let status = 0
 for (const name of chosen) {
   const { args: [command, ...args], variable, report } = suites[name]
-  const env = { ...process.env, TEST_PYTHON: python, PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1' }
+  const env = { ...process.env }
+  if (suites[name].serviceDependencies) Object.assign(env, { TEST_PYTHON: python, PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1' })
   // Always run the contributor version without an inherited private checkout.
   delete env.GEE_SOURCE_ROOT
   const output = report && path.join(__dirname, 'reports', report)

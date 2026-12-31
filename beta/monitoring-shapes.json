@@ -1,0 +1,297 @@
+{
+  "PutMetricAlarm": {
+    "source": "https://github.com/aws/aws-sdk-java-v2/blob/c69d5a4315151e00b67f170b8a0ac008146e2f6e/services/cloudwatch/src/main/resources/codegen-resources/service-2.json",
+    "root": "PutMetricAlarmInput",
+    "shapes": {
+      "PutMetricAlarmInput": {
+        "type": "structure",
+        "required": [
+          "AlarmName"
+        ],
+        "fields": {
+          "AlarmName": "AlarmName",
+          "AlarmActions": "ResourceList",
+          "MetricName": "MetricName",
+          "Namespace": "Namespace",
+          "Statistic": "Statistic",
+          "ExtendedStatistic": "ExtendedStatistic",
+          "Dimensions": "Dimensions",
+          "Period": "Period",
+          "EvaluationPeriods": "EvaluationPeriods",
+          "Threshold": "Threshold",
+          "ComparisonOperator": "ComparisonOperator",
+          "TreatMissingData": "TreatMissingData"
+        }
+      },
+      "AlarmName": {
+        "type": "string",
+        "min": 1,
+        "max": 255
+      },
+      "ResourceList": {
+        "type": "list",
+        "max": 5,
+        "item": "ResourceName"
+      },
+      "ResourceName": {
+        "type": "string",
+        "min": 1,
+        "max": 1024
+      },
+      "MetricName": {
+        "type": "string",
+        "min": 1,
+        "max": 255
+      },
+      "Namespace": {
+        "type": "string",
+        "min": 1,
+        "max": 255,
+        "pattern": "[^:].*"
+      },
+      "Statistic": {
+        "type": "string",
+        "enum": [
+          "SampleCount",
+          "Average",
+          "Sum",
+          "Minimum",
+          "Maximum"
+        ]
+      },
+      "ExtendedStatistic": {
+        "type": "string"
+      },
+      "Dimensions": {
+        "type": "list",
+        "max": 30,
+        "item": "Dimension"
+      },
+      "Dimension": {
+        "type": "structure",
+        "required": [
+          "Name",
+          "Value"
+        ],
+        "fields": {
+          "Name": "DimensionName",
+          "Value": "DimensionValue"
+        }
+      },
+      "DimensionName": {
+        "type": "string",
+        "min": 1,
+        "max": 255
+      },
+      "DimensionValue": {
+        "type": "string",
+        "min": 1,
+        "max": 1024
+      },
+      "Period": {
+        "type": "integer",
+        "min": 1
+      },
+      "EvaluationPeriods": {
+        "type": "integer",
+        "min": 1
+      },
+      "Threshold": {
+        "type": "double"
+      },
+      "ComparisonOperator": {
+        "type": "string",
+        "enum": [
+          "GreaterThanOrEqualToThreshold",
+          "GreaterThanThreshold",
+          "LessThanThreshold",
+          "LessThanOrEqualToThreshold",
+          "LessThanLowerOrGreaterThanUpperThreshold",
+          "LessThanLowerThreshold",
+          "GreaterThanUpperThreshold"
+        ]
+      },
+      "TreatMissingData": {
+        "type": "string",
+        "min": 1,
+        "max": 255
+      }
+    }
+  },
+  "CreateBudget": {
+    "source": "https://github.com/aws/aws-sdk-java-v2/blob/c69d5a4315151e00b67f170b8a0ac008146e2f6e/services/budgets/src/main/resources/codegen-resources/service-2.json",
+    "root": "CreateBudgetRequest",
+    "shapes": {
+      "CreateBudgetRequest": {
+        "type": "structure",
+        "required": [
+          "AccountId",
+          "Budget"
+        ],
+        "fields": {
+          "AccountId": "AccountId",
+          "Budget": "Budget",
+          "NotificationsWithSubscribers": "NotificationWithSubscribersList"
+        }
+      },
+      "AccountId": {
+        "type": "string",
+        "min": 12,
+        "max": 12,
+        "pattern": "\\d{12}"
+      },
+      "Budget": {
+        "type": "structure",
+        "required": [
+          "BudgetName",
+          "TimeUnit",
+          "BudgetType"
+        ],
+        "fields": {
+          "BudgetName": "BudgetName",
+          "BudgetLimit": "Spend",
+          "TimeUnit": "TimeUnit",
+          "BudgetType": "BudgetType"
+        }
+      },
+      "BudgetName": {
+        "type": "string",
+        "min": 1,
+        "max": 100,
+        "pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+      },
+      "Spend": {
+        "type": "structure",
+        "required": [
+          "Amount",
+          "Unit"
+        ],
+        "fields": {
+          "Amount": "NumericValue",
+          "Unit": "UnitValue"
+        }
+      },
+      "NumericValue": {
+        "type": "string",
+        "min": 1,
+        "max": 2147483647,
+        "pattern": "([0-9]*\\.)?[0-9]+"
+      },
+      "UnitValue": {
+        "type": "string",
+        "min": 1,
+        "max": 2147483647,
+        "pattern": ".*"
+      },
+      "TimeUnit": {
+        "type": "string",
+        "enum": [
+          "DAILY",
+          "WEEKLY",
+          "MONTHLY",
+          "QUARTERLY",
+          "ANNUALLY",
+          "CUSTOM"
+        ]
+      },
+      "BudgetType": {
+        "type": "string",
+        "enum": [
+          "USAGE",
+          "COST",
+          "RI_UTILIZATION",
+          "RI_COVERAGE",
+          "SAVINGS_PLANS_UTILIZATION",
+          "SAVINGS_PLANS_COVERAGE"
+        ]
+      },
+      "NotificationWithSubscribersList": {
+        "type": "list",
+        "max": 10,
+        "item": "NotificationWithSubscribers"
+      },
+      "NotificationWithSubscribers": {
+        "type": "structure",
+        "required": [
+          "Notification",
+          "Subscribers"
+        ],
+        "fields": {
+          "Notification": "Notification",
+          "Subscribers": "Subscribers"
+        }
+      },
+      "Notification": {
+        "type": "structure",
+        "required": [
+          "NotificationType",
+          "ComparisonOperator",
+          "Threshold"
+        ],
+        "fields": {
+          "NotificationType": "NotificationType",
+          "ComparisonOperator": "ComparisonOperator",
+          "Threshold": "NotificationThreshold",
+          "ThresholdType": "ThresholdType"
+        }
+      },
+      "NotificationType": {
+        "type": "string",
+        "enum": [
+          "ACTUAL",
+          "FORECASTED"
+        ]
+      },
+      "ComparisonOperator": {
+        "type": "string",
+        "enum": [
+          "GREATER_THAN",
+          "LESS_THAN",
+          "EQUAL_TO"
+        ]
+      },
+      "NotificationThreshold": {
+        "type": "double",
+        "min": 0,
+        "max": 15000000000000
+      },
+      "ThresholdType": {
+        "type": "string",
+        "enum": [
+          "PERCENTAGE",
+          "ABSOLUTE_VALUE"
+        ]
+      },
+      "Subscribers": {
+        "type": "list",
+        "min": 1,
+        "max": 11,
+        "item": "Subscriber"
+      },
+      "Subscriber": {
+        "type": "structure",
+        "required": [
+          "SubscriptionType",
+          "Address"
+        ],
+        "fields": {
+          "SubscriptionType": "SubscriptionType",
+          "Address": "SubscriberAddress"
+        }
+      },
+      "SubscriptionType": {
+        "type": "string",
+        "enum": [
+          "SNS",
+          "EMAIL"
+        ]
+      },
+      "SubscriberAddress": {
+        "type": "string",
+        "min": 1,
+        "max": 2147483647,
+        "pattern": "(.*[\\n\\r\\t\\f\\ ]?)*"
+      }
+    }
+  }
+}

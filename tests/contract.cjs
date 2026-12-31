@@ -1,6 +1,7 @@
 // Contract 6BEB2BE4. All inputs fictional. Logs contain only test IDs and observed flags.
 const {chromium}=require('playwright')
-const {spawn}=require('node:child_process')
+const {spawn,execFileSync}=require('node:child_process')
+const os=require('node:os')
 const {once}=require('node:events')
 const readline=require('node:readline')
 const path=require('node:path'), fs=require('node:fs')
@@ -10,9 +11,9 @@ function check(mode,id,issues){
   results.push({mode,id,flags})
   console.log(mode,id,flags.length?'FAIL '+flags.join(','):'PASS')
 }
-async function run(browser,mode){
+async function run(browser,mode,classes){
  const ctx=await browser.newContext({reducedMotion:'reduce',serviceWorkers:'block',viewport:{width:390,height:844}})
- const child=spawn(process.env.TEST_PYTHON||'python3',['-B',path.join(__dirname,'adapter.py'),mode],{stdio:['ignore','pipe','inherit']})
+ const child=spawn('java',['-cp',classes,'Adapter',mode],{cwd:path.dirname(__dirname),stdio:['ignore','pipe','inherit']})
  try{
   const lines=readline.createInterface({input:child.stdout})
   const [origin]=await Promise.race([once(lines,'line'),once(child,'error').then(([err])=>{throw err}),once(lines,'close').then(()=>{throw Error('fixture did not start')})])
@@ -224,8 +225,13 @@ async function run(browser,mode){
  }finally{child.kill();await ctx.close()}
 }
 ;(async()=>{
- const browser=await chromium.launch({args:['--mute-audio']})
- try{for(const m of ['mac','preset'])await run(browser,m)}finally{await browser.close()}
+ const classes=fs.mkdtempSync(path.join(os.tmpdir(),'gee-adapter-'))
+ try{
+  execFileSync('java',['-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-Xlint:all','-Werror',
+   '-d',classes,'Json.java','Guards.java','Adapter.java'],{cwd:__dirname,stdio:'inherit'})
+  const browser=await chromium.launch({args:['--mute-audio']})
+  try{for(const m of ['mac','preset'])await run(browser,m,classes)}finally{await browser.close()}
+ }finally{fs.rmSync(classes,{recursive:true,force:true})}
  const fails=results.filter(r=>r.flags.length)
  console.log('Gee contract v0.25:',results.length-fails.length,'passed,',fails.length,'failed')
  if(process.env.GEE_REPORT)fs.writeFileSync(process.env.GEE_REPORT,JSON.stringify(results,null,2))
