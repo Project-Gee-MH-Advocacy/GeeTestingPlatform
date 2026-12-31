@@ -1,0 +1,96 @@
+# Trigger the tests from another repository
+
+[Project Gee tests](../.github/workflows/tests.yml) already runs in this repository on pushes, pull requests,
+merge queues, manual runs and the `project-gee-test` dispatch event. No other repository is automatically connected.
+Choose a workflow based on what needs to be checked.
+
+| Workflow | Code under test | Where results appear |
+| --- | --- | --- |
+| [tests.yml](../.github/workflows/tests.yml) | The ten public suites and their versioned fixtures | This repository or the calling repository |
+| [release.yml](../.github/workflows/release.yml) | The private caller's release checkout plus the 36 shared service cases | Private caller |
+| [monitor.yml](../.github/workflows/monitor.yml) | Published preview files, using the private caller's monitor | Private caller |
+
+## Push, pull request or manual run
+
+For the public suites, put the following in `.github/workflows/gee-tests.yml` in the calling repository.
+Replace both occurrences of `REVIEWED_SHA` with the same reviewed 40-character GeeTestingPlatform commit ID.
+The workflow checks out the test fixtures at that revision. It does not load the calling application's code.
+
+```yaml
+name: Project Gee checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contributor:
+    uses: Project-Gee-MH-Advocacy/GeeTestingPlatform/.github/workflows/tests.yml@REVIEWED_SHA
+    with:
+      tests_sha: REVIEWED_SHA
+```
+
+For a **private** repository containing the complete release tree under `outputs/`, add this job under the same
+`jobs` key. Use the same reviewed revision. No secrets or cloud role are needed for release verification.
+
+```yaml
+  release:
+    uses: Project-Gee-MH-Advocacy/GeeTestingPlatform/.github/workflows/release.yml@REVIEWED_SHA
+    with:
+      tests_sha: REVIEWED_SHA
+```
+
+The [runner](verify.sh) checks out no data of its own. The workflow gives it the caller's triggering revision.
+Keep its application tests, fictional samples, templates and browser assets together in that checkout.
+Exclude private records, workstation caches, live credentials and receipts. The runner rejects an incomplete source tree.
+
+### What the private release job adds
+
+The release job carries over the 52 build-phase commands. GitHub collects reports directly.
+The guidance command omits the AWS-specific metric export. Neither the packaging commands nor the tests deploy anything.
+
+| Check | Public counterpart | Additional private coverage |
+| --- | --- | --- |
+| Conversations and reporting | contract, guidance, unit | Candidate chat, scoring code, session and evidence handling |
+| Pages, answers and citations | web, browser | Both built previews, the answer handler and its template, source mutations and monitor |
+| Routing and usage | web, telemetry | Actual routes, counters, guests, traffic and trends |
+| Access and identity | access, forms, services | Candidate roles, session restoration, browser login with a local broker and generated identity templates |
+| Guidance tools and processing | advocacy, services | Candidate model policy, alerts, plan storage, mail, media processing and queues |
+| Build integrity | Release script preflight in unit | JavaScript syntax, infrastructure linting, worker bundle, ZIP and HTML generation |
+
+A failed command stops release verification. Only a successful private default-branch push uploads the nine named
+release outputs for seven days. Review both reports and the package contents before switching any release consumers.
+The public jobs cannot validate these outputs. Live development-account exercises and physical device checks stay separate.
+
+## Scheduled production preview
+
+The public browser job always runs the synthetic monitor. To check the published preview, the **private** release
+repository can call the following workflow from a separate file on its protected default branch. Replace
+`REVIEWED_SHA` with a reviewed commit ID.
+
+```yaml
+name: Production preview
+on:
+  schedule:
+    - cron: '17 0,6,12,18 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  preview:
+    permissions:
+      contents: read
+      id-token: write
+    uses: Project-Gee-MH-Advocacy/GeeTestingPlatform/.github/workflows/monitor.yml@REVIEWED_SHA
+```
+
+The reader job needs a protected `gee-monitor` environment in the private caller. Configure `GEE_AWS_ACCOUNT`,
+`GEE_SITE_BUCKET` and `GEE_PROBE_ROLE` there. Restrict temporary access to that repository and environment,
+read access to the published index, stylesheet and logo, and decryption for those objects. The browser job receives
+only the three public files and runs without AWS credentials. No production role is used in pull request checks.
+
+Run manually first and compare the 28 monitor turns with the same release. Set the private repository variable
+`GEE_PROBE_ENABLED` to `true` to allow scheduled checks every six hours. Confirm the new reports and alerts
+before retiring the existing triggers. This repository alone does not alter any AWS resources.

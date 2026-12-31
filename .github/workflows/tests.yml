@@ -6,6 +6,12 @@ on:
   pull_request:
   merge_group:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tests_sha:
+        description: Reviewed full GeeTestingPlatform commit SHA
+        type: string
+        required: true
   repository_dispatch:
     types: [project-gee-test]
 
@@ -13,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gee-tests-${{ github.event_name }}-${{ github.ref }}
+  group: gee-tests-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,8 +32,15 @@ jobs:
       matrix:
         suite: [web, unit, contract, guidance, access, forms, advocacy, telemetry, services, browser]
     steps:
+      - name: Validate the test revision for reusable calls
+        if: inputs.tests_sha != ''
+        env:
+          REVISION: ${{ inputs.tests_sha }}
+        run: '[[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          repository: ${{ inputs.tests_sha && 'Project-Gee-MH-Advocacy/GeeTestingPlatform' || github.repository }}
+          ref: ${{ inputs.tests_sha }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -45,6 +58,16 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
+      - name: Check the release script and require a complete private checkout
+        if: matrix.suite == 'unit'
+        run: |
+          bash -n release/verify.sh
+          empty=$(mktemp -d)
+          if GEE_SOURCE_ROOT="$empty" bash release/verify.sh > "$RUNNER_TEMP/preflight.log" 2>&1; then
+            echo "The release runner accepted an empty checkout."
+            exit 1
+          fi
+          grep -F 'Missing private release inputs' "$RUNNER_TEMP/preflight.log"
       - name: Run checks
         run: node run.cjs "${{ matrix.suite }}"
       - name: Save synthetic case results

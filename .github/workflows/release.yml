@@ -1,0 +1,76 @@
+name: Private checkout verification
+on:
+  workflow_call:
+    inputs:
+      tests_sha:
+        description: Reviewed full GeeTestingPlatform commit SHA
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_CONFIG_FILE: /dev/null
+      AWS_SHARED_CREDENTIALS_FILE: /dev/null
+      BOTO_CONFIG: /dev/null
+      CI: 'true'
+    steps:
+      - name: Require a private caller and pinned test revision
+        env:
+          IS_PRIVATE: ${{ github.event.repository.private }}
+          REVISION: ${{ inputs.tests_sha }}
+        run: |
+          [[ "$IS_PRIVATE" == true ]] || exit 1
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]] || exit 1
+      - name: Check out the calling repository at the triggering revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out the reviewed test runner
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Project-Gee-MH-Advocacy/GeeTestingPlatform
+          ref: ${{ inputs.tests_sha }}
+          path: suite
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install the release dependencies
+        working-directory: suite
+        run: |
+          python -m pip install -r services/requirements.txt -r ../candidate/outputs/AWS/dev/requirements.txt cfn-lint==1.64.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: Run the full release checks on the private candidate
+        env:
+          GEE_SOURCE_ROOT: ${{ github.workspace }}/candidate
+        run: bash suite/release/verify.sh "$RUNNER_TEMP/gee-verified"
+      - name: Retain verified packages for the private default branch
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: verified-${{ github.sha }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/gee-verified/gee-contract-results.json
+            ${{ runner.temp }}/gee-verified/gee-guidance-results.json
+            ${{ runner.temp }}/gee-verified/identity-ready.yml
+            ${{ runner.temp }}/gee-verified/identity-dev.yml
+            ${{ runner.temp }}/gee-verified/workers.zip
+            ${{ runner.temp }}/gee-verified/public.zip
+            ${{ runner.temp }}/gee-verified/gee-com.html
+            ${{ runner.temp }}/gee-verified/gee-answer.json
+            ${{ runner.temp }}/gee-verified/public-monitor.json

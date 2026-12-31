@@ -8,6 +8,10 @@ If you are fixing a bug, show which check fails before your change and passes af
 3. Run `npm test` if you have Chromium installed. Otherwise, use the browser jobs on your fork.
 4. Open a pull request. Include the command you ran and any checks you could not run.
 
+Branch pushes and pull requests trigger the same ten suites. You can also select **Actions → Project Gee tests →
+Run workflow** in your fork. For cross-repository calls and private release verification, see the
+[workflow examples](release/README.md).
+
 ## Where to add cases
 
 | Behaviour | Edit | Quick run |

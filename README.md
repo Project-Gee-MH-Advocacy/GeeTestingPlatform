@@ -17,7 +17,7 @@ node web/run.cjs
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
 push your branch and open a pull request against `main`. Look under **Checks** for each suite.
 
-## Run everything
+## Run all contributor tests
 
 Use Node.js 24 with npm and Python 3.12. Install the pinned dependencies and Chromium once.
 
@@ -48,7 +48,7 @@ loopback server. Allow Python to bind to 127.0.0.1 for the contract checks.
 | `npm run test:telemetry` | 34 checks for metrics, report validation, privacy and activity |
 | `npm run test:browser` | Browser preview, source mutations, consent, safety and search |
 
-See [services](services/README.md), [telemetry](telemetry/README.md) and [journeys](journeys/README.md)
+See [services](services/README.md), [telemetry](telemetry/README.md), [journeys](journeys/README.md) and [browser](browser/README.md)
 for the fixture boundaries. The contract and guidance suites cover **552 cases**. The 1,140 replies are part of the 420 conversations.
 The 60 emotional-support turns are deliberately ungraded for factual correctness.
 
@@ -63,6 +63,12 @@ approve a fork's first run. Each job runs independently with read-only repositor
 The contract and guidance jobs save the two synthetic JSON reports for seven days. Download them from the run summary.
 Locally, look in `reports/`. An exit code of `0` means all selected suites passed, `1` means a check
 failed and `2` means a suite could not complete. A failure takes precedence over a blocked suite.
+
+## Trigger checks from another repository
+
+Use the [GitHub Actions examples](release/README.md) to call all ten public suites from another repository.
+A private application repository can also run the complete release checks against its checkout
+and the scheduled monitor against its published preview. Those jobs require a configured private caller.
 
 ## Scope
 
