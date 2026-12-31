@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const { session, checkMetrics } = require('./harness.cjs')
 
 module.exports = async function consent() {
+  const hearing = 'How do I request an MHRB hearing?'
   const pass = {
     state: 'answered',
     answer: 'A review panel decides whether detention should continue.',
@@ -12,6 +13,11 @@ module.exports = async function consent() {
     proof: [[1, 'A25', 'whether the detention of the patient should continue']]
   }
   let payload = pass, hold = false, release
+
+  function checkPreparedHearing(q) {
+    assert.match(q('h3').textContent, /review hearing/, hearing)
+    assert.equal(q('.qa-action')?.href, 'https://example.invalid/forms/7', hearing)
+  }
 
   // Capture calls in memory. Validate them outside fetch so a client error
   // handler cannot turn a failed assertion into an expected offline response.
@@ -41,6 +47,8 @@ module.exports = async function consent() {
     const local = await fixture(protocol, preview, ready)
     assert.equal(local.ask('Can I ask for a hearing?'), undefined)
     assert.match(local.q('h3').textContent, /review hearing/)
+    assert.equal(local.ask(hearing), undefined)
+    checkPreparedHearing(local.q)
     local.page.endSession()
     assert.deepEqual(local.requests, ready ? [] : ['status'])
   }
@@ -61,6 +69,11 @@ module.exports = async function consent() {
     assert(!ask(title), title)
   }
 
+  // The public acronym does not make an identifier or an unknown word safe.
+  for (const text of [hearing + ' PHN 0000000000', 'How do I request an MHRBX hearing?']) {
+    assert.equal(ask(text), undefined)
+    assert.match(q('h3').textContent, /private/)
+  }
   for (const text of [
     'My name is TestExample. Can I ask for a review hearing?', 'I can’t breathe, help',
     'Can I have a review? PHN 0000000000', 'What is the capital of Peru?',
@@ -79,6 +92,7 @@ module.exports = async function consent() {
   assert.deepEqual(requests, ['status'])
 
   for (const [question, expected] of [
+    ['How do I ask for a review hearing in BC?', /review hearings/],
     ['Who can recall me from extended leave?', /recall from leave/],
     ['How can I complain about hospital staff?', /complaints about care/],
     ['Can my family visit me?', /visitors/],
@@ -98,11 +112,17 @@ module.exports = async function consent() {
     q('.ai-request').open = true
     await q('.ask-ai').onclick()
   }
-  const area = ask('How do I ask for a review hearing in BC?')
+  // Follow the README example from its prepared answer through explicit consent.
+  const before = metrics.length
+  const area = ask(hearing)
+  checkPreparedHearing(q)
+  assert.match(q('.ai-question').textContent, /review hearings/)
   assert.equal(area.open, false)
+  area.open = true
   assert.deepEqual(requests, ['status'])
-  await send()
+  await q('.ask-ai').onclick()
   assert.deepEqual(requests, ['status', 'ask/7/18/next/0'])
+  assert.deepEqual(metrics.slice(before).map(row => row[3]), [1, 1], 'local and verified replies')
   assert(q('.ai-answer').textContent.includes(pass.answer))
   assert.match(q('.ai-source').href, /#section25$/)
   q('.ai-answer').querySelector('.qa-show').onclick()
@@ -160,12 +180,15 @@ module.exports = async function consent() {
     { ...pass, answer: 'The hearing must happen in 3 days.' }, { ...pass, extra: true }
   ]) {
     payload = bad
-    ask('Can I request a hearing?')
+    const start = metrics.length
+    ask(hearing)
     await send()
     assert(!q('.ai-answer'))
     assert.match(q('.ai-status').textContent, /couldn’t verify/)
     assert(!q('.prepared-answer').hidden)
+    checkPreparedHearing(q)
     assert.equal(q('.ai-source').href, '/get-help')
+    assert.deepEqual(metrics.slice(start).map(row => row[3]), [1, 5], 'local and unavailable replies')
   }
   payload = { ...pass, cite: ['unit'] }
   ask('Can my family visit me?')
@@ -196,10 +219,27 @@ module.exports = async function consent() {
     if (cite === 'Q7') assert(q('.ai-answer').querySelectorAll('a').some(a => a.href.endsWith('#section4')))
   }
 
-  // Clearing before a held reply arrives must abort the request and prevent restoration.
+  // Fire the simulated deadline while a valid reply is held in flight.
   hold = true
   payload = pass
-  ask('Can I ask for a hearing?')
+  const sentBeforeTimeout = requests.length
+  const schedule = env.setTimeout
+  let expire
+  ask(hearing)
+  env.setTimeout = callback => { expire = callback }
+  const late = send()
+  env.setTimeout = schedule
+  expire()
+  assert(calls.at(-1).signal.aborted)
+  release()
+  await late
+  assert(!q('.ai-answer'))
+  checkPreparedHearing(q)
+  assert.equal(q('.ai-source').href, '/get-help')
+  assert.equal(requests.length, sentBeforeTimeout + 1, 'no automatic retry')
+
+  // Clearing before a held reply arrives must abort the request and prevent restoration.
+  ask(hearing)
   const waiting = send()
   q('.erase').onclick()
   assert(calls.at(-1).signal.aborted)
