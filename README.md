@@ -1,10 +1,29 @@
 # GeeTestingPlatform
 
-[![Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-
 Test how Project Gee handles questions, private details, citations and interrupted conversations.
 The examples use fictional inputs and a simulated answer service. You can run them without
 an AWS account, an API key or access to the private backend.
+
+## Test the modular source finder
+
+[Run the cross-repository checks](modules/README.md) with Node.js 24 and adjacent public checkouts.
+This opt-in suite verifies the assembled frontend without adding sibling repositories to the default test runner.
+
+```mermaid
+flowchart TD
+    accTitle: Test the assembled source finder
+    accDescr: Browser checks consume the same pinned modules and compare the counter vocabulary with Java.
+    A["Routing Logic"] --> C["Verify pinned module bytes"]
+    B["Privacy safeguards"] --> C
+    B --> D["Compare browser counters"]
+    E["Java observation labels"] --> D
+    C --> F["Build the source finder"]
+    F --> G["Exercise the page controls"]
+    D --> H{"All checks passed?"}
+    G --> H
+    H -->|No| I["Inspect the failing boundary"]
+    H -->|Yes| J["Review the rendered page"]
+```
 
 ## Try a change
 
@@ -15,7 +34,7 @@ node web/run.cjs
 ```
 
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
-push your branch and open a pull request against `main`. Look under **Checks** for each suite.
+push your branch and open a pull request against `main`. When Actions is enabled, look under **Checks** for each suite.
 
 ## Run all contributor tests
 
@@ -57,6 +76,7 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 
 ## Run on GitHub
 
+With Actions paused, use the local commands above. When Actions is enabled,
 [Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
 runs every contributor suite on branch pushes, pull requests and merge queues in this repository.
 The inventory job reads `node run.cjs --matrix`. Each entry in the local runner becomes its own job.
