@@ -49,30 +49,27 @@ flowchart TD
 
 ## Run the 13 contributor suites
 
-Use **JDK 21**, Bash, Node.js 24 with npm and OpenSSL. The gateway, telemetry, dashboard data and monitoring checks run in Java. The separate service contracts still use Python 3.12 with Moto.
+Use **JDK 21**, Bash, Node.js 24 with npm and OpenSSL. The gateway, telemetry, dashboard data, monitoring checks and all [service contracts](services/README.md) run on Java 21.
 
 Run the offline Java checks without installing a browser or any packages.
 
 ~~~bash
 bash agent/test.sh
+java services/Run.java
 bash tests/gateway.sh unit
 bash telemetry/run.sh
 bash beta/monitoring.sh
 ~~~
 
-For the complete suite, install the service dependencies and Chromium once.
+For the complete suite, install Playwright and Chromium once.
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r services/requirements.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 npm test
 ```
 
 On Linux, use `npx playwright install --with-deps chromium` if you need browser system libraries.
-The service checks use Moto to simulate AWS. Set `TEST_PYTHON` to your interpreter path if needed.
 Installation uses the network. The tests use local files, an in-memory service and a temporary
 loopback server. Allow Java and Node.js to bind to 127.0.0.1 for contract and beta checks.
 

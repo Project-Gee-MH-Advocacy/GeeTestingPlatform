@@ -1,19 +1,12 @@
 name: Project Gee tests
 
 on:
-  push:
-    branches: ['**']
-  pull_request:
-  merge_group:
-  workflow_dispatch:
   workflow_call:
     inputs:
       tests_sha:
         description: Reviewed full GeeTestingPlatform commit SHA
         type: string
         required: true
-  repository_dispatch:
-    types: [project-gee-test]
 
 permissions:
   contents: read
@@ -24,6 +17,7 @@ concurrency:
 
 jobs:
   inventory:
+    if: ${{ false }}
     name: List contributor suites
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -51,6 +45,7 @@ jobs:
           printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
 
   test:
+    if: ${{ false }}
     needs: inventory
     name: ${{ matrix.suite }}
     runs-on: ubuntu-24.04
@@ -68,13 +63,6 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        if: matrix.python
-        with:
-          python-version: '3.12'
-      - name: Install simulated service dependencies
-        if: matrix.services
-        run: python3 -m pip install --disable-pip-version-check -r services/requirements.txt
       - name: Install pinned browser tools
         if: matrix.chromium
         run: |

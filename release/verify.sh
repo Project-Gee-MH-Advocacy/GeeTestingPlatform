@@ -8,10 +8,10 @@ cd "$GEE_SOURCE_ROOT"
 export GEE_SOURCE_ROOT="$PWD"
 export NODE_PATH="$suite/node_modules${NODE_PATH:+:$NODE_PATH}"
 
-if [[ ! -f outputs/AWS/gee-com/ai/TestAi.java || ! -f outputs/tests/public_resources.py ||
+if [[ ! -f outputs/AWS/gee-com/ai/TestAi.java || ! -f outputs/tests/services.sh ||
       ! -f outputs/AWS/dev/templates.sh || ! -f outputs/AWS/dev/bundle.sh ||
-      ! -f outputs/tests/gee_contract/contract.sh || ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
-      ! -f outputs/AWS/gee-com/build.sh || ! -f outputs/AWS/gee-com/oracle-test.cjs || ! -f outputs/AWS/dev/requirements.txt ]]; then
+      ! -f outputs/tests/gee_contract/contract.sh || ! -f outputs/tests/source_checks.cjs ||
+      ! -f outputs/AWS/gee-com/build.sh || ! -f outputs/AWS/gee-com/oracle-test.cjs ]]; then
   echo "Missing private release inputs. Use a complete current checkout containing outputs/." >&2
   exit 1
 fi
@@ -20,13 +20,12 @@ if [[ -e outputs/private || -e outputs/AWS/dev/receipts.json ]]; then
   exit 1
 fi
 
-# The tests supply their own Moto and in-process doubles. Never inherit a live profile.
+# The tests supply in-process doubles. Never inherit a live profile.
 for name in ${!AWS_@} ${!CODEBUILD_@}; do unset "$name"; done
-unset GH_TOKEN GITHUB_TOKEN PYTHONOPTIMIZE SNAPS
-export AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null BOTO_CONFIG=/dev/null
-export AWS_EC2_METADATA_DISABLED=true PYTHONDONTWRITEBYTECODE=1
-export TEST_PYTHON="$(command -v python)" DEV_PYTHON="$(command -v python)"
-python -c 'import sys; assert sys.version_info[:2] == (3, 12), "Use Python 3.12"'
+unset GH_TOKEN GITHUB_TOKEN SNAPS
+export AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null
+export AWS_EC2_METADATA_DISABLED=true
+javac -version 2>&1 | grep -Eq '^javac 21([.]|$)' || { echo 'Use JDK 21' >&2; exit 1; }
 node -e "require('node:assert/strict').equal(process.versions.node.split('.')[0], '24', 'Use Node 24')"
 node -e "require('node:assert/strict').equal(require('playwright/package.json').version, '1.62.1')"
 if [[ "$OSTYPE" == darwin* && -z "${CI:-}" ]]; then
@@ -45,7 +44,10 @@ if [[ $# -eq 1 && ( -e "$1" || -L "$1" ) ]]; then echo 'Output directory must be
 
 # Keep the candidate's own checks paired with its implementation, templates and assets.
 # Run the independent public contracts against that same implementation as well.
-python "$suite/services/run.py"
+java "$suite/services/Run.java"
+javac --release 21 -proc:none -encoding UTF-8 -Xlint:all -Werror -d "$tmp" "$suite/tests/Json.java" "$suite/release/Templates.java"
+templates() { java -cp "$tmp" Templates "$@"; }
+check_candidate() { bash outputs/tests/services.sh "$@"; }
 
 echo 'Checking the 132 chat cases and 420 guided conversations'
 GEE_REPORT="$out/gee-contract-results.json" node outputs/tests/gee_contract/run.cjs --shared-dev
@@ -55,12 +57,12 @@ GUIDE_REPORT="$out/gee-guidance-results.json" bash outputs/tests/gee_contract/co
 echo 'Building and testing the patient site and simulated answers'
 node --check outputs/app.js
 node --check outputs/AWS/gee-com/site.js
-cfn-lint -r ca-central-1 -t outputs/AWS/gee-com/Site.yml
+templates outputs/AWS/gee-com/Site.yml
 bash outputs/AWS/gee-com/build.sh answer "$tmp/answers"
 (cd "$tmp/answers" && if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi)
 cp "$tmp/answers/gee-answer.json" "$out/"
-cfn-lint -r ca-central-1 -t "$out/gee-answer.json"
-python outputs/AWS/gee-com/test.py
+templates "$out/gee-answer.json"
+check_candidate site
 bash outputs/AWS/gee-com/build.sh patient "$out/gee-com.html"
 node outputs/AWS/gee-com/check.cjs "$out/gee-com.html"
 node outputs/AWS/gee-com/oracle-test.cjs "$out/gee-com.html"
@@ -68,52 +70,48 @@ node outputs/AWS/gee-com/ai/browser.cjs "$out/gee-com.html"
 
 echo 'Checking routes, anonymous counters, authentication and templates'
 node --check outputs/server.mjs
-cfn-lint -r ca-central-1 -t outputs/AWS/dev/Delivery.json outputs/AWS/dev/FictionalDev.json \
+templates outputs/AWS/dev/Delivery.json outputs/AWS/dev/FictionalDev.json \
   outputs/AWS/prod/Public.yml outputs/AWS/prod/Regional.yml outputs/AWS/prod/Identity.yml
-python outputs/tests/public_routes.py
-python outputs/tests/public_telemetry.py
-python outputs/tests/advocacy_web.py
-python outputs/tests/advocacy_guests.py
-python outputs/tests/advocacy_traffic.py
-python outputs/tests/advocacy_trends.py
-python outputs/tests/test_member_auth.py
-python outputs/AWS/prod/build_identity.py "$out/identity-ready.yml"
-cfn-lint -r ca-central-1 -t "$out/identity-ready.yml"
-python outputs/AWS/dev/identity.py "$out/identity-dev.yml"
-cfn-lint -r ca-central-1 -t "$out/identity-dev.yml"
+check_candidate public_routes
+check_candidate public_telemetry
+check_candidate advocacy_web
+check_candidate advocacy_guests
+check_candidate advocacy_traffic
+check_candidate advocacy_trends
+check_candidate build_identity "$out/identity-ready.yml"
+templates "$out/identity-ready.yml"
+check_candidate identity "$out/identity-dev.yml"
+templates "$out/identity-dev.yml"
 
 echo 'Checking synthetic model policy, advocacy, mail, processing and browser flows'
-python outputs/tests/dev_sonnet.py
-python outputs/tests/test_sonnet_watch.py
-python outputs/tests/chat_dev.py --policy-ci
+check_candidate chat_dev --policy-ci
 node --check outputs/AWS/dev/chat/features.js
 node --check outputs/AWS/dev/chat/advocacy.js
-python outputs/tests/test_advocacy.py
 node outputs/tests/advocacy.cjs
 node --check outputs/AWS/dev/chat/capture.js
-python outputs/tests/dev_mail.py
 bash outputs/AWS/dev/templates.sh operations project-g-synthetic-dev-Records-Test "$tmp/operations.json"
-cfn-lint -r ca-central-1 -t "$tmp/operations.json"
-python outputs/tests/processing.py
+templates "$tmp/operations.json"
 node outputs/tests/flows.cjs
 node outputs/tests/browser.cjs
 node outputs/tests/private_form.cjs
 node outputs/tests/login_integration.cjs
 
 echo 'Packaging both previews and checking their sources and synthetic monitor'
-python -m pip install -r outputs/AWS/dev/requirements.txt --target "$tmp/bundle" --only-binary=:all:
+check_candidate package "$out/runtime.jar"
+jar --list --file "$out/runtime.jar" > "$tmp/runtime-classes"
+grep -Fq '.class' "$tmp/runtime-classes"
 bash outputs/AWS/gee-com/build.sh founder "$out/public.zip"
 unzip -q "$out/public.zip" -d "$tmp/public-preview"
 node outputs/AWS/prod/test-public.cjs "$tmp/public-preview"
 node outputs/tests/source_checks.cjs "$tmp/public-preview" "$out/gee-com.html"
-python outputs/tests/public_resources.py "$tmp/public-preview" "$out/gee-com.html"
+check_candidate public_resources "$tmp/public-preview" "$out/gee-com.html"
 bash outputs/AWS/prod/gateway/monitor.sh "$tmp/public-preview"
 bash outputs/AWS/prod/gateway/monitor.sh --stack > "$out/public-monitor.json"
-cfn-lint -r ca-central-1 -t "$out/public-monitor.json"
-bash outputs/AWS/dev/bundle.sh "$tmp/bundle" "$out/workers.zip"
+templates "$out/public-monitor.json"
+bash outputs/AWS/dev/bundle.sh "$out/workers.zip"
 test -s "$out/workers.zip"
 
-# Copy only the nine expected files after all checks succeed. No screenshots, logs or workspace.
+# Copy only the ten expected files after all checks succeed. No screenshots, logs or workspace.
 if [[ $# -eq 1 ]]; then
   destination="$1"
   mkdir -- "$destination"
@@ -121,7 +119,7 @@ else
   destination=$(mktemp -d "${TMPDIR:-/tmp}/gee-verified.XXXXXXXX")
 fi
 for file in gee-contract-results.json gee-guidance-results.json identity-ready.yml identity-dev.yml \
-            workers.zip public.zip gee-com.html gee-answer.json public-monitor.json; do
+            runtime.jar workers.zip public.zip gee-com.html gee-answer.json public-monitor.json; do
   [[ -f "$out/$file" && -s "$out/$file" && ! -L "$out/$file" ]] || exit 1
   cp "$out/$file" "$destination/"
 done

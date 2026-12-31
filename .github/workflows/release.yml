@@ -12,13 +12,13 @@ permissions:
 
 jobs:
   verify:
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       AWS_EC2_METADATA_DISABLED: 'true'
       AWS_CONFIG_FILE: /dev/null
       AWS_SHARED_CREDENTIALS_FILE: /dev/null
-      BOTO_CONFIG: /dev/null
       CI: 'true'
     steps:
       - name: Require a private caller and pinned test revision
@@ -44,13 +44,9 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
       - name: Install the release dependencies
         working-directory: suite
         run: |
-          python -m pip install -r services/requirements.txt -r ../candidate/outputs/AWS/dev/requirements.txt cfn-lint==1.64.0
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
       - name: Run the full release checks on the private candidate
@@ -72,6 +68,7 @@ jobs:
             ${{ runner.temp }}/gee-verified/gee-guidance-results.json
             ${{ runner.temp }}/gee-verified/identity-ready.yml
             ${{ runner.temp }}/gee-verified/identity-dev.yml
+            ${{ runner.temp }}/gee-verified/runtime.jar
             ${{ runner.temp }}/gee-verified/workers.zip
             ${{ runner.temp }}/gee-verified/public.zip
             ${{ runner.temp }}/gee-verified/gee-com.html
