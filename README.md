@@ -74,6 +74,12 @@ Use the [GitHub Actions examples](release/README.md) to call all public suites f
 A private application repository can also run the complete release checks against its checkout
 and the scheduled monitor against its published preview. Those jobs require a configured private caller.
 
+## Verify the Java agent contract
+
+Run `bash agent/test.sh` with JDK 17. The [consumer contract](agent/README.md) checks a synthetic DEV response,
+rejects leaked drafts and tests recovery. This repository tests the contract against deliberately incorrect adapters.
+The private backend reruns the same checks against its packaged Java handler.
+
 ## Scope
 
 These are versioned test fixtures. The `mac` fixture simulates a generator in Chromium on any supported
