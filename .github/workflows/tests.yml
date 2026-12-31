@@ -23,14 +23,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: ${{ matrix.suite }}
+  inventory:
+    name: List contributor suites
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [web, unit, contract, guidance, access, forms, advocacy, telemetry, services, browser]
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - name: Validate the test revision for reusable calls
         if: inputs.tests_sha != ''
@@ -46,15 +44,39 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Read the same suite list as npm test
+        id: plan
+        run: |
+          matrix=$(node run.cjs --matrix)
+          printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: inventory
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ inputs.tests_sha && 'Project-Gee-MH-Advocacy/GeeTestingPlatform' || github.repository }}
+          ref: ${{ inputs.tests_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        if: contains(fromJSON('["unit","contract","guidance","telemetry","services"]'), matrix.suite)
+        if: matrix.python
         with:
           python-version: '3.12'
       - name: Install simulated service dependencies
-        if: matrix.suite == 'services'
+        if: matrix.services
         run: python3 -m pip install --disable-pip-version-check -r services/requirements.txt
       - name: Install pinned browser tools
-        if: contains(fromJSON('["contract","guidance","forms","advocacy","browser"]'), matrix.suite)
+        if: matrix.chromium
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
@@ -69,7 +91,9 @@ jobs:
           fi
           grep -F 'Missing private release inputs' "$RUNNER_TEMP/preflight.log"
       - name: Run checks
-        run: node run.cjs "${{ matrix.suite }}"
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: node run.cjs "$SUITE"
       - name: Save synthetic case results
         if: ${{ !cancelled() && (matrix.suite == 'contract' || matrix.suite == 'guidance') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

@@ -9,12 +9,14 @@ const failures=[]
 ;(async()=>{
  const browser=await chromium.launch()
  try{
- const p=await browser.newPage({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width:390,height:844}})
- p.setDefaultTimeout(5500)
- p.on('pageerror',err=>failures.push(err.message))
+ const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width:390,height:844}})
+ context.setDefaultTimeout(5500)
+ context.on('page',page=>page.on('pageerror',err=>failures.push(err.message)))
+ const origin='https://dev.invalid/'
  let stale=false
- await p.route('**/*',route=>{
-  if(route.request().url()!=='https://dev.invalid/'||!route.request().isNavigationRequest()){failures.push('unexpected request');return route.abort()}
+ await context.route('**/*',route=>{
+  const request=route.request()
+  if(request.url()!==origin||request.method()!=='GET'||!request.isNavigationRequest()){failures.push('unexpected request');return route.abort()}
   const js=fixture.replace(/ const dev=(\{[^\n]+\})\n/,(_,json)=>{
    let c=JSON.parse(json)
    for(const [k,r] of Object.entries(c.refs))r.review={checked:'2030-01-10',professional:'No professional review recorded',flags:stale&&k==='notice'?['Recheck due']:[]}
@@ -22,7 +24,14 @@ const failures=[]
   })
   return route.fulfill({contentType:'text/html',body:'<!doctype html><html data-advocacy><meta charset="utf-8"><style>svg{width:20px;height:20px}'+css+'</style><body><button class="gee-launch"><span class="gee-badge"></span></button><script>'+js+'</script></body></html>'})
  })
- const dialog=p.locator('.av')
+ // Reopen in a fresh tab. Only the browser context carries the encrypted plan forward.
+ let p,dialog
+ async function openTab(){
+  await p?.close()
+  p=await context.newPage()
+  await p.goto(origin)
+  dialog=p.locator('.av')
+ }
  const button=name=>dialog.getByRole('button',{name,exact:true})
  const click=name=>button(name).click()
  const choose=i=>dialog.locator('.av-path').nth(i).click()
@@ -30,7 +39,7 @@ const failures=[]
  const saved=()=>p.evaluate(k=>localStorage.getItem(k),key)
  const read=()=>dialog.innerText()
  const password=async text=>{for(const f of await dialog.locator('input').all())await f.fill(text)}
- await p.goto('https://dev.invalid/')
+ await openTab()
  assert.equal(await dialog.locator('.av-path').count(),5)
  await click('Simple reading')
  assert.equal(await dialog.evaluate(el=>getComputedStyle(el).fontSize),'23px')
@@ -103,18 +112,37 @@ const failures=[]
  const cipher=await saved()
  assert(cipher&&![example,'Fraser','practice','Conversation'].some(t=>cipher.includes(t)))
  assert.equal(await p.evaluate(()=>localStorage.length),1)
- await p.reload()
+ await openTab()
+ assert.equal(await saved(),cipher)
+ assert.equal(await dialog.locator('.av-item').count(),0)
+ assert.doesNotMatch(await read(),/21 May|follow-up conversation/)
  await click('Unlock saved plan')
  await password(example+' wrong');await click('Unlock')
  await dialog.getByText(/Could not open/).waitFor()
  assert.equal(await saved(),cipher)
  await password(example);await click('Unlock')
  await button('Reopen').waitFor()
+ assert.equal(await dialog.locator('.av-item').count(),3)
+ assert.match(await dialog.locator('.av-item').first().innerText(),/21 May 2030/)
  await click('Review practice letter')
  assert.match(await read(),/follow-up conversation/)
  await p.keyboard.press('Escape')
  await p.locator('.av-trigger').click()
  assert.equal(await dialog.locator('.av-letter').count(),0)
+ // Replace the saved plan with an empty one. Deleted choices must stay gone on reopen.
+ await click('Unlock saved plan');await password(example);await click('Unlock')
+ await button('Remove saved choices').click()
+ for(let i=0;i<3;i++)await button('Remove').first().click()
+ await click('Save encrypted plan');await password(example)
+ await button('Replace encrypted plan').press('Enter')
+ await dialog.getByText('Saved in this browser.',{exact:true}).waitFor()
+ assert.notEqual(await saved(),cipher)
+ await openTab()
+ await click('Unlock saved plan');await password(example);await click('Unlock')
+ await dialog.getByText('Plan unlocked.').waitFor()
+ assert.match(await read(),/working plan is empty/)
+ assert.equal(await dialog.locator('.av-item').count(),0)
+ assert.equal(await button('Review practice letter').count(),0)
  await p.evaluate(k=>{const a=JSON.parse(localStorage.getItem(k));a[2]=(a[2][0]==='A'?'B':'A')+a[2].slice(1);localStorage.setItem(k,JSON.stringify(a))},key)
  await click('Unlock saved plan');await password(example);await click('Unlock')
  await dialog.getByText(/Could not open/).waitFor()
@@ -129,6 +157,13 @@ const failures=[]
    await click(mode)
    assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
   }
+  await choose(2)
+  await dialog.locator('.dev-cite summary').click()
+  assert.equal(await dialog.locator('.dev-cite a').getAttribute('href'),'https://example.invalid/hearing')
+  assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+  await p.keyboard.press('Escape')
+  await dialog.waitFor({state:'detached'})
+  await p.locator('.av-trigger').click()
  }
  // Abort a pending encryption by closing the dialog. It cannot write later.
  await choose(0);await click('Add to my plan');await choose(0)
@@ -159,7 +194,31 @@ const failures=[]
  stale=true;await p.reload();await choose(1)
  assert.match(await read(),/needs review/)
  assert.equal(await dialog.locator('blockquote').count(),0)
+ // Open an unsaved plan by keyboard, then exercise the fixture's real expiry timers.
+ stale=false
+ await p.clock.install()
+ await p.reload()
+ await dialog.locator('.av-path').first().press('Enter')
+ await button('Add to my plan').press('Enter')
+ await dialog.locator('.av-path').nth(2).press('Enter')
+ assert.equal(await dialog.locator('.av-item').count(),1)
+ await button('Save encrypted plan').press('Enter')
+ const field=dialog.locator('input[type=password]').first()
+ await field.fill(example)
+ await p.clock.fastForward('14:00')
+ assert.equal(await field.inputValue(),example)
+ await p.clock.fastForward('01:01')
+ assert.equal(await dialog.count(),0)
+ assert.equal(await p.locator('input[type=password]').count(),0)
+ await p.locator('.av-trigger').click()
+ await click('My plan')
+ assert.equal(await dialog.locator('.av-item').count(),0)
+ await p.clock.fastForward('08:01:00')
+ assert.equal(await dialog.count(),0)
+ assert(await p.locator('.gee-launch').isDisabled())
+ assert.equal(await p.evaluate(()=>localStorage.length),0)
  assert.deepEqual(failures,[])
  console.log('PASS · five journeys, six sources, 243 letter variants, encrypted plan, stale source and responsive layouts')
+ console.log('PASS · keyboard, encrypted plan reopen and replacement, idle passphrase cleanup and session expiry')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

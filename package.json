@@ -17,7 +17,9 @@
     "test:advocacy": "node run.cjs advocacy",
     "test:telemetry": "node run.cjs telemetry",
     "test:services": "node run.cjs services",
-    "test:browser": "node run.cjs browser"
+    "test:browser": "node run.cjs browser",
+    "test:beta": "node run.cjs beta",
+    "test:dashboard": "node run.cjs dashboard"
   },
   "devDependencies": {
     "playwright": "1.62.1"

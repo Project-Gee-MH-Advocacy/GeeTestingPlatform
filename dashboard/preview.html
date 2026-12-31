@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic report preview</title>
+<style>
+  body { font: 1rem/1.5 sans-serif; max-width: 52rem; margin: 1rem auto; padding: 0 .75rem; overflow-wrap: anywhere }
+  button, select, input { font: inherit; padding: .25em; margin-block: .125em; box-sizing: border-box; max-width: 100% }
+  section { margin-block: 1em }
+  summary { cursor: pointer; padding: .25em 0 }
+  details { border-bottom: 1px solid #ccc }
+</style>
+<h1>Synthetic reports</h1>
+<section aria-label="Test results">
+  <label>Build <select id="build"></select></label>
+  <p id="metrics"></p>
+  <label>Suite
+    <select id="suite">
+      <option value="">All</option><option>mac</option><option>preset</option><option>guided</option>
+    </select>
+  </label>
+  <label>Search <input type="search" id="query"></label>
+  <button id="clear">Clear filters</button>
+  <button id="csv">Export filtered CSV</button>
+  <button id="json">Export full JSON</button>
+  <p id="count" role="status"></p>
+  <div id="cases"></div>
+  <button id="previous">Previous</button>
+  <button id="next">Next</button>
+</section>
+<section aria-label="Activity">
+  <h2>Anonymous activity</h2>
+  <label>Period
+    <select id="period">
+      <option value="0">Today</option><option value="1">7 days</option><option value="2">30 days</option>
+    </select>
+  </label>
+  <p id="trends"></p>
+  <label>Source
+    <select id="source">
+      <option value="">All</option><option value="2">Same origin</option><option value="4">External</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="tools"> Automation markers only</label>
+  <p id="state" role="status"></p>
+  <div id="guests"></div>
+</section>
+</html>

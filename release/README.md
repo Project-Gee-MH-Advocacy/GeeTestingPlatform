@@ -1,12 +1,12 @@
 # Trigger the tests from another repository
 
 [Project Gee tests](../.github/workflows/tests.yml) already runs in this repository on pushes, pull requests,
-merge queues, manual runs and the `project-gee-test` dispatch event. No other repository is automatically connected.
+merge queues, manual runs and the `project-gee-test` dispatch event. Other repositories need a caller workflow.
 Choose a workflow based on what needs to be checked.
 
 | Workflow | Code under test | Where results appear |
 | --- | --- | --- |
-| [tests.yml](../.github/workflows/tests.yml) | The ten public suites and their versioned fixtures | This repository or the calling repository |
+| [tests.yml](../.github/workflows/tests.yml) | All public suites and their versioned fixtures | This repository or the calling repository |
 | [release.yml](../.github/workflows/release.yml) | The private caller's release checkout plus the 36 shared service cases | Private caller |
 | [monitor.yml](../.github/workflows/monitor.yml) | Published preview files, using the private caller's monitor | Private caller |
 
@@ -56,7 +56,7 @@ The guidance command omits the AWS-specific metric export. Neither the packaging
 | --- | --- | --- |
 | Conversations and reporting | contract, guidance, unit | Candidate chat, scoring code, session and evidence handling |
 | Pages, answers and citations | web, browser | Both built previews, the answer handler and its template, source mutations and monitor |
-| Routing and usage | web, telemetry | Actual routes, counters, guests, traffic and trends |
+| Routing and usage | web, telemetry, dashboard | Actual routes, counters, guests, traffic and trends |
 | Access and identity | access, forms, services | Candidate roles, session restoration, browser login with a local broker and generated identity templates |
 | Guidance tools and processing | advocacy, services | Candidate model policy, alerts, plan storage, mail, media processing and queues |
 | Build integrity | Release script preflight in unit | JavaScript syntax, infrastructure linting, worker bundle, ZIP and HTML generation |

@@ -10,7 +10,13 @@ After installing Playwright and Chromium, run `node run.cjs forms advocacy` for 
   and second-factor challenges. The test verifies the paths, role, cleared fields and browser storage.
 - [Advocacy](advocacy.cjs) uses the same [guided fixture](../fixtures/guided.js) as the conversation tests.
   It exercises five journeys, six source cards, 243 distinct practice letters, encrypted plan lifecycle,
-  stale references, cancellation, a full browser store and four viewport widths.
+  stale references, cancellation and a full browser store. At four viewport widths it opens a hearing
+  citation, checks for horizontal overflow and closes the panel with Escape. It closes the tab and opens
+  a fresh one in the same browser context to check that a locked plan survives, that unlocking restores
+  the date and choices, and that replacing the plan keeps deleted items out of the next session.
+  Keyboard navigation and the browser clock exercise the 15-minute idle timeout, removal of the
+  passphrase fields and unsaved items, and the eight-hour session limit. These checks use an intercepted
+  test origin. They cannot verify a Mac launcher restart, native tools or live citations.
 
 The release suite tests the actual handler, browser form and application in an authorized checkout.
 The examples here must stay synthetic.

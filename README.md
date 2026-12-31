@@ -19,7 +19,7 @@ push your branch and open a pull request against `main`. Look under **Checks** f
 
 ## Run all contributor tests
 
-Use Node.js 24 with npm and Python 3.12. Install the pinned dependencies and Chromium once.
+Use Node.js 24 with npm, Python 3.12 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
 
 ```sh
 python3 -m venv .venv
@@ -33,7 +33,7 @@ npm test
 On Linux, use `npx playwright install --with-deps chromium` if you need browser system libraries.
 The service checks use Moto to simulate AWS. Set `TEST_PYTHON` to your interpreter path if needed.
 Installation uses the network. The tests use local files, an in-memory service and a temporary
-loopback server. Allow Python to bind to 127.0.0.1 for the contract checks.
+loopback server. Allow Python and Node.js to bind to 127.0.0.1 for contract and beta checks.
 
 | Command | What it checks |
 | --- | --- |
@@ -43,10 +43,12 @@ loopback server. Allow Python to bind to 127.0.0.1 for the contract checks.
 | `npm run test:guidance` | 420 multi-turn cases covering 1,140 replies, plus source integrity and session expiry |
 | `npm run test:access` | 11 permission, invitation, history and restore scenarios in a state model |
 | `npm run test:forms` | Four sign-in roles and challenge flows with simulated responses |
-| `npm run test:advocacy` | Five journeys, 243 practice letters, saving and clearing a plan |
+| `npm run test:advocacy` | Five journeys, 243 practice letters, plan restoration, keyboard access and expiry |
 | `npm run test:services` | 36 service contracts and five simulated operational exercises |
 | `npm run test:telemetry` | 34 checks for metrics, report validation, privacy and activity |
 | `npm run test:browser` | Browser preview, source mutations, consent, safety and search |
+| `npm run test:beta` | [Beta](beta/README.md) invitations, participant and operator flows, local TLS, scorecard and offline monitoring |
+| `npm run test:dashboard` | [Dashboard](dashboard/README.md) filters, history, missing values and privacy of exported reports |
 
 See [services](services/README.md), [telemetry](telemetry/README.md), [journeys](journeys/README.md) and [browser](browser/README.md)
 for the fixture boundaries. The contract and guidance suites cover **552 cases**. The 1,140 replies are part of the 420 conversations.
@@ -55,7 +57,9 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 ## Run on GitHub
 
 [Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-runs all ten suites on branch pushes, pull requests and merge queues in this repository.
+runs every contributor suite on branch pushes, pull requests and merge queues in this repository.
+The inventory job reads `node run.cjs --matrix`. Each entry in the local runner becomes its own job.
+A failing suite leaves the other suites running.
 A `project-gee-test` repository dispatch also starts the full suite. You can also enable Actions on your fork and use
 **Actions → Project Gee tests → Run workflow** to choose a branch. A maintainer may need to
 approve a fork's first run. Each job runs independently with read-only repository access.
@@ -66,7 +70,7 @@ failed and `2` means a suite could not complete. A failure takes precedence over
 
 ## Trigger checks from another repository
 
-Use the [GitHub Actions examples](release/README.md) to call all ten public suites from another repository.
+Use the [GitHub Actions examples](release/README.md) to call all public suites from another repository.
 A private application repository can also run the complete release checks against its checkout
 and the scheduled monitor against its published preview. Those jobs require a configured private caller.
 
