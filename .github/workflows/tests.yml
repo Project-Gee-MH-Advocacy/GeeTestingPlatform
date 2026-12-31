@@ -1,0 +1,51 @@
+name: Project Gee tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gee-tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [web, unit, contract, guidance]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: matrix.suite != 'web'
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser tools
+        if: matrix.suite == 'contract' || matrix.suite == 'guidance'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: Run checks
+        run: node run.cjs "${{ matrix.suite }}"
+      - name: Save synthetic case results
+        if: ${{ !cancelled() && (matrix.suite == 'contract' || matrix.suite == 'guidance') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: gee-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: reports/gee-${{ matrix.suite }}-results.json
+          if-no-files-found: error
+          retention-days: 7

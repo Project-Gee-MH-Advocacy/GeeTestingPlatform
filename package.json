@@ -1,0 +1,15 @@
+{
+  "name": "gee-testing-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project Gee browser and routing checks with fictional data",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node run.cjs",
+    "test:web": "node web/run.cjs",
+    "test:unit": "node run.cjs unit",
+    "test:contract": "node run.cjs contract",
+    "test:guidance": "node run.cjs guidance"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

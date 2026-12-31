@@ -1,0 +1,160 @@
+{
+  "admission": {
+    "asset": "CCB3B40F",
+    "seq": 0,
+    "part": "FE9E2AA4",
+    "locator": "s. 22",
+    "url": "https://example.invalid/act#section22",
+    "spans": [
+      "detain the person for up to 48 hours for examination and treatment on receiving one medical certificate",
+      "On receipt by the director of a second medical certificate completed by a physician",
+      "the detention and treatment of that patient may be continued beyond the 48 hour period",
+      "not valid unless both it and the examination it describes are completed within the 48 hour period following the time of admission"
+    ]
+  },
+  "first": {
+    "asset": "8EDD9463",
+    "seq": 0,
+    "part": "775C11CD",
+    "locator": "Printed page 10",
+    "url": "https://example.invalid/forms#page=12",
+    "spans": [
+      "FORM 4.1",
+      "FIRST MEDICAL CERTIFICATE (INVOLUNTARY ADMISSION)"
+    ]
+  },
+  "second": {
+    "asset": "3DE4764F",
+    "seq": 0,
+    "part": "90CC2349",
+    "locator": "Printed page 12",
+    "url": "https://example.invalid/forms#page=14",
+    "spans": [
+      "FORM 4.2",
+      "SECOND MEDICAL CERTIFICATE (INVOLUNTARY ADMISSION)"
+    ]
+  },
+  "reason": {
+    "asset": "BC5DF991",
+    "seq": 0,
+    "part": "B407E29C",
+    "locator": "Printed page 24",
+    "url": "https://example.invalid/forms#page=26",
+    "spans": [
+      "FORM 13.1",
+      "YOUR RIGHTS UNDER THE MENTAL HEALTH ACT",
+      "You must be informed why you are an involuntary patient.",
+      "The doctor or nurse practitioner must write the reasons on a certificate. You can ask to see this certificate.",
+      "You may sign this form if you wish.",
+      "I understand I can ask to meet with a Rights Advisor whether I sign this or not.",
+      "They do not work for the government, facility or treatment team.",
+      "Rights Advisors meet with you in private and do not share what you talk about. Their help is free.",
+      "A Rights Advisor can help you with finding a lawyer or other legal help.",
+      "You can ask for a second medical opinion on your treatment."
+    ]
+  },
+  "notice": {
+    "asset": "CCB3B40F",
+    "seq": 0,
+    "part": "818D1C5F",
+    "locator": "s. 34",
+    "url": "https://example.invalid/act#section34",
+    "spans": [
+      "The director must give a notice to a patient on",
+      "the patient's detention in or through a designated facility under section 22 (1)",
+      "A notice under this section must be given in writing in the prescribed form and orally",
+      "If the director is satisfied that a patient was unable to understand the information in the notice at the time the notice was given to the patient, the director must give the notice again to the patient as soon as the director considers that the patient is capable of understanding the information in the notice."
+    ]
+  },
+  "advisor": {
+    "asset": "CCB3B40F",
+    "seq": 0,
+    "part": "A36030D4",
+    "locator": "s. 34.3",
+    "url": "https://example.invalid/act#section34.3",
+    "spans": [
+      "the patient is entitled to meet with an independent rights advisor",
+      "On giving a notice to a patient under section 34 or 34.1, a director",
+      "must ask the patient whether the patient desires to be contacted by a rights advisor",
+      "A request under subsection (2) (b) may be made orally or in writing."
+    ]
+  },
+  "panel": {
+    "asset": "CCB3B40F",
+    "seq": 0,
+    "part": "FD607600",
+    "locator": "s. 25",
+    "url": "https://example.invalid/act#section25",
+    "spans": [
+      "A patient detained under section 22 is entitled, at the request of the patient or a person on the patient's behalf, to a hearing by a review panel",
+      "within a prescribed time after the commencement",
+      "The purpose of a hearing under this section is to determine whether the detention of the patient should continue"
+    ]
+  },
+  "form": {
+    "asset": "397F25A9",
+    "seq": 0,
+    "part": "46FCB668",
+    "locator": "Printed page 16",
+    "url": "https://example.invalid/forms#page=18",
+    "spans": [
+      "FORM 7",
+      "APPLICATION FOR REVIEW PANEL HEARING",
+      "Request free legal representation from the Mental Health Law Program (MHLP).",
+      "discuss the availability of an advocate",
+      "If the MHLP is able to represent you, you understand that you consent to the release of your health records to the MHLP.",
+      "contact MHLP at 604-555-0102 or toll free 1-604-555-0101",
+      "Hire a lawyer in private practice to represent you;",
+      "Ask a family member, friend or near relative to represent you;",
+      "Attend the Review Panel Hearing without a representative."
+    ]
+  },
+  "opinion": {
+    "asset": "CCB3B40F",
+    "seq": 0,
+    "part": "80D96233",
+    "locator": "s. 31",
+    "url": "https://example.invalid/act#section31",
+    "spans": [
+      "may request a second medical opinion on the appropriateness of the treatment authorized by the director once in each of the following periods",
+      "the director must consider whether changes should be made in the authorized treatment for the patient and authorize changes the director considers should be made."
+    ]
+  },
+  "meeting": {
+    "asset": "BF7C4FB8",
+    "seq": 0,
+    "part": "9FA6472F",
+    "locator": "Source link",
+    "url": "https://example.invalid/meeting/",
+    "spans": [],
+    "provider": {
+      "checked": "2026-12-31",
+      "location": "Booking rights advice meetings · In hospital and While on Extended Leave",
+      "excerpts": [
+        "interpreter or other communication support",
+        "submit it on your behalf",
+        "604-555-0103 for help",
+        "not currently booking",
+        "available to people on Extended Leave"
+      ]
+    }
+  },
+  "lawyer": {
+    "asset": "DEFBEBA3",
+    "seq": 0,
+    "part": "CF42C598",
+    "locator": "Source link",
+    "url": "https://example.invalid/advocate/",
+    "spans": [],
+    "provider": {
+      "checked": "2026-12-31",
+      "location": "Review Board hearings · application and program eligibility",
+      "excerpts": [
+        "Once you have applied",
+        "toll free at 1-604-555-0101",
+        "financial eligibility criteria",
+        "Due to resource constraints"
+      ]
+    }
+  }
+}

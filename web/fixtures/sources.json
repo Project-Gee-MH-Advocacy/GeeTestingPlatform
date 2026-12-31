@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Why can’t I leave?",
+    "dataset": {
+      "key": "notice",
+      "tags": "rights forms",
+      "form": "13.1",
+      "keywords": "stay leave home let out admission admitted involuntary certificate certified medical detained held reasons here kept hospital sign signature notification"
+    }
+  },
+  {
+    "title": "How do I ask for a review hearing?",
+    "dataset": {
+      "key": "form7",
+      "tags": "forms hearing",
+      "form": "7",
+      "keywords": "apply file appeal request discharge leave home detained detention review hearing panel challenge contest application board law"
+    }
+  },
+  {
+    "title": "Can I get a second opinion about treatment?",
+    "dataset": {
+      "key": "form11",
+      "tags": "forms rights",
+      "form": "11",
+      "keywords": "opinion another second disagree dispute doctor medication treatment change medical request"
+    }
+  },
+  {
+    "title": "How do I find a rights advisor?",
+    "dataset": {
+      "key": "meeting",
+      "tags": "support",
+      "keywords": "booking meeting speak talk appointment phone call contact book meet advocate help rights advisor advice independent service hospital staff private interpretation interpreter language support extended leave iras irasbc"
+    }
+  },
+  {
+    "title": "What if I didn’t understand my rights?",
+    "dataset": {
+      "key": "law",
+      "tags": "rights",
+      "section": "34",
+      "keywords": "understand comprehension read explain aloud oral written notification notice rights again confused tell told information repeat"
+    }
+  },
+  {
+    "title": "Can I ask for an independent rights advisor?",
+    "dataset": {
+      "key": "advisor",
+      "tags": "rights support",
+      "section": "34.3",
+      "keywords": "rights advisor advice help advocate independent contact request speak talk meeting"
+    }
+  },
+  {
+    "title": "Can I ask for a review of my detention?",
+    "dataset": {
+      "key": "review",
+      "tags": "hearing rights",
+      "section": "25",
+      "keywords": "appeal request disagree challenge hearing panel review board application discharge leave home detention detained held decide continue contest"
+    }
+  },
+  {
+    "title": "Who can represent me at a review hearing?",
+    "dataset": {
+      "key": "clas",
+      "tags": "support hearing",
+      "keywords": "clas community assistance society legal help representation aid lawyer lawyers advocate hearing panel free represent representation counsel call phone contact already applied application mental health law program review board"
+    }
+  }
+]

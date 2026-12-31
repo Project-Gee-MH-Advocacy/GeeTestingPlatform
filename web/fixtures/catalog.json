@@ -1,0 +1,1545 @@
+{
+  "terms": [
+    [
+      "voluntary admission",
+      [
+        "voluntary",
+        "voluntarily",
+        "informal",
+        "self admit"
+      ],
+      [
+        "A20",
+        "A21"
+      ]
+    ],
+    [
+      "involuntary admission",
+      [
+        "involuntary",
+        "involuntarily",
+        "admitted",
+        "admission",
+        "admit",
+        "committed",
+        "certified",
+        "certification"
+      ],
+      [
+        "A22",
+        "A34"
+      ]
+    ],
+    [
+      "detention",
+      [
+        "detained",
+        "detention",
+        "hold",
+        "held",
+        "kept",
+        "locked",
+        "confined",
+        "confinement",
+        "keep",
+        "staying",
+        "stay"
+      ],
+      [
+        "A22",
+        "A23",
+        "A24"
+      ]
+    ],
+    [
+      "reasons and criteria",
+      [
+        "criteria",
+        "grounds",
+        "reason",
+        "reasons",
+        "why",
+        "basis",
+        "requirements",
+        "conditions"
+      ],
+      [
+        "A22",
+        "reason"
+      ]
+    ],
+    [
+      "medical certificates",
+      [
+        "certificate",
+        "certificates",
+        "papers",
+        "assessment",
+        "paperwork"
+      ],
+      [
+        "A22",
+        "reason"
+      ]
+    ],
+    [
+      "renewing detention",
+      [
+        "renew",
+        "renewal",
+        "renewed",
+        "renewals",
+        "extension",
+        "recertification",
+        "recertified",
+        "recertify"
+      ],
+      [
+        "A24",
+        "A23",
+        "R11"
+      ]
+    ],
+    [
+      "detention length",
+      [
+        "long",
+        "duration",
+        "days",
+        "hours",
+        "weeks",
+        "months",
+        "limit",
+        "maximum",
+        "forever",
+        "expire",
+        "expired",
+        "expiry",
+        "expires",
+        "expiration",
+        "length"
+      ],
+      [
+        "A23",
+        "A24",
+        "A22"
+      ]
+    ],
+    [
+      "discharge",
+      [
+        "leave hospital",
+        "discharge",
+        "discharged",
+        "get out",
+        "go home",
+        "release",
+        "released",
+        "leaving",
+        "leave here",
+        "let me go",
+        "let me out"
+      ],
+      [
+        "A36",
+        "A25",
+        "A33"
+      ]
+    ],
+    [
+      "rights notice",
+      [
+        "rights",
+        "notice",
+        "notified",
+        "notification",
+        "explained",
+        "read aloud"
+      ],
+      [
+        "A34",
+        "reason"
+      ]
+    ],
+    [
+      "signing forms",
+      [
+        "sign",
+        "signing",
+        "signature",
+        "signed"
+      ],
+      [
+        "reason",
+        "R11"
+      ]
+    ],
+    [
+      "a second opinion",
+      [
+        "second opinion",
+        "another opinion",
+        "opinions",
+        "different doctor",
+        "independent doctor",
+        "new doctor"
+      ],
+      [
+        "A31",
+        "R8"
+      ]
+    ],
+    [
+      "medication and treatment",
+      [
+        "medication",
+        "medications",
+        "meds",
+        "medicine",
+        "injection",
+        "injections",
+        "drugs",
+        "forced",
+        "medicate",
+        "medicated",
+        "treatment",
+        "treated",
+        "ect",
+        "electroshock"
+      ],
+      [
+        "court",
+        "A31",
+        "R8"
+      ]
+    ],
+    [
+      "consent or refusal",
+      [
+        "consent",
+        "refuse",
+        "refusal",
+        "refusing",
+        "refused",
+        "decline",
+        "object",
+        "force",
+        "forced",
+        "unwilling",
+        "without permission",
+        "say no",
+        "against my will"
+      ],
+      [
+        "court",
+        "A51",
+        "A31"
+      ]
+    ],
+    [
+      "deemed consent decision",
+      [
+        "deemed consent",
+        "court ruling",
+        "charter ruling",
+        "consent ruling",
+        "ccd"
+      ],
+      [
+        "court"
+      ]
+    ],
+    [
+      "rights advice",
+      [
+        "advisor",
+        "advisors",
+        "adviser",
+        "advisers",
+        "iras",
+        "rights advice",
+        "independent advice",
+        "advocacy",
+        "advocate",
+        "advocates"
+      ],
+      [
+        "advice",
+        "A34.3",
+        "A49",
+        "A51"
+      ]
+    ],
+    [
+      "booking a rights meeting",
+      [
+        "appointment",
+        "book",
+        "booking",
+        "arrange",
+        "meeting",
+        "meet",
+        "schedule"
+      ],
+      [
+        "book",
+        "A34.3"
+      ]
+    ],
+    [
+      "interpreter or language support",
+      [
+        "interpreter",
+        "translation",
+        "language",
+        "translator",
+        "english",
+        "accessibility",
+        "accessible",
+        "communicate"
+      ],
+      [
+        "book",
+        "A48"
+      ]
+    ],
+    [
+      "private communication",
+      [
+        "private space",
+        "speak privately",
+        "confidential meeting",
+        "confidentially",
+        "private conversation"
+      ],
+      [
+        "A48",
+        "A49"
+      ]
+    ],
+    [
+      "review hearings",
+      [
+        "panel",
+        "hearing",
+        "hearings",
+        "review board",
+        "challenge",
+        "contest",
+        "appeal",
+        "overturn",
+        "hearing date"
+      ],
+      [
+        "A25",
+        "R6",
+        "form"
+      ]
+    ],
+    [
+      "submitting an application",
+      [
+        "apply",
+        "applied",
+        "application",
+        "submitted",
+        "submit",
+        "filed",
+        "filing",
+        "file"
+      ],
+      [
+        "form",
+        "R11"
+      ]
+    ],
+    [
+      "representation and legal help",
+      [
+        "represent",
+        "representation",
+        "representative",
+        "lawyer",
+        "counsel",
+        "legal aid",
+        "legal help",
+        "solicitor"
+      ],
+      [
+        "form",
+        "charter",
+        "A25"
+      ]
+    ],
+    [
+      "cost or fees",
+      [
+        "free",
+        "cost",
+        "pay",
+        "fees",
+        "fee",
+        "charge",
+        "charges",
+        "afford",
+        "money"
+      ],
+      [
+        "A9",
+        "R4"
+      ]
+    ],
+    [
+      "documents and access to evidence",
+      [
+        "disclosure",
+        "witness",
+        "witnesses",
+        "documents",
+        "evidence",
+        "subpoena",
+        "testimony"
+      ],
+      [
+        "A24.3",
+        "R6"
+      ]
+    ],
+    [
+      "correcting a panel decision",
+      [
+        "amend",
+        "amendment",
+        "reconsider",
+        "reconsideration",
+        "clerical",
+        "mistake",
+        "panel error"
+      ],
+      [
+        "A25.1"
+      ]
+    ],
+    [
+      "court review",
+      [
+        "court",
+        "judge",
+        "judicial",
+        "supreme court",
+        "lawsuit",
+        "sue"
+      ],
+      [
+        "A33",
+        "R10"
+      ]
+    ],
+    [
+      "family and near relatives",
+      [
+        "family",
+        "relative",
+        "relatives",
+        "spouse",
+        "parent",
+        "parents",
+        "partner",
+        "mom",
+        "dad",
+        "mother",
+        "father",
+        "sister",
+        "brother",
+        "wife",
+        "husband",
+        "friend",
+        "siblings",
+        "next of kin"
+      ],
+      [
+        "A34.2",
+        "A1"
+      ]
+    ],
+    [
+      "notification or contacting someone",
+      [
+        "notify",
+        "notification",
+        "notified",
+        "inform",
+        "informed",
+        "tell",
+        "told",
+        "contact",
+        "call",
+        "contacted",
+        "contacting"
+      ],
+      [
+        "A34.2",
+        "A49"
+      ]
+    ],
+    [
+      "youth or minors",
+      [
+        "child",
+        "children",
+        "teenager",
+        "youth",
+        "teen",
+        "kid",
+        "minor",
+        "minors",
+        "son",
+        "daughter",
+        "guardian",
+        "young",
+        "underage",
+        "under sixteen"
+      ],
+      [
+        "A20",
+        "A21",
+        "A34.1"
+      ]
+    ],
+    [
+      "extended leave",
+      [
+        "extended leave",
+        "on leave",
+        "pass",
+        "temporary leave",
+        "leave conditions",
+        "community leave",
+        "day pass"
+      ],
+      [
+        "A37",
+        "A39",
+        "R9",
+        "R7"
+      ]
+    ],
+    [
+      "recall from leave",
+      [
+        "recall",
+        "recalled",
+        "called back",
+        "brought back",
+        "return",
+        "returns",
+        "revoke",
+        "revoked",
+        "stay out"
+      ],
+      [
+        "A39",
+        "R9"
+      ]
+    ],
+    [
+      "approved homes",
+      [
+        "approved home",
+        "group home"
+      ],
+      [
+        "A38",
+        "A39"
+      ]
+    ],
+    [
+      "transfer between hospitals",
+      [
+        "transfer",
+        "transfers",
+        "transferred",
+        "move",
+        "moved",
+        "relocate",
+        "switch",
+        "hospitals",
+        "another hospital",
+        "different hospital"
+      ],
+      [
+        "A35",
+        "A34"
+      ]
+    ],
+    [
+      "police and emergency admission",
+      [
+        "police",
+        "apprehend",
+        "apprehension",
+        "arrest",
+        "custody",
+        "ambulance",
+        "warrant",
+        "emergency",
+        "taken",
+        "brought"
+      ],
+      [
+        "A28",
+        "R10"
+      ]
+    ],
+    [
+      "absence without leave",
+      [
+        "absent",
+        "absence",
+        "awol",
+        "unauthorized absence",
+        "missing",
+        "leave without"
+      ],
+      [
+        "A41"
+      ]
+    ],
+    [
+      "other provinces",
+      [
+        "province",
+        "provincial",
+        "another province",
+        "out of province"
+      ],
+      [
+        "A42"
+      ]
+    ],
+    [
+      "transport",
+      [
+        "transport",
+        "transportation",
+        "transported"
+      ],
+      [
+        "A15"
+      ]
+    ],
+    [
+      "criminal proceedings",
+      [
+        "criminal",
+        "criminal code",
+        "inmate",
+        "prisoner",
+        "jail",
+        "prison",
+        "corrections"
+      ],
+      [
+        "A29",
+        "A30"
+      ]
+    ],
+    [
+      "complaints about care",
+      [
+        "complain",
+        "complaint",
+        "complaints",
+        "concern",
+        "concerns",
+        "mistreatment",
+        "mistreated",
+        "wrongdoing",
+        "staff behaviour",
+        "file a report",
+        "care quality",
+        "pclo",
+        "pcqo",
+        "ignored",
+        "poor care",
+        "report staff"
+      ],
+      [
+        "Q3",
+        "Q4",
+        "Q7"
+      ]
+    ],
+    [
+      "complaint escalation",
+      [
+        "escalate",
+        "escalation",
+        "unresolved",
+        "dissatisfied",
+        "unhappy",
+        "quality review board",
+        "complaint review",
+        "appeal complaint"
+      ],
+      [
+        "Q13",
+        "Q14",
+        "Q7"
+      ]
+    ],
+    [
+      "privacy",
+      [
+        "privacy",
+        "confidentiality",
+        "confidential",
+        "personal information",
+        "confidential information"
+      ],
+      [
+        "P30",
+        "P32",
+        "A52"
+      ]
+    ],
+    [
+      "sharing information",
+      [
+        "share",
+        "sharing",
+        "shared",
+        "disclose",
+        "disclosed",
+        "disclosure",
+        "release information",
+        "tell family"
+      ],
+      [
+        "A34.2",
+        "A52",
+        "P32"
+      ]
+    ],
+    [
+      "access to medical records",
+      [
+        "record",
+        "records",
+        "chart",
+        "charts",
+        "files",
+        "notes",
+        "file notes",
+        "medical file",
+        "health file",
+        "foippa",
+        "foi",
+        "paperwork",
+        "copy",
+        "copies",
+        "access to information"
+      ],
+      [
+        "P4",
+        "P5",
+        "P6"
+      ]
+    ],
+    [
+      "correcting personal information",
+      [
+        "correcting",
+        "correct",
+        "corrections",
+        "change",
+        "amend",
+        "amended",
+        "delete",
+        "erase",
+        "inaccurate",
+        "wrong",
+        "errors",
+        "mistakes",
+        "error",
+        "fix",
+        "inaccurate notes"
+      ],
+      [
+        "P29",
+        "P28"
+      ]
+    ],
+    [
+      "privacy breach",
+      [
+        "breach",
+        "leaked",
+        "exposed",
+        "privacy violation"
+      ],
+      [
+        "P36.3",
+        "P30"
+      ]
+    ],
+    [
+      "discrimination",
+      [
+        "discrimination",
+        "discriminate",
+        "discriminated",
+        "discriminatory",
+        "racism",
+        "racist",
+        "disability",
+        "disabilities",
+        "religion",
+        "religious",
+        "race",
+        "culture",
+        "gender",
+        "sex",
+        "identity",
+        "orientation",
+        "indigenous",
+        "accommodation",
+        "equality",
+        "unfairly",
+        "unequal",
+        "human rights"
+      ],
+      [
+        "H8",
+        "H21",
+        "H22"
+      ]
+    ],
+    [
+      "retaliation",
+      [
+        "retaliate",
+        "retaliation",
+        "punished",
+        "punishment",
+        "reprisal",
+        "threatened retaliation"
+      ],
+      [
+        "H43",
+        "Q3"
+      ]
+    ],
+    [
+      "seclusion or isolation",
+      [
+        "isolation",
+        "seclusion",
+        "secluded",
+        "isolated",
+        "secure room",
+        "solitary",
+        "locked room",
+        "quiet room",
+        "alone in room"
+      ],
+      [
+        "secure"
+      ]
+    ],
+    [
+      "physical restraints",
+      [
+        "restraint",
+        "restraints",
+        "restrained",
+        "restrain",
+        "tied down",
+        "straps",
+        "belts",
+        "physical force"
+      ],
+      [
+        "secure",
+        "Q3"
+      ]
+    ],
+    [
+      "visitors",
+      [
+        "visit",
+        "visits",
+        "visitor",
+        "visitors",
+        "visiting",
+        "visitation",
+        "see family",
+        "see friends",
+        "see my family",
+        "see my kids"
+      ],
+      [
+        "unit",
+        "advice",
+        "Q3"
+      ]
+    ],
+    [
+      "telephone or internet access",
+      [
+        "telephone",
+        "phone",
+        "phones",
+        "cellphone",
+        "cellphones",
+        "mobile",
+        "smartphone",
+        "device",
+        "computer",
+        "video",
+        "internet",
+        "wifi",
+        "laptop",
+        "call",
+        "calls"
+      ],
+      [
+        "unit",
+        "advice",
+        "Q3"
+      ]
+    ],
+    [
+      "belongings",
+      [
+        "property",
+        "belongings",
+        "clothing",
+        "clothes",
+        "personal items",
+        "possessions",
+        "wallet",
+        "confiscate",
+        "confiscated",
+        "take away"
+      ],
+      [
+        "unit",
+        "advice",
+        "Q3"
+      ]
+    ],
+    [
+      "searches",
+      [
+        "searched",
+        "searches",
+        "search",
+        "bag",
+        "bags",
+        "strip search",
+        "security",
+        "camera",
+        "cameras",
+        "surveillance"
+      ],
+      [
+        "advice",
+        "Q3"
+      ]
+    ],
+    [
+      "recording conversations",
+      [
+        "recording",
+        "audio",
+        "film",
+        "filming",
+        "photograph",
+        "photos",
+        "record a conversation",
+        "staff",
+        "record my"
+      ],
+      [
+        "unit",
+        "advice",
+        "Q3"
+      ]
+    ],
+    [
+      "communication and mail",
+      [
+        "communication",
+        "mail",
+        "letters",
+        "message",
+        "messages",
+        "email",
+        "correspondence"
+      ],
+      [
+        "advice",
+        "A48"
+      ]
+    ],
+    [
+      "religion and culture",
+      [
+        "cultural",
+        "spiritual",
+        "faith",
+        "pray",
+        "ceremony",
+        "worship",
+        "prayer"
+      ],
+      [
+        "H8"
+      ]
+    ],
+    [
+      "food and drinking water",
+      [
+        "food",
+        "meals",
+        "water",
+        "fluids",
+        "eat",
+        "drink",
+        "hungry",
+        "dietary",
+        "diet"
+      ],
+      [
+        "secure",
+        "Q3"
+      ]
+    ],
+    [
+      "care and safety",
+      [
+        "standards",
+        "dignity",
+        "hygiene",
+        "respectful",
+        "respect",
+        "bathroom",
+        "shower",
+        "sleep",
+        "outdoors",
+        "outside",
+        "exercise",
+        "fresh air"
+      ],
+      [
+        "A8",
+        "Q3"
+      ]
+    ],
+    [
+      "medical forms",
+      [
+        "form",
+        "forms"
+      ],
+      [
+        "R11"
+      ]
+    ],
+    [
+      "hospital rules",
+      [
+        "rules",
+        "policy",
+        "policies",
+        "restriction",
+        "restrictions",
+        "privileges",
+        "ban",
+        "allowed",
+        "forbidden",
+        "unit",
+        "ward",
+        "hospital rules"
+      ],
+      [
+        "A32",
+        "advice"
+      ]
+    ],
+    [
+      "timing and deadlines",
+      [
+        "when",
+        "deadline",
+        "deadlines",
+        "how soon",
+        "wait",
+        "waiting",
+        "delay",
+        "delayed",
+        "time",
+        "period",
+        "times"
+      ],
+      [
+        "A24",
+        "R6"
+      ]
+    ],
+    [
+      "already applied",
+      [
+        "already submitted",
+        "already applied",
+        "after applying",
+        "already filed"
+      ],
+      [
+        "R6"
+      ]
+    ],
+    [
+      "Charter rights",
+      [
+        "charter",
+        "constitutional",
+        "constitution",
+        "habeas"
+      ],
+      [
+        "charter",
+        "A34"
+      ]
+    ],
+    [
+      "general patient rights",
+      [
+        "rights",
+        "right",
+        "law",
+        "options",
+        "entitled",
+        "allowed",
+        "legal",
+        "illegal",
+        "lawful",
+        "unlawful"
+      ],
+      [
+        "A34",
+        "A51",
+        "advice"
+      ]
+    ],
+    [
+      "Mental Health Act section 35",
+      [
+        "section 35",
+        "s 35"
+      ],
+      [
+        "A35"
+      ]
+    ],
+    [
+      "Form 4.1",
+      [
+        "form 4.1"
+      ],
+      [
+        "R11",
+        "A22"
+      ]
+    ],
+    [
+      "Form 4.2",
+      [
+        "form 4.2"
+      ],
+      [
+        "R11",
+        "A22"
+      ]
+    ],
+    [
+      "Form 7",
+      [
+        "form 7"
+      ],
+      [
+        "R11",
+        "form",
+        "A25"
+      ]
+    ],
+    [
+      "Form 11",
+      [
+        "form 11"
+      ],
+      [
+        "R11",
+        "A31"
+      ]
+    ],
+    [
+      "Form 13.1",
+      [
+        "form 13.1"
+      ],
+      [
+        "R11",
+        "reason",
+        "A34"
+      ]
+    ]
+  ],
+  "styles": {
+    "next": "next",
+    "plain": "plain",
+    "words": "words",
+    "written": "written"
+  },
+  "intents": [
+    "What are the rules about",
+    "How can someone get help with",
+    "What are the time limits for",
+    "Who can decide about",
+    "What can someone do if they disagree about",
+    "What privacy protections apply to",
+    "What does the law say about",
+    "How can someone ask for",
+    "What can someone do about"
+  ],
+  "core": 63,
+  "sources": {
+    "A1": [
+      "Test reference A1",
+      "https://example.invalid/test/A1#section1",
+      "Fixture"
+    ],
+    "A15": [
+      "Test reference A15",
+      "https://example.invalid/test/A15#section15",
+      "Fixture"
+    ],
+    "A20": [
+      "Test reference A20",
+      "https://example.invalid/test/A20#section20",
+      "Fixture"
+    ],
+    "A21": [
+      "Test reference A21",
+      "https://example.invalid/test/A21#section21",
+      "Fixture"
+    ],
+    "A22": [
+      "Test reference A22",
+      "https://example.invalid/test/A22#section22",
+      "Fixture"
+    ],
+    "A23": [
+      "Test reference A23",
+      "https://example.invalid/test/A23#section23",
+      "Fixture"
+    ],
+    "A24": [
+      "Test reference A24",
+      "https://example.invalid/test/A24#section24",
+      "Fixture"
+    ],
+    "A24.3": [
+      "Test reference A24.3",
+      "https://example.invalid/test/A24.3",
+      "Fixture"
+    ],
+    "A25": [
+      "Test reference A25",
+      "https://example.invalid/test/A25#section25",
+      "Fixture"
+    ],
+    "A25.1": [
+      "Test reference A25.1",
+      "https://example.invalid/test/A25.1",
+      "Fixture"
+    ],
+    "A28": [
+      "Test reference A28",
+      "https://example.invalid/test/A28#section28",
+      "Fixture"
+    ],
+    "A29": [
+      "Test reference A29",
+      "https://example.invalid/test/A29#section29",
+      "Fixture"
+    ],
+    "A30": [
+      "Test reference A30",
+      "https://example.invalid/test/A30#section30",
+      "Fixture"
+    ],
+    "A31": [
+      "Test reference A31",
+      "https://example.invalid/test/A31#section31",
+      "Fixture"
+    ],
+    "A32": [
+      "Test reference A32",
+      "https://example.invalid/test/A32#section32",
+      "Fixture"
+    ],
+    "A33": [
+      "Test reference A33",
+      "https://example.invalid/test/A33#section33",
+      "Fixture"
+    ],
+    "A34": [
+      "Test reference A34",
+      "https://example.invalid/test/A34#section34",
+      "Fixture"
+    ],
+    "A34.1": [
+      "Test reference A34.1",
+      "https://example.invalid/test/A34.1",
+      "Fixture"
+    ],
+    "A34.2": [
+      "Test reference A34.2",
+      "https://example.invalid/test/A34.2",
+      "Fixture"
+    ],
+    "A34.3": [
+      "Test reference A34.3",
+      "https://example.invalid/test/A34.3",
+      "Fixture"
+    ],
+    "A35": [
+      "Test reference A35",
+      "https://example.invalid/test/A35#section35",
+      "Fixture"
+    ],
+    "A36": [
+      "Test reference A36",
+      "https://example.invalid/test/A36#section36",
+      "Fixture"
+    ],
+    "A37": [
+      "Test reference A37",
+      "https://example.invalid/test/A37#section37",
+      "Fixture"
+    ],
+    "A38": [
+      "Test reference A38",
+      "https://example.invalid/test/A38#section38",
+      "Fixture"
+    ],
+    "A39": [
+      "Test reference A39",
+      "https://example.invalid/test/A39#section39",
+      "Fixture"
+    ],
+    "A41": [
+      "Test reference A41",
+      "https://example.invalid/test/A41#section41",
+      "Fixture"
+    ],
+    "A42": [
+      "Test reference A42",
+      "https://example.invalid/test/A42#section42",
+      "Fixture"
+    ],
+    "A48": [
+      "Test reference A48",
+      "https://example.invalid/test/A48#section48",
+      "Fixture"
+    ],
+    "A49": [
+      "Test reference A49",
+      "https://example.invalid/test/A49#section49",
+      "Fixture"
+    ],
+    "A51": [
+      "Test reference A51",
+      "https://example.invalid/test/A51#section51",
+      "Fixture"
+    ],
+    "A52": [
+      "Test reference A52",
+      "https://example.invalid/test/A52#section52",
+      "Fixture"
+    ],
+    "A8": [
+      "Test reference A8",
+      "https://example.invalid/test/A8#section8",
+      "Fixture"
+    ],
+    "A9": [
+      "Test reference A9",
+      "https://example.invalid/test/A9#section9",
+      "Fixture"
+    ],
+    "H21": [
+      "Test reference H21",
+      "https://example.invalid/test/H21#section21",
+      "Fixture"
+    ],
+    "H22": [
+      "Test reference H22",
+      "https://example.invalid/test/H22#section22",
+      "Fixture"
+    ],
+    "H43": [
+      "Test reference H43",
+      "https://example.invalid/test/H43#section43",
+      "Fixture"
+    ],
+    "H8": [
+      "Test reference H8",
+      "https://example.invalid/test/H8#section8",
+      "Fixture"
+    ],
+    "P28": [
+      "Test reference P28",
+      "https://example.invalid/test/P28#section28",
+      "Fixture"
+    ],
+    "P29": [
+      "Test reference P29",
+      "https://example.invalid/test/P29#section29",
+      "Fixture"
+    ],
+    "P30": [
+      "Test reference P30",
+      "https://example.invalid/test/P30#section30",
+      "Fixture"
+    ],
+    "P32": [
+      "Test reference P32",
+      "https://example.invalid/test/P32#section32",
+      "Fixture"
+    ],
+    "P36.3": [
+      "Test reference P36.3",
+      "https://example.invalid/test/P36.3",
+      "Fixture"
+    ],
+    "P4": [
+      "Test reference P4",
+      "https://example.invalid/test/P4#section4",
+      "Fixture"
+    ],
+    "P5": [
+      "Test reference P5",
+      "https://example.invalid/test/P5#section5",
+      "Fixture"
+    ],
+    "P6": [
+      "Test reference P6",
+      "https://example.invalid/test/P6#section6",
+      "Fixture"
+    ],
+    "Q13": [
+      "Test reference Q13",
+      "https://example.invalid/test/Q13#section13",
+      "Fixture"
+    ],
+    "Q14": [
+      "Test reference Q14",
+      "https://example.invalid/test/Q14#section14",
+      "Fixture"
+    ],
+    "Q3": [
+      "Test reference Q3",
+      "https://example.invalid/test/Q3#section3",
+      "Fixture"
+    ],
+    "Q4": [
+      "Test reference Q4",
+      "https://example.invalid/test/Q4#section4",
+      "Fixture"
+    ],
+    "Q7": [
+      "Test reference Q7",
+      "https://example.invalid/test/Q7#section7",
+      "Fixture"
+    ],
+    "R10": [
+      "Test reference R10",
+      "https://example.invalid/test/R10#section10",
+      "Fixture"
+    ],
+    "R11": [
+      "Test reference R11",
+      "https://example.invalid/test/R11#section11",
+      "Fixture"
+    ],
+    "R4": [
+      "Test reference R4",
+      "https://example.invalid/test/R4#section4",
+      "Fixture"
+    ],
+    "R6": [
+      "Test reference R6",
+      "https://example.invalid/test/R6#section6",
+      "Fixture"
+    ],
+    "R7": [
+      "Test reference R7",
+      "https://example.invalid/test/R7#section7",
+      "Fixture"
+    ],
+    "R8": [
+      "Test reference R8",
+      "https://example.invalid/test/R8#section8",
+      "Fixture"
+    ],
+    "R9": [
+      "Test reference R9",
+      "https://example.invalid/test/R9#section9",
+      "Fixture"
+    ],
+    "advice": [
+      "Test reference advice",
+      "https://example.invalid/test/advice",
+      "Fixture"
+    ],
+    "book": [
+      "Test reference book",
+      "https://example.invalid/test/book",
+      "Fixture"
+    ],
+    "charter": [
+      "Test reference charter",
+      "https://example.invalid/test/charter",
+      "Fixture"
+    ],
+    "court": [
+      "Test reference court",
+      "https://example.invalid/test/court",
+      "Fixture"
+    ],
+    "form": [
+      "Test reference form",
+      "https://example.invalid/test/form",
+      "Fixture"
+    ],
+    "reason": [
+      "Test reference reason",
+      "https://example.invalid/test/reason",
+      "Fixture"
+    ],
+    "secure": [
+      "Test reference secure",
+      "https://example.invalid/test/secure",
+      "Fixture"
+    ],
+    "unit": [
+      "Test reference unit",
+      "https://example.invalid/test/unit",
+      "Fixture"
+    ]
+  },
+  "version": "0000000000000001"
+}

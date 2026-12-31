@@ -1,0 +1,442 @@
+{
+ "limits": {
+  "time": [
+   "How long can I be held?",
+   "Which certificate or renewal applies to me right now, and what dates does it cover?",
+   ""
+  ],
+  "certificates": [
+   "What are Forms 4.1 and 4.2?",
+   "Could we look at the certificate together and go over the reasons?",
+   ""
+  ],
+  "applied": [
+   "I’ve applied for a hearing. What next?",
+   "Could you help me confirm the hearing date and call about representation?",
+   ""
+  ],
+  "reason": [
+   "Why do I have to stay?",
+   "Could you show me the certificate and explain why I have to stay?",
+   ""
+  ],
+  "notice": [
+   "What are my rights?",
+   "I couldn’t take it all in. Could you go over my rights with me again?",
+   ""
+  ],
+  "sign": [
+   "Do I have to sign Form 13.1?",
+   "Can you explain what signing this form means?",
+   ""
+  ],
+  "advisor": [
+   "How do I find a rights advisor?",
+   "I’d like to meet with a rights advisor. Can we send the request together?",
+   ""
+  ],
+  "meeting": [
+   "How do I book a meeting?",
+   "Could you help me send my request today?",
+   ""
+  ],
+  "leave": [
+   "What if I’m on extended leave?",
+   "",
+   ""
+  ],
+  "panel": [
+   "How do I ask for a review hearing?",
+   "I’d like a review hearing. Could you help me fill out Form 7?",
+   ""
+  ],
+  "form": [
+   "What is Form 7?",
+   "Could you show me where I can ask for representation on Form 7?",
+   ""
+  ],
+  "lawyer": [
+   "How do I ask for free legal help?",
+   "I’ve applied for a hearing. Is someone available to represent me?",
+   ""
+  ],
+  "unavailable": [
+   "What if nobody is available?",
+   "",
+   ""
+  ],
+  "opinion": [
+   "Can I get a second opinion?",
+   "Can we check when I can ask for a second opinion and how to request it?",
+   ""
+  ],
+  "care": [
+   "How can I ask about treatment?",
+   "Can you walk me through my options and what each one would mean for me?",
+   "You deserve a clear explanation. I can’t decide whether you should accept, refuse or change a treatment. Ask a qualified clinician about the benefits, risks and alternatives for you."
+  ],
+  "concern": [
+   "How can I raise a concern?",
+   "I have a concern about my care. Who can I speak with privately about making a complaint?",
+   "It can feel hard to speak up. You could ask someone outside your care team to help you decide what to do. Nothing has been filed here."
+  ],
+  "quiet": [
+   "What if I’m scared and alone?",
+   "I’m scared. Could you stay with me for a few minutes?",
+   "You can ask someone you feel safe with to sit with you."
+  ],
+  "practice": [
+   "What can I say?",
+   "Could you give me a moment to explain what matters to me? I’d like to be heard before we decide what comes next.",
+   "You can ask for a moment to finish before someone responds."
+  ],
+  "private": [
+   "Keep personal details private",
+   "",
+   "Please keep personal details private. I can help with a general question, such as “How do I ask for a review hearing?”"
+  ],
+  "help": [
+   "How can I ask for help?",
+   "Could you stay with me while we work out the next step?",
+   ""
+  ],
+  "urgent": [
+   "I need help now.",
+   "I need urgent help. Please stay with me and get help.",
+   "Use the call button or tell someone safe nearby now. If you’re in immediate danger, contact local emergency services. Gee can’t call for you."
+  ],
+  "safety": [
+   "I’m worried about safety.",
+   "",
+   "Are you in immediate danger right now? If so, use the call button or tell someone safe nearby now. I can’t call for help."
+  ],
+  "welcome": [
+   "How can Gee help?",
+   "",
+   "I can explain common questions about involuntary care in B.C. and help you find words for a conversation. What would help most right now?"
+  ],
+  "unknown": [
+   "Try another question",
+   "",
+   "I don’t have a reliable answer for that. Try asking one general question about your rights in B.C., or reach out to an independent rights advisor."
+  ],
+  "listen": [
+   "What if nobody is listening?",
+   "Could I finish first? Then could you tell me what you heard?",
+   "Ask for a minute to finish. Then ask the other person to tell you what they heard."
+  ],
+  "hearingLanguage": [
+   "How do I ask for an interpreter at my hearing?",
+   "I need an interpreter for my hearing. Can you help me ask the Review Board?",
+   "Ask your care team to help you tell the Review Board what you need. Gee can’t arrange an interpreter."
+  ],
+  "language": [
+   "How can I ask for an interpreter?",
+   "I need an interpreter. Could you help me ask for one?",
+   "Show this sentence to a staff member. If you need help with a hearing or a rights advice meeting, choose one of the questions below."
+  ],
+  "forms": [
+   "Do I need Form 7 or Form 11?",
+   "",
+   "Choose a question below to read about a review hearing or a second opinion about treatment."
+  ],
+  "space": [
+   "Why can’t I leave this room or ward?",
+   "Could you tell me why I have to stay here and when we can review that?",
+   "Ask staff to explain what restrictions apply to you and when they will check again. Gee can’t tell why a restriction is in place."
+  ],
+  "speak": [
+   "What if I can’t speak right now?",
+   "I find it hard to talk right now. Could you give me a moment and let me write this down?",
+   "You can show someone this sentence on its own."
+  ]
+ },
+ "sources": {
+  "admission": [
+   "Mental Health Act · s. 22(1)–(5)",
+   "https://example.invalid/act#section22",
+   "CCB3B40F",
+   "FE9E2AA4",
+   "BC Mental Health Act"
+  ],
+  "first": [
+   "Form 4.1 · p. 10",
+   "https://example.invalid/forms#page=12",
+   "8EDD9463",
+   "775C11CD",
+   "BC Mental Health Form"
+  ],
+  "second": [
+   "Form 4.2 · p. 12",
+   "https://example.invalid/forms#page=14",
+   "3DE4764F",
+   "90CC2349",
+   "BC Mental Health Form"
+  ],
+  "reason": [
+   "Form 13.1 · p. 24",
+   "https://example.invalid/forms#page=26",
+   "BC5DF991",
+   "B407E29C",
+   "BC Mental Health Form"
+  ],
+  "notice": [
+   "Mental Health Act · s. 34(1)–(3)",
+   "https://example.invalid/act#section34",
+   "CCB3B40F",
+   "818D1C5F",
+   "BC Mental Health Act"
+  ],
+  "advisor": [
+   "Mental Health Act · s. 34.3(1)–(3)",
+   "https://example.invalid/act#section34.3",
+   "CCB3B40F",
+   "A36030D4",
+   "BC Mental Health Act"
+  ],
+  "panel": [
+   "Mental Health Act · s. 25(1)–(2)",
+   "https://example.invalid/act#section25",
+   "CCB3B40F",
+   "FD607600",
+   "BC Mental Health Act"
+  ],
+  "form": [
+   "Form 7 · Part A, p. 16",
+   "https://example.invalid/forms#page=18",
+   "397F25A9",
+   "46FCB668",
+   "BC Mental Health Form"
+  ],
+  "opinion": [
+   "Mental Health Act · s. 31(2)–(3)",
+   "https://example.invalid/act#section31",
+   "CCB3B40F",
+   "80D96233",
+   "BC Mental Health Act"
+  ],
+  "meeting": [
+   "Rights Advice · Booking a meeting",
+   "https://example.invalid/meeting/",
+   "BF7C4FB8",
+   "9FA6472F",
+   "Independent Rights Advice · Directory Link"
+  ],
+  "lawyer": [
+   "CLAS · Review Board hearings",
+   "https://example.invalid/advocate/",
+   "DEFBEBA3",
+   "CF42C598",
+   "Legal support · Directory Link"
+  ]
+ },
+ "resources": {
+  "request": [
+   "Form 11 · Second medical opinion (PDF)",
+   "https://example.invalid/forms/11"
+  ],
+  "application": [
+   "How to apply · Mental Health Review Board",
+   "https://example.invalid/review/"
+  ],
+  "printable": [
+   "Form 7 · Review hearing (PDF)",
+   "https://example.invalid/forms/7"
+  ]
+ },
+ "summaries": {
+  "reason": "Your medical certificate gives the reasons. You can ask to see it and have it explained.",
+  "leave": "You can request a meeting while on extended leave. In the booking instructions, choose “While on Extended Leave”. You can ask for communication support.",
+  "panel": "Ask your care team for Form 7 and help sending it to the Review Board. Nothing has been filed here.",
+  "opinion": "Open Form 11 below. Ask your care team about a second medical opinion and which timing limits apply to you."
+ },
+ "references": {
+  "listen": [],
+  "time": [
+   "admission"
+  ],
+  "certificates": [
+   "first",
+   "second",
+   "admission",
+   "opinion"
+  ],
+  "applied": [
+   "lawyer",
+   "form"
+  ],
+  "reason": [
+   "reason"
+  ],
+  "notice": [
+   "notice"
+  ],
+  "sign": [
+   "reason"
+  ],
+  "advisor": [
+   "advisor",
+   "reason"
+  ],
+  "meeting": [
+   "meeting"
+  ],
+  "hearingLanguage": [
+   "application"
+  ],
+  "language": [],
+  "forms": [
+   "printable",
+   "request"
+  ],
+  "space": [],
+  "speak": [],
+  "leave": [
+   "meeting"
+  ],
+  "panel": [
+   "panel",
+   "form",
+   "application"
+  ],
+  "form": [
+   "form",
+   "application"
+  ],
+  "lawyer": [
+   "form",
+   "lawyer"
+  ],
+  "unavailable": [
+   "form",
+   "reason"
+  ],
+  "opinion": [
+   "opinion",
+   "reason",
+   "request"
+  ],
+  "care": [],
+  "concern": [],
+  "quiet": [],
+  "practice": [],
+  "private": [],
+  "help": [
+   "reason"
+  ],
+  "urgent": [],
+  "safety": [],
+  "welcome": [],
+  "unknown": []
+ },
+ "alternatives": {
+  "reason": "Could you tell me in plain language why I have to stay?",
+  "listen": "I’d like a minute to tell you what happened in my own words.",
+  "panel": "Could we go through the hearing application and the dates together?",
+  "quiet": "Could you help me call someone I trust?",
+  "time": "Could you show me the dates on my paperwork?",
+  "hearingLanguage": "Who should I contact about getting an interpreter at my hearing?",
+  "language": "Could we ask someone to interpret for me?",
+  "speak": "Could I write my question instead of saying it out loud?",
+  "space": "Can we talk about when I can leave this space again?",
+  "certificates": "Could you help me understand the difference between my two certificates?",
+  "applied": "When is my hearing, and who can help me prepare?",
+  "notice": "Could we go through my rights again, slowly?",
+  "sign": "Can I meet with a rights advisor before I decide about signing?",
+  "advisor": "Could you help me talk privately with a rights advisor?",
+  "meeting": "Can we fill in the request for rights advice together?",
+  "form": "Could we go through Part A of Form 7 together?",
+  "lawyer": "Could you help me call the Mental Health Law Program?",
+  "opinion": "Could you help me get Form 11 for a second opinion about my treatment?",
+  "care": "What changes should I expect, and who can help if I feel worse?",
+  "concern": "Who can help me talk through a concern about my care?",
+  "practice": "I have something important to tell you. Can I finish before you respond?",
+  "help": "Could you help me reach someone I trust?"
+ },
+ "actions": {
+  "reason": [
+   "Why I have to stay",
+   "/rights#stay"
+  ],
+  "notice": [
+   "Read about my rights",
+   "/rights#explain"
+  ],
+  "panel": [
+   "Get Form 7 (PDF)",
+   "https://example.invalid/forms/7"
+  ],
+  "form": [
+   "Get Form 7 (PDF)",
+   "https://example.invalid/forms/7"
+  ],
+  "opinion": [
+   "Get Form 11 (PDF)",
+   "https://example.invalid/forms/11"
+  ],
+  "advisor": [
+   "Find a rights advisor",
+   "/get-help"
+  ],
+  "meeting": [
+   "Booking instructions",
+   "https://example.invalid/meeting/"
+  ],
+  "leave": [
+   "Booking instructions",
+   "https://example.invalid/meeting/"
+  ],
+  "hearingLanguage": [
+   "Review Board instructions",
+   "https://example.invalid/review/"
+  ],
+  "speak": [
+   "Find more words to show",
+   "/#words"
+  ],
+  "space": [
+   "Find a rights advisor",
+   "/get-help"
+  ],
+  "lawyer": [
+   "Find a hearing advocate",
+   "/get-help#review-hearing"
+  ],
+  "applied": [
+   "Call 1-604-555-0101",
+   "tel:+16045550101"
+  ],
+  "concern": [
+   "Find an advocate",
+   "/get-help"
+  ],
+  "care": [
+   "Second opinions",
+   "/rights#opinion"
+  ],
+  "unavailable": [
+   "Find a rights advisor",
+   "/get-help"
+  ],
+  "practice": [
+   "Practise what to say",
+   "/#practice"
+  ],
+  "quiet": [
+   "Find a rights advisor",
+   "/get-help"
+  ],
+  "listen": [
+   "Practise asking to be heard",
+   "/#practice"
+  ],
+  "help": [
+   "Find an advocate",
+   "/get-help"
+  ],
+  "unknown": [
+   "Find an advocate",
+   "/get-help"
+  ]
+ }
+}
