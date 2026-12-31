@@ -1,0 +1,203 @@
+{
+ "limits": {
+  "time": [
+   "How long can I be held?",
+   "Which certificate or renewal applies to me right now, and what dates does it cover?",
+   ""
+  ],
+  "certificates": [
+   "What are Forms 4.1 and 4.2?",
+   "Could we look at the certificate together and go over the reasons?",
+   ""
+  ],
+  "applied": [
+   "I’ve applied for a hearing. What next?",
+   "Could you help me confirm the hearing date and call about representation?",
+   ""
+  ],
+  "reason": [
+   "Why can’t I leave?",
+   "Could we look at the reasons on my certificate together?",
+   ""
+  ],
+  "notice": [
+   "What are my rights?",
+   "I couldn’t take it all in. Could you go over my rights with me again?",
+   ""
+  ],
+  "sign": [
+   "Do I have to sign Form 13.1?",
+   "Can you explain what signing this form means?",
+   ""
+  ],
+  "advisor": [
+   "How do I find a rights advisor?",
+   "I’d like to meet with a rights advisor. Can we send the request together?",
+   ""
+  ],
+  "meeting": [
+   "How do I book a meeting?",
+   "Could you help me send my request today?",
+   ""
+  ],
+  "leave": [
+   "What if I’m on extended leave?",
+   "",
+   ""
+  ],
+  "panel": [
+   "How do I request a review hearing?",
+   "I’d like to ask for a review hearing. Can you help me get Form 7?",
+   ""
+  ],
+  "form": [
+   "What is Form 7?",
+   "Could you show me where I can ask for representation on Form 7?",
+   ""
+  ],
+  "lawyer": [
+   "How do I ask for free legal help?",
+   "I’ve applied for a hearing. Is someone available to represent me?",
+   ""
+  ],
+  "unavailable": [
+   "What if nobody is available?",
+   "",
+   ""
+  ],
+  "opinion": [
+   "Can I get a second opinion?",
+   "Can we check when I can ask for a second opinion and how to request it?",
+   ""
+  ],
+  "care": [
+   "How can I ask about treatment?",
+   "Can you walk me through my options and what each one would mean for me?",
+   "You deserve a clear explanation. I can’t decide whether you should accept, refuse or change a treatment. Ask a qualified clinician about the benefits, risks and alternatives for you."
+  ],
+  "concern": [
+   "How can I raise a concern?",
+   "I have a concern about my care. Who can I speak with privately about making a complaint?",
+   "It can feel hard to speak up. You could ask someone outside your care team to help you decide what to do. Nothing has been filed here."
+  ],
+  "quiet": [
+   "I feel alone.",
+   "I’m having a hard time. Could you sit with me for a few minutes?",
+   "I’m glad you reached out. You don’t need perfect words to ask for company. If there’s someone nearby you feel safe with, you can show them this."
+  ],
+  "practice": [
+   "What can I say?",
+   "Could you give me a moment to explain what matters to me? I’d like to be heard before we decide what comes next.",
+   "Here’s one way to start. Change the words so they feel like yours."
+  ],
+  "private": [
+   "Keep personal details private",
+   "",
+   "Please keep personal details private. I can help with a general question, such as “How do I ask for a review hearing?”"
+  ],
+  "help": [
+   "How can I ask for help?",
+   "Could you stay with me while we work out the next step?",
+   ""
+  ],
+  "urgent": [
+   "Give me words to ask for help.",
+   "",
+   "Please use the call button now or tell someone nearby, “I need urgent help. Please stay with me and get help.” I can’t call anyone from this chat. If staff are unavailable or unsafe, tell another nearby person or contact local emergency services."
+  ],
+  "safety": [
+   "I’m worried about safety.",
+   "",
+   "Are you in immediate danger right now? If so, use the call button or tell someone safe nearby now. I can’t call for help."
+  ],
+  "welcome": [
+   "How can Gee help?",
+   "",
+   "I can explain common questions about involuntary care in B.C. and help you find words for a conversation. What would help most right now?"
+  ],
+  "unknown": [
+   "Try another question",
+   "",
+   "I don’t have a reliable answer for that in this preview. Try asking one general question about your rights in B.C., or reach out to an independent rights advisor."
+  ]
+ },
+ "sources": {
+  "admission": [
+   "Mental Health Act · s. 22(1)–(5)",
+   "https://example.invalid/act#section22",
+   "CCB3B40F",
+   "FE9E2AA4",
+   "BC Mental Health Act"
+  ],
+  "first": [
+   "Form 4.1 · p. 10",
+   "https://example.invalid/forms#page=12",
+   "8EDD9463",
+   "775C11CD",
+   "BC Mental Health Form"
+  ],
+  "second": [
+   "Form 4.2 · p. 12",
+   "https://example.invalid/forms#page=14",
+   "3DE4764F",
+   "90CC2349",
+   "BC Mental Health Form"
+  ],
+  "reason": [
+   "Form 13.1 · p. 24",
+   "https://example.invalid/forms#page=26",
+   "BC5DF991",
+   "B407E29C",
+   "BC Mental Health Form"
+  ],
+  "notice": [
+   "Mental Health Act · s. 34(1)–(3)",
+   "https://example.invalid/act#section34",
+   "CCB3B40F",
+   "818D1C5F",
+   "BC Mental Health Act"
+  ],
+  "advisor": [
+   "Mental Health Act · s. 34.3(1)–(3)",
+   "https://example.invalid/act#section34.3",
+   "CCB3B40F",
+   "A36030D4",
+   "BC Mental Health Act"
+  ],
+  "panel": [
+   "Mental Health Act · s. 25(1)–(2)",
+   "https://example.invalid/act#section25",
+   "CCB3B40F",
+   "FD607600",
+   "BC Mental Health Act"
+  ],
+  "form": [
+   "Form 7 · Part A, p. 16",
+   "https://example.invalid/forms#page=18",
+   "397F25A9",
+   "46FCB668",
+   "BC Mental Health Form"
+  ],
+  "opinion": [
+   "Mental Health Act · s. 31(2)–(3)",
+   "https://example.invalid/act#section31",
+   "CCB3B40F",
+   "80D96233",
+   "BC Mental Health Act"
+  ],
+  "meeting": [
+   "Rights Advice · Booking a meeting",
+   "https://example.invalid/meeting/",
+   "BF7C4FB8",
+   "9FA6472F",
+   "Independent Rights Advice · Directory Link"
+  ],
+  "lawyer": [
+   "CLAS · Review Board hearings",
+   "https://example.invalid/advocate/",
+   "DEFBEBA3",
+   "CF42C598",
+   "Legal support · Directory Link"
+  ]
+ }
+}

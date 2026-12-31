@@ -4,7 +4,10 @@ on:
   push:
     branches: ['**']
   pull_request:
+  merge_group:
   workflow_dispatch:
+  repository_dispatch:
+    types: [project-gee-test]
 
 permissions:
   contents: read
@@ -21,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [web, unit, contract, guidance]
+        suite: [web, unit, contract, guidance, access, forms, advocacy, telemetry, services, browser]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -31,11 +34,14 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        if: matrix.suite != 'web'
+        if: contains(fromJSON('["unit","contract","guidance","telemetry","services"]'), matrix.suite)
         with:
           python-version: '3.12'
+      - name: Install simulated service dependencies
+        if: matrix.suite == 'services'
+        run: python3 -m pip install --disable-pip-version-check -r services/requirements.txt
       - name: Install pinned browser tools
-        if: matrix.suite == 'contract' || matrix.suite == 'guidance'
+        if: contains(fromJSON('["contract","guidance","forms","advocacy","browser"]'), matrix.suite)
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium

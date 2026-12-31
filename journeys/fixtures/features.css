@@ -1,0 +1,92 @@
+*{box-sizing:border-box}body{margin:0;background:#edf6f4;font:16px/1.5 system-ui;color:#153e48}main{max-width:520px;margin:20vh auto;text-align:center}
+main button,.dev-main{background:#056859;color:white;padding:12px 20px;border:0;border-radius:18px;font:inherit;cursor:pointer}
+.gee-chat .dev-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px}
+.gee-chat .dev-tools button,.gee-chat .dev-alt{font-size:max(15px,.86em);color:#075f56;padding:6px 12px;background:#e3f3ed;border-radius:18px;min-height:44px}
+.gee-chat .dev-tools button:hover,.gee-chat .dev-alt:hover{background:#cdeae4}
+.gee-chat .dev-panel{width:min(92vw,570px);padding:0;max-height:88dvh;border:none;border-radius:22px;color:#123c47;font:inherit;background:white;box-shadow:0 18px 56px #06232d42;overflow-wrap:anywhere}
+.dev-panel::backdrop{background:#0827388f}
+.dev-panel header,.dev-panel footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dev-panel header{padding:14px 20px;background:#0b3547;color:white;position:sticky;top:0}
+.dev-panel h2,.dev-panel h3{margin:0;font-size:1.14em;line-height:1.25}
+.gee-chat .dev-x{font-size:28px;min-width:44px;padding:2px}
+.dev-panel .dev-body{padding:clamp(14px,4vw,26px);display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.dev-panel .dev-main{background:#00685f;color:white;border-radius:14px;padding:12px}
+.dev-kicker{color:#116c62;font-size:.87em;font-weight:650}
+.dev-options{display:grid;gap:10px}
+.dev-options button{color:#124b4c;border:1px solid #9bc8bd;background:#f4faf8;border-radius:12px;text-align:left;justify-content:flex-start;min-height:54px}
+.dev-options button:hover,.dev-options button[aria-pressed]{background:#d4f2eb}
+.gee-chat .dev-letter,.gee-chat .dev-next{background:#ecf6f2;border-radius:10px;padding:14px;line-height:1.45}
+.gee-chat .dev-cite{margin:2px 0 12px;color:#215968;max-width:100%;overflow-wrap:anywhere}
+.gee-chat .dev-cite summary{font-size:.92em;min-height:44px;cursor:pointer;color:#006458}
+.dev-cite blockquote{margin:10px 0;border-left:3px solid #69b7a7;padding:0 12px;white-space:pre-line;font-size:.93em}
+.dev-cite[open]{background:#f5faf9;padding:6px 12px;border-radius:12px}
+.dev-body footer{flex-wrap:wrap}
+.gee-chat .dev-state,.gee-chat small{font-size:.9em;display:block;margin-block:6px}
+@media(max-width:500px){.gee-chat .dev-tools{gap:4px}.gee-chat .dev-tools button{padding:5px 8px;font-size:15px}.gee-chat .gc-top #gee-title{font-size:1.35rem}.gee-chat .gc-top>div>div{line-height:1.2}.gee-chat .gc-bottom{gap:4px}}
+.gee-chat .dev-panel header h2{font:700 1.14em/1.25 system-ui;color:#fff;letter-spacing:-.02em}
+.gee-chat .dev-panel header{z-index:2}
+.gee-chat .dev-panel .dev-body h3{color:#123c47}
+.gee-chat .dev-panel .dev-body h3:focus{outline:none}
+.gee-chat .dev-panel .dev-options button{white-space:normal}
+.gee-chat .dev-panel :focus-visible{outline:3px solid #10779a;outline-offset:3px}
+.gee-chat .dev-panel .dev-x:focus-visible{outline-color:white}
+.gee-chat .dev-panel footer{padding-bottom:4px}
+.gee-chat .dev-cite summary:focus-visible{outline-offset:0}
+@media(max-height:480px){.gee-chat .dev-panel header{position:static}.gee-chat .gc-bottom #gee-hint{max-height:9vh;overflow:auto}}
+.gee-chat .gc-log .gc-gee:has(.dev-fact){width:min(100%,70ch);max-width:100%}
+.gee-chat .dev-fact h3{font:680 1em/1.3 system-ui;letter-spacing:-.015em;color:#104f4c;margin:0 0 .22em}
+.gee-chat .dev-fact+.dev-fact{margin-top:8px;padding-top:12px;border-top:1px solid #e0e8e1}
+.gee-chat .dev-fact .dev-cite{margin:0}
+.gee-chat .dev-fact .dev-cite summary{display:flex;align-items:center;gap:8px;font-size:max(14px,.83em);line-height:1.35;min-height:36px;padding:5px 0;list-style:none;color:#28665f;font-weight:550}
+.gee-chat .dev-fact summary::-webkit-details-marker{display:none}
+.gee-chat .dev-fact summary:before{content:"";display:block;width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin:0 3px 0 1px}
+.gee-chat .dev-fact details[open] summary:before{transform:rotate(45deg)}
+.gee-chat .gc-log .dev-next{margin:10px 0 0;border-left:3px solid #448379;border-radius:4px 10px 10px 4px;padding:12px 15px;background:#eaf4ed;color:#1b4b40;font:500 1.08em/1.42 Georgia,serif}
+.gee-chat .dev-tools{gap:3px 6px}
+.gee-chat .dev-tools button{border-radius:9px;background:transparent;color:#245b57;font-weight:550}
+.gee-chat .dev-tools button:hover{background:#e3efe9}
+.gee-chat .gc-top #gee-title{font-size:clamp(1.75rem,2.1vw,2.125rem)}
+@media(pointer:coarse){.gee-chat .dev-fact .dev-cite summary{min-height:44px}}
+@media(max-width:500px){.gee-chat .dev-tools button{font-size:14px;padding:4px 6px}.gee-chat .dev-fact+.dev-fact{padding-top:9px;margin-top:5px}}
+@media(min-width:1000px) and (pointer:fine){
+ .gee-chat .gc-log .gc-gee:has(.dev-fact){width:min(100%,78ch)}
+ .gee-chat .dev-fact h3,.gee-chat .dev-fact h3+p{display:inline}
+ .gee-chat .dev-fact h3{margin-right:.55em}
+ .gee-chat .dev-fact+.dev-fact{margin-top:5px;padding-top:9px}
+ .gee-chat .dev-fact .dev-cite summary{min-height:30px}
+ .gee-chat .gc-log .dev-next{font-size:1.03em}
+}
+.gee-chat .dev-tools #sonnet{background:#def3ed;color:#055d55}
+.gee-chat .dev-library section{border-left:3px solid #108575;padding:10px 14px;margin:10px 0;background:#eff8f5;color:#12364a}
+.gee-chat .dev-body button:disabled{opacity:.65;cursor:default}
+.gee-chat .dev-body button[hidden]{display:none}
+/* Guided practice and local reading controls. */
+.gee-chat .dev-tools #guide{background:#075e56;color:white;font-weight:650;padding-inline:16px}
+.gee-chat .dev-tools button,.gee-chat .dev-fact .dev-cite summary,.gee-chat .gc-audio button{min-height:44px}
+.gee-chat .dev-panel .dev-options button{font-size:inherit;line-height:1.4;padding:12px 16px}
+.gee-chat .dev-guide-card{min-width:0;overflow-wrap:anywhere}
+.gee-chat .dev-panel .dev-next{margin:12px 0;font-weight:550}
+.gee-chat .dev-panel header{gap:12px}
+.gee-chat .dev-location{font-size:.9em}
+.gee-chat #gc-sizes{max-height:72dvh;overflow:auto}
+.gee-chat .dev-speed{font:inherit;min-height:44px;width:100%}
+.gee-chat .dev-tools button:focus-visible,.gee-chat .dev-cite summary:focus-visible{outline:3px solid #2083aa;outline-offset:2px}
+@media(max-width:500px){
+ .gee-chat .dev-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%}
+ .gee-chat .dev-tools #draft{grid-column:span 2}
+ .gee-chat .dev-tools button,.gee-chat .dev-tools #guide{white-space:normal;padding:4px;font-size:15px;line-height:1.25}
+ .gee-chat .dev-panel .dev-body{padding:14px}
+ .gee-chat .dev-panel header{position:static}
+}
+
+.gee-chat .dev-manual summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600;color:#075e56}
+.gee-chat .dev-panel .dev-options button:focus-visible{outline-offset:2px}
+.gee-chat .dev-guide-card .dev-cite summary{min-height:44px}
+.gee-chat .dev-panel .dev-body{line-height:1.55}
+@media(prefers-reduced-motion:reduce){.gee-chat .dev-panel *{transition:none;animation:none;scroll-behavior:auto}}
+
+/* Separate the engineering score from the cited evidence. */
+.gee-chat details.dev-confidence{background:transparent;border:0;border-top:1px solid #cbdeda;border-radius:0;margin:8px 0 0;padding:0;color:#365955;font:inherit;font-size:.88em;line-height:1.45;overflow-wrap:anywhere}
+.gee-chat details.dev-confidence>summary{padding:10px 0;min-height:44px;color:#165e53;font-weight:600;cursor:pointer}
+.gee-chat details.dev-confidence>div{margin:0 0 5px}
+.gee-chat details.dev-confidence>summary:focus-visible{outline:2px solid #126458;outline-offset:2px}

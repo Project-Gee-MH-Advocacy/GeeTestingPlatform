@@ -1,0 +1,4 @@
+boto3==1.45.11
+moto[dynamodb,s3,sqs]==5.2.7
+pypdf==7.4.2
+reportlab==4.4.9

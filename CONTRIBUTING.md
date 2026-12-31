@@ -17,6 +17,10 @@ If you are fixing a bug, show which check fails before your change and passes af
 | Privacy, urgency, clearing or output checks | [tests/contract.cjs](tests/contract.cjs) | `node run.cjs contract` |
 | Follow-ups, interruptions and citations | [tests/guidance.cjs](tests/guidance.cjs) | `node run.cjs guidance` |
 | Report validation and failure handling | [tests/test_gateway.py](tests/test_gateway.py) | `node run.cjs unit` |
+| Access rules, form challenges or saved plans | [journeys](journeys/) | `node run.cjs access forms advocacy` |
+| Browser preview, consent and citations | [browser](browser/) | `node run.cjs browser` |
+| Service contracts | [services](services/) | `node run.cjs services` |
+| Telemetry and activity | [telemetry](telemetry/) | `node run.cjs telemetry` |
 
 For a new browser case give it a stable ID. Contract cases are unique by mode and ID.
 A shared case runs twice. Guided IDs use the topic, group and position. Append new examples
