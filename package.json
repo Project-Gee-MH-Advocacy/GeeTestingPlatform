@@ -19,7 +19,8 @@
     "test:services": "node run.cjs services",
     "test:browser": "node run.cjs browser",
     "test:beta": "node run.cjs beta",
-    "test:dashboard": "node run.cjs dashboard"
+    "test:dashboard": "node run.cjs dashboard",
+    "test:agent": "node run.cjs agent"
   },
   "devDependencies": {
     "playwright": "1.62.1"

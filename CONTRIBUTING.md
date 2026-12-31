@@ -16,6 +16,7 @@ Run workflow** in your fork. For cross-repository calls and private release veri
 
 | Behaviour | Edit | Quick run |
 | --- | --- | --- |
+| Java agent request and reply contracts | [agent](agent/) | `npm run test:agent` |
 | Keyword search and direct links | [web/search.cjs](web/search.cjs) | `node web/run.cjs` |
 | Routing, consent or source checks | [web](web/) | `node web/run.cjs` |
 | Privacy, urgency, clearing or output checks | [tests/contract.cjs](tests/contract.cjs) | `node run.cjs contract` |

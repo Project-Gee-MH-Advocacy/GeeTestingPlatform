@@ -6,6 +6,7 @@ const path = require('node:path')
 
 const python = process.env.TEST_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
 const suites = {
+  agent: { args: ['bash', 'agent/test.sh'] },
   web: { args: [process.execPath, 'web/run.cjs'] },
   unit: { args: [python, '-B', 'tests/test_gateway.py'] },
   access: { args: [process.execPath, 'journeys/flows.cjs'] },
@@ -32,7 +33,7 @@ const chosen = process.argv.slice(2)
 // Derive CI selection and setup from the same definitions as the local default run.
 if (chosen.length === 1 && chosen[0] === '--matrix') {
   const include = Object.entries(suites).map(([suite, spec]) => {
-    const entry = spec.args.find(arg => /\.(?:cjs|py)$/.test(arg))
+    const entry = spec.args.find(arg => /\.(?:cjs|py|sh)$/.test(arg))
     if (!/^[a-z][a-z0-9-]*$/.test(suite) || !entry || !fs.existsSync(path.join(__dirname, entry))) {
       throw new Error('Invalid suite or missing entry point for ' + suite)
     }

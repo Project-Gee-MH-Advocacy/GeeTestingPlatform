@@ -19,7 +19,7 @@ push your branch and open a pull request against `main`. Look under **Checks** f
 
 ## Run all contributor tests
 
-Use Node.js 24 with npm, Python 3.12 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
+Use Node.js 24 with npm, Python 3.12, Bash, JDK 17 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
 
 ```sh
 python3 -m venv .venv
@@ -37,6 +37,7 @@ loopback server. Allow Python and Node.js to bind to 127.0.0.1 for contract and 
 
 | Command | What it checks |
 | --- | --- |
+| `npm run test:agent` | [Java consumer contract](agent/README.md) for 17 synthetic requests, malformed responses and recovery |
 | `npm run test:web` | Question routing, search, consent, cancelled requests and corrupted source passages with a simulated browser |
 | `npm run test:unit` | Seven Python tests for scoring, report integrity, missing results and output restrictions |
 | `npm run test:contract` | 132 Chromium checks across two chat fixtures, including privacy, urgent requests, draft clearing and unsafe generated replies |
