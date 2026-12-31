@@ -49,7 +49,7 @@ Exclude private records, workstation caches, live credentials and receipts. The 
 
 ### What the private release job adds
 
-The release job carries over the 52 build-phase commands. GitHub collects reports directly.
+The release job covers all 54 build-phase commands in the migration snapshot, including the offline Nova response checks and the public resource tests for both sites. GitHub collects reports directly.
 The guidance command omits the AWS-specific metric export. Neither the packaging commands nor the tests deploy anything.
 
 | Check | Public counterpart | Additional private coverage |

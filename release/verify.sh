@@ -8,7 +8,8 @@ cd "$GEE_SOURCE_ROOT"
 export GEE_SOURCE_ROOT="$PWD"
 export NODE_PATH="$suite/node_modules${NODE_PATH:+:$NODE_PATH}"
 
-if [[ ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
+if [[ ! -f outputs/tests/gee_contract/test_nova_raw.py || ! -f outputs/tests/public_resources.py ||
+      ! -f outputs/tests/source_checks.cjs || ! -f outputs/tests/advocacy_trends.py ||
       ! -f outputs/AWS/gee-com/build.py || ! -f outputs/AWS/dev/requirements.txt ]]; then
   echo "Missing private release inputs. Use a complete current checkout containing outputs/." >&2
   exit 1
@@ -47,6 +48,7 @@ python "$suite/services/run.py"
 
 echo 'Checking the 132 chat cases and 420 guided conversations'
 GEE_REPORT="$out/gee-contract-results.json" node outputs/tests/gee_contract/run.cjs --shared-dev
+python outputs/tests/gee_contract/test_nova_raw.py
 python outputs/tests/test_gateway.py
 GUIDE_REPORT="$out/gee-guidance-results.json" python outputs/AWS/dev/gateway.py
 
@@ -102,6 +104,7 @@ python outputs/AWS/prod/public.py "$out/public.zip"
 unzip -q "$out/public.zip" -d "$tmp/public-preview"
 node outputs/AWS/prod/test-public.cjs "$tmp/public-preview"
 node outputs/tests/source_checks.cjs "$tmp/public-preview" "$out/gee-com.html"
+python outputs/tests/public_resources.py "$tmp/public-preview" "$out/gee-com.html"
 python outputs/AWS/prod/gateway/monitor.py "$tmp/public-preview"
 python outputs/AWS/prod/gateway/monitor_stack.py > "$out/public-monitor.json"
 cfn-lint -r ca-central-1 -t "$out/public-monitor.json"
