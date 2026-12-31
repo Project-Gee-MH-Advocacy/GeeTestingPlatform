@@ -19,8 +19,8 @@ do
   git clone "https://github.com/Project-Gee-MH-Advocacy/$repo.git" || exit 1
 done
 git -C GeeAgentTelemetry switch --detach 0e94a1b21cd1c87d4fbc7c458cb235e25206f51d || exit 1
-git -C GeeFrontendWebApplication switch --detach b62d476ac0c772201b4473d4e49460bf8bc56829 || exit 1
-git -C GeeHorizontalPromptAndRouting switch --detach 9a007399cb711281e7afc2cf555cac8387f5834a || exit 1
+git -C GeeFrontendWebApplication switch --detach 057cde03661640c52d3affc8c3401afa1e9be55a || exit 1
+git -C GeeHorizontalPromptAndRouting switch --detach d186d77c6314a2c6ad9071ae47c803b528e0ef3a || exit 1
 git -C GeePrivacySafeguards switch --detach 8fd0738d40212f6768c641a0e3c85fcb3f57c641 || exit 1
 cd GeeTestingPlatform
 bash modules/check.sh
