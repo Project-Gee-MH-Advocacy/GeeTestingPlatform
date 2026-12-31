@@ -8,9 +8,10 @@ If you are fixing a bug, show which check fails before your change and passes af
 3. Run `npm test` if you have Chromium installed. Otherwise, use the browser jobs on your fork.
 4. Open a pull request. Include the command you ran and any checks you could not run.
 
-Branch pushes and pull requests trigger the same suites as `npm test`. You can also select **Actions → Project Gee tests →
-Run workflow** in your fork. For cross-repository calls and private release verification, see the
-[workflow examples](release/README.md).
+Branch pushes, pull requests and merge queues trigger the same suites as `npm test` and a separate
+[source finder check](modules/README.md). In your fork, open **Actions**, select **Project Gee tests**
+or **Verify source finder integration**, then choose **Run workflow**. For cross-repository calls
+and private release verification, see the [workflow examples](release/README.md).
 
 ## Where to add cases
 
@@ -19,6 +20,7 @@ Run workflow** in your fork. For cross-repository calls and private release veri
 | Java agent request and reply contracts | [agent](agent/) | `npm run test:agent` |
 | Keyword search and direct links | [web/search.cjs](web/search.cjs) | `node web/run.cjs` |
 | Routing, consent or source checks | [web](web/) | `node web/run.cjs` |
+| Source finder controls and module integration | [modules](modules/README.md) | `bash modules/check.sh` with sibling checkouts |
 | Privacy, urgency, clearing or output checks | [tests/contract.cjs](tests/contract.cjs) | `node run.cjs contract` |
 | Follow-ups, interruptions and citations | [tests/guidance.cjs](tests/guidance.cjs) | `node run.cjs guidance` |
 | Report validation and failure handling | [tests/test_gateway.py](tests/test_gateway.py) | `node run.cjs unit` |

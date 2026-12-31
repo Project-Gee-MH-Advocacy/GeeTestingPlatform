@@ -7,7 +7,8 @@ an AWS account, an API key or access to the private backend.
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and adjacent public checkouts.
-This opt-in suite verifies the assembled frontend without adding sibling repositories to the default test runner.
+GitHub runs this check alongside the 13 contributor suites. Locally, run it separately from `npm test`
+because it needs four other public repositories.
 
 ```mermaid
 flowchart TD
@@ -34,9 +35,9 @@ node web/run.cjs
 ```
 
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
-push your branch and open a pull request against `main`. When Actions is enabled, look under **Checks** for each suite.
+push your branch and open a pull request against `main`. Look under **Checks** for the results.
 
-## Run all contributor tests
+## Run the 13 contributor suites
 
 Use Node.js 24 with npm, Python 3.12, Bash, JDK 17 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
 
@@ -76,14 +77,16 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 
 ## Run on GitHub
 
-With Actions paused, use the local commands above. When Actions is enabled,
-[Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-runs every contributor suite on branch pushes, pull requests and merge queues in this repository.
-The inventory job reads `node run.cjs --matrix`. Each entry in the local runner becomes its own job.
-A failing suite leaves the other suites running.
-A `project-gee-test` repository dispatch also starts the full suite. You can also enable Actions on your fork and use
-**Actions → Project Gee tests → Run workflow** to choose a branch. A maintainer may need to
-approve a fork's first run. Each job runs independently with read-only repository access.
+Branch pushes, pull requests, merge queues and the `project-gee-test` repository dispatch start both workflows.
+
+| Workflow | Coverage |
+| --- | --- |
+| [Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml) | The same 13 suites as `npm test`. The inventory reads `node run.cjs --matrix` and starts one job per suite. |
+| [Verify source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/modules.yml) | Builds the frontend with pinned public dependencies and exercises the source finder. |
+
+To run either workflow manually, select it under **Actions**, choose **Run workflow** and select a branch.
+Enable Actions on your fork first. A maintainer may need to approve a fork's first pull request run.
+Each job has read-only repository access. A failing suite leaves the other suites running.
 
 The contract and guidance jobs save the two synthetic JSON reports for seven days. Download them from the run summary.
 Locally, look in `reports/`. An exit code of `0` means all selected suites passed, `1` means a check

@@ -1,7 +1,13 @@
 # Source finder integration
 
-This is a local check for the public source finder and its two imported browser modules.
-It uses Node.js 24, Bash, a SHA-256 command and five adjacent public checkouts. No cloud account is required.
+The [GitHub workflow](../.github/workflows/modules.yml) builds the public source finder and checks its
+two imported browser modules. It runs on pushes, pull requests, merge queues and the `project-gee-test`
+repository dispatch. To run it manually, select **Actions → Verify source finder integration → Run workflow**.
+
+GitHub checks out the triggering revision and four pinned public repositories. A [reusable call](../release/README.md)
+uses the supplied full GeeTestingPlatform commit SHA for the tests. All five checkouts use read-only access.
+
+For a local run, use Node.js 24, Bash, a SHA-256 command and five adjacent public checkouts. No cloud account is required.
 
 ## 1. Set up the checkouts
 
@@ -12,6 +18,10 @@ for repo in GeeAgentTelemetry GeeFrontendWebApplication GeeHorizontalPromptAndRo
 do
   git clone "https://github.com/Project-Gee-MH-Advocacy/$repo.git" || exit 1
 done
+git -C GeeAgentTelemetry switch --detach 0e94a1b21cd1c87d4fbc7c458cb235e25206f51d || exit 1
+git -C GeeFrontendWebApplication switch --detach b62d476ac0c772201b4473d4e49460bf8bc56829 || exit 1
+git -C GeeHorizontalPromptAndRouting switch --detach 9a007399cb711281e7afc2cf555cac8387f5834a || exit 1
+git -C GeePrivacySafeguards switch --detach 8fd0738d40212f6768c641a0e3c85fcb3f57c641 || exit 1
 cd GeeTestingPlatform
 bash modules/check.sh
 ```

@@ -1,20 +1,21 @@
 # Trigger the tests from another repository
 
-[Project Gee tests](../.github/workflows/tests.yml) already runs in this repository on pushes, pull requests,
-merge queues, manual runs and the `project-gee-test` dispatch event. Other repositories need a caller workflow.
-Choose a workflow based on what needs to be checked.
+This repository runs the contributor suites and the assembled source finder on branch pushes, pull requests,
+merge queues and the `project-gee-test` dispatch event. Each workflow also supports manual runs.
+Use the example below to run both checks from another repository.
 
 | Workflow | Code under test | Where results appear |
 | --- | --- | --- |
-| [tests.yml](../.github/workflows/tests.yml) | All public suites and their versioned fixtures | This repository or the calling repository |
+| [tests.yml](../.github/workflows/tests.yml) | The 13 contributor suites and their versioned fixtures | This repository or the calling repository |
+| [modules.yml](../.github/workflows/modules.yml) | The public source finder and four pinned public repositories | This repository or the calling repository |
 | [release.yml](../.github/workflows/release.yml) | The private caller's release checkout plus the 36 shared service cases | Private caller |
 | [monitor.yml](../.github/workflows/monitor.yml) | Published site files, using the private caller's monitor | Private caller |
 
 ## Push, pull request or manual run
 
 For the public suites, put the following in `.github/workflows/gee-tests.yml` in the calling repository.
-Replace both occurrences of `REVIEWED_SHA` with the same reviewed 40-character GeeTestingPlatform commit ID.
-The workflow checks out the test fixtures at that revision. It does not load the calling application's code.
+Replace every `REVIEWED_SHA` with the same reviewed 40-character GeeTestingPlatform commit ID.
+The two jobs use only public inputs. The source finder job validates the supplied SHA before checking out the tests.
 
 ```yaml
 name: Project Gee checks
@@ -29,6 +30,11 @@ permissions:
 jobs:
   contributor:
     uses: Project-Gee-MH-Advocacy/GeeTestingPlatform/.github/workflows/tests.yml@REVIEWED_SHA
+    with:
+      tests_sha: REVIEWED_SHA
+
+  modules:
+    uses: Project-Gee-MH-Advocacy/GeeTestingPlatform/.github/workflows/modules.yml@REVIEWED_SHA
     with:
       tests_sha: REVIEWED_SHA
 ```

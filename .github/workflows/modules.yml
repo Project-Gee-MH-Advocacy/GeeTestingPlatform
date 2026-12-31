@@ -3,6 +3,16 @@ name: Verify source finder integration
 on:
   push:
   pull_request:
+  merge_group:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [project-gee-test]
+  workflow_call:
+    inputs:
+      tests_sha:
+        description: Reviewed full GeeTestingPlatform commit SHA
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -12,8 +22,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: Validate the pinned revision on reusable calls
+        if: contains(toJSON(inputs), '"tests_sha"')
+        env:
+          REVISION: ${{ inputs.tests_sha }}
+        run: '[[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          repository: ${{ inputs.tests_sha && 'Project-Gee-MH-Advocacy/GeeTestingPlatform' || github.repository }}
+          ref: ${{ inputs.tests_sha || github.sha }}
           path: GeeTestingPlatform
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
