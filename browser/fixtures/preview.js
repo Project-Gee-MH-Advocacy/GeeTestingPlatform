@@ -68,7 +68,7 @@ function installGeePreview(){
      <details class="gp-stats" hidden>
       <summary>Gee counts each reply. Your words stay here.</summary>
       <p>To improve Gee, we count checks passed, missed matches and replies taking at least two seconds. Your browser checks replies against prepared wording and sources. Only the outcome is counted. Ratings and bug categories are optional. We never send or log your questions or answers.</p>
-      <p>AWS in Canada receives connection details. The site owner sees ten-second totals, which may reflect one reply. Older figures are combined and expire within 15 months.</p>
+      <p>The example service receives connection details. The site owner sees ten-second totals, which may reflect one reply. Older figures are combined and expire within 15 months.</p>
      </details>
      <button type="button" class="gp-forget">Forget nickname</button>
     </div>

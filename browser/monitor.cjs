@@ -53,7 +53,7 @@ module.exports = async function monitor(browser) {
       assert.equal(Number(score.match(/([0-4])\/4 checks$/)?.[1]), scores[i])
       const link = reply.locator('a')
       if (asset) {
-        const detail = await reply.locator('details:not(.gp-confidence)').textContent()
+        const detail = await reply.locator(':scope > details:not(.gp-confidence)').textContent()
         assert.ok(detail.includes('Asset ' + asset + ' · SEQ 0'))
         const url = new URL(await link.getAttribute('href'))
         assert.equal(url.origin, 'https://example.invalid')

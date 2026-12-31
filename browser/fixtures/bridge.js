@@ -141,7 +141,7 @@ function publicAnswers(page, node, countAnswer, activity){
   }
   select.value=style
   label.append(select)
-  const explain=node('p','Only this general question, your choice and public sources go to Amazon Bedrock in Canada or the United States. Your original words stay here. AI can make mistakes.','ai-note')
+  const explain=node('p','Only this general question, your choice and public sources go to an example service in Canada or the United States. Your original words stay here. AI can make mistakes.','ai-note')
   const optin=node('label','','ai-optional'),box=node('input')
   box.type='checkbox';box.autocomplete='off'
   optin.append(box,node('span','Also count the type of question and answer style. Optional.'))
