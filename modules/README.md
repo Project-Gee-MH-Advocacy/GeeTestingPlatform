@@ -1,13 +1,8 @@
 # Source finder integration
 
-The [GitHub workflow](../.github/workflows/modules.yml) builds the public source finder and checks its
-two imported browser modules. It runs on pushes, pull requests, merge queues and the `project-gee-test`
-repository dispatch. To run it manually, select **Actions → Verify source finder integration → Run workflow**.
-
-GitHub checks out the triggering revision and four pinned public repositories. A [reusable call](../release/README.md)
-uses the supplied full GeeTestingPlatform commit SHA for the tests. All five checkouts use read-only access.
-
-For a local run, use Node.js 24, Bash, a SHA-256 command and five adjacent public checkouts. No cloud account is required.
+GitHub Actions is disabled. Use Node.js 24, Bash, a SHA-256 command and five adjacent public checkouts.
+The [workflow file](../.github/workflows/modules.yml) records the four dependency revisions.
+Use the same reviewed test revision and dependencies when reproducing a result. No cloud account is required.
 
 ## 1. Set up the checkouts
 
@@ -33,7 +28,7 @@ and check out the indicated revisions in clean sibling clones before retrying.
 
 ## 2. Interpret the result
 
-Expect two sets of nine routing and privacy tests, the aggregate counter check, three search tests,
+Expect 18 routing tests and nine privacy tests, the aggregate counter check, three search tests,
 five guide attempts and two [page checks](source-finder.test.mjs). A failure stops the runner.
 
 The page harness imports the built site modules, reads the real source list from HTML and supplies a small

@@ -5,13 +5,11 @@ If you are fixing a bug, show which check fails before your change and passes af
 
 1. Fork the repository and create a branch.
 2. Pick the smallest relevant suite below. Add a test, then run that suite locally.
-3. Run `npm test` if you have Chromium installed. Otherwise, use the browser jobs on your fork.
+3. Run `npm test` if you have Chromium installed. Otherwise, record the missing browser dependency and which suites you could run.
 4. Open a pull request. Include the command you ran and any checks you could not run.
 
-Branch pushes, pull requests and merge queues trigger the same suites as `npm test` and a separate
-[source finder check](modules/README.md). In your fork, open **Actions**, select **Project Gee tests**
-or **Verify source finder integration**, then choose **Run workflow**. For cross-repository calls
-and private release verification, see the [workflow examples](release/README.md).
+GitHub Actions is disabled. Run the [source finder check](modules/README.md) separately.
+A push, pull request or merge queue entry provides no test result. Include local evidence for the reviewed commit.
 
 ## Where to add cases
 
@@ -33,7 +31,7 @@ and private release verification, see the [workflow examples](release/README.md)
 
 To add a suite, register its command and dependencies in [run.cjs](run.cjs), add the npm shortcut
 and document the inputs and limitations. Check `node run.cjs --matrix` before pushing.
-GitHub reads that list to select suites and install Python, service dependencies and Chromium as needed.
+When enabled, GitHub reads that list to select suites and install Python, service dependencies and Chromium as needed.
 
 For a new browser case give it a stable ID. Contract cases are unique by mode and ID.
 A shared case runs twice. Guided IDs use the topic, group and position. Append new examples

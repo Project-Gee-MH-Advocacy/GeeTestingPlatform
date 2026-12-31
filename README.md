@@ -1,5 +1,9 @@
 # GeeTestingPlatform
 
+**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
+Run `npm test` for the 13 contributor suites and `bash modules/check.sh` with the pinned sibling repositories.
+Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+
 Test how Project Gee handles questions, private details, citations and interrupted conversations.
 The examples use fictional inputs and a simulated answer service. You can run them without
 an AWS account, an API key or access to the private backend.
@@ -7,7 +11,7 @@ an AWS account, an API key or access to the private backend.
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and adjacent public checkouts.
-GitHub runs this check alongside the 13 contributor suites. Locally, run it separately from `npm test`
+Run it separately from `npm test`
 because it needs four other public repositories.
 
 ```mermaid
@@ -35,7 +39,7 @@ node web/run.cjs
 ```
 
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
-push your branch and open a pull request against `main`. Look under **Checks** for the results.
+push your branch and open a pull request against `main`. Include the local result in the pull request.
 
 ## Run the 13 contributor suites
 
@@ -75,26 +79,24 @@ See [services](services/README.md), [telemetry](telemetry/README.md), [journeys]
 for the fixture boundaries. The contract and guidance suites cover **552 cases**. The 1,140 replies are part of the 420 conversations.
 The 60 emotional-support turns are deliberately ungraded for factual correctness.
 
-## Run on GitHub
+## Paused GitHub workflows
 
-Branch pushes, pull requests, merge queues and the `project-gee-test` repository dispatch start both workflows.
+The workflows below are paused, including manual and cross-repository calls. Run the local commands above.
+Both the repository setting and the individual workflows are disabled. A missing run is expected.
 
 | Workflow | Coverage |
 | --- | --- |
 | [Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml) | The same 13 suites as `npm test`. The inventory reads `node run.cjs --matrix` and starts one job per suite. |
 | [Verify source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/modules.yml) | Builds the frontend with pinned public dependencies and exercises the source finder. |
 
-To run either workflow manually, select it under **Actions**, choose **Run workflow** and select a branch.
-Enable Actions on your fork first. A maintainer may need to approve a fork's first pull request run.
-Each job has read-only repository access. A failing suite leaves the other suites running.
+Keep the synthetic contract and guidance reports local. Record the tested revision and any blocked suites.
 
-The contract and guidance jobs save the two synthetic JSON reports for seven days. Download them from the run summary.
 Locally, look in `reports/`. An exit code of `0` means all selected suites passed, `1` means a check
 failed and `2` means a suite could not complete. A failure takes precedence over a blocked suite.
 
 ## Trigger checks from another repository
 
-Use the [GitHub Actions examples](release/README.md) to call all public suites from another repository.
+The [GitHub Actions examples](release/README.md) document the paused configuration for future reference.
 A private application repository can also run the complete release checks against its checkout
 and the scheduled monitor against its published site. Those jobs require a configured private caller.
 

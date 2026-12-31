@@ -1,8 +1,10 @@
 # Trigger the tests from another repository
 
-This repository runs the contributor suites and the assembled source finder on branch pushes, pull requests,
-merge queues and the `project-gee-test` dispatch event. Each workflow also supports manual runs.
-Use the example below to run both checks from another repository.
+GitHub Actions is disabled. These examples document the configuration for a future approved restart.
+Keep workflow calls, manual dispatches, publishing and scheduled checks paused.
+Run `npm test` and the [source finder check](../modules/README.md) locally.
+For a private rehearsal, use a clean reviewed checkout and the [verification script](verify.sh) with
+`GEE_SOURCE_ROOT` pointing to that checkout. Keep all release files private.
 
 | Workflow | Code under test | Where results appear |
 | --- | --- | --- |
@@ -67,13 +69,13 @@ The guidance command omits the AWS-specific metric export. Neither the packaging
 | Guidance tools and processing | advocacy, services | Candidate model policy, alerts, plan storage, mail, media processing and queues |
 | Build integrity | Release script preflight in unit | JavaScript syntax, infrastructure linting, worker bundle, ZIP and HTML generation |
 
-A failed command stops release verification. Only a successful private default-branch push uploads the nine named
+A failed command stops release verification. When enabled, only a successful private default-branch push uploads the nine named
 release outputs for seven days. Review both reports and the package contents before switching any release consumers.
 The public jobs cannot validate these outputs. Live development-account exercises and physical device checks stay separate.
 
 ## Scheduled production checks
 
-The public browser job always runs the synthetic monitor. To check the published site, the **private** release
+When enabled, the public browser job runs the synthetic monitor. To check the published site, the **private** release
 repository can call the following workflow from a separate file on its protected default branch. Replace
 `REVIEWED_SHA` with a reviewed commit ID.
 
