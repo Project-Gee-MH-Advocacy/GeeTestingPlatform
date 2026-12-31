@@ -6,7 +6,7 @@ success, withheld evidence, cancellation, interruption and recovery.
 
 ## 1. Run the offline suite
 
-From the repository root, use Bash and a Java Development Kit (JDK) supporting Java 17.
+From the repository root, use Bash and JDK 21.
 
 ```bash
 bash agent/test.sh

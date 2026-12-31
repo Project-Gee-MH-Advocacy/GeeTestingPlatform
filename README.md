@@ -43,7 +43,7 @@ push your branch and open a pull request against `main`. Include the local resul
 
 ## Run the 13 contributor suites
 
-Use Node.js 24 with npm, Python 3.12, Bash, JDK 17 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
+Use Node.js 24 with npm, Python 3.12, Bash, JDK 21 and the OpenSSL command line. Install the pinned dependencies and Chromium once.
 
 ```sh
 python3 -m venv .venv
@@ -102,7 +102,7 @@ and the scheduled monitor against its published site. Those jobs require a confi
 
 ## Verify the Java agent contract
 
-Run `bash agent/test.sh` with JDK 17. The [consumer contract](agent/README.md) checks a synthetic DEV response,
+Run `bash agent/test.sh` with JDK 21. The [consumer contract](agent/README.md) checks a synthetic DEV response,
 rejects leaked drafts and tests recovery. This repository tests the contract against deliberately incorrect adapters.
 The private backend reruns the same checks against its packaged Java handler.
 
