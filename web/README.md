@@ -6,7 +6,7 @@ Run `node web/run.cjs` from the repository root with Node 24. The four test grou
 | --- | --- |
 | `routing.cjs` | Add fictional questions and expected heading patterns. Keep follow-ups with the question they refer to. |
 | `search.cjs` | Add a query and its expected first result, or assert an exact list for compound searches. |
-| `consent.cjs` | Simulate a reply and check the preview, request codes, visible answer or fallback. |
+| `consent.cjs` | Simulate a reply and check the selection, request codes, visible answer or fallback. |
 | `evidence.cjs` | Change one source value in memory. Confirm the original passes and the changed reply is withheld. |
 
 The checks exercise a frozen snapshot of the browser logic against an in-memory document. They cover local behaviour only. Layout, accessibility on devices, the live website, the backend and the accuracy of guidance require separate review.
@@ -15,7 +15,7 @@ The checks exercise a frozen snapshot of the browser logic against an in-memory 
 
 `consent.cjs` asks “How do I request an MHRB hearing?” The fixture recognises the Mental Health Review Board (MHRB) acronym. An unknown word or an identifier still triggers the privacy response.
 
-The test checks that Form 7 is available locally, including when AI is offline. Opening the preview sends no question. After confirmation, the simulated service receives only the approved codes. A failed evidence check or a timeout leaves Form 7 and **Find an advocate** available. A timeout triggers no automatic retry. Clearing the conversation discards a late reply.
+The test checks that Form 7 is available locally, including when AI is offline. Reviewing the selection sends no question. After confirmation, the simulated service receives only the approved codes. A failed evidence check or a timeout leaves Form 7 and **Find an advocate** available. A timeout triggers no automatic retry. Clearing the conversation discards a late reply.
 
 The harness checks numeric reports for the local and optional replies. It does not send metrics to AWS.
 

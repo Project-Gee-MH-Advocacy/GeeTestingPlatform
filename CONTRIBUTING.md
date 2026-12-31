@@ -23,7 +23,7 @@ Run workflow** in your fork. For cross-repository calls and private release veri
 | Follow-ups, interruptions and citations | [tests/guidance.cjs](tests/guidance.cjs) | `node run.cjs guidance` |
 | Report validation and failure handling | [tests/test_gateway.py](tests/test_gateway.py) | `node run.cjs unit` |
 | Access rules, form challenges or saved plans | [journeys](journeys/) | `node run.cjs access forms advocacy` |
-| Browser preview, consent and citations | [browser](browser/) | `node run.cjs browser` |
+| Browser interaction, consent and citations | [browser](browser/) | `node run.cjs browser` |
 | Service contracts | [services](services/) | `node run.cjs services` |
 | Telemetry and activity | [telemetry](telemetry/) | `node run.cjs telemetry` |
 | Beta access, scorecards and monitoring | [beta](beta/) | `node run.cjs beta` |

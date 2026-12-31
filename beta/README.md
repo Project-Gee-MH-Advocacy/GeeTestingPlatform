@@ -8,7 +8,7 @@ Use Node.js 24, Playwright Chromium, Python 3.12, OpenSSL and permission to list
 | Gate | A deterministic clock, 12 claims on one ticket, deadlines, revocation, a five-person cap, stop and simulated restart |
 | Scorecard | Five observations at 320 pixels, a missed target, reload and a critical incident |
 | Monitoring | Offline SDK validation of four fictional alarm requests, three budget notifications and malformed requests |
-| Access | Chromium at 320, 390, 768 and 1440 pixels, consent, session isolation, the shared chat preview, nickname clearing and group exit |
+| Access | Chromium at 320, 390, 768 and 1440 pixels, consent, session isolation, the shared chat interface, nickname clearing and group exit |
 | Operator | Issue, revoke, trial admission in another browser context, confirm stop and reset |
 | TLS | A one-use HTTPS responder on loopback with a temporary certificate, hostname checks, cookie flags and replay rejection |
 

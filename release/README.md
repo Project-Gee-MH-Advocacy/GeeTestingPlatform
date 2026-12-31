@@ -8,7 +8,7 @@ Choose a workflow based on what needs to be checked.
 | --- | --- | --- |
 | [tests.yml](../.github/workflows/tests.yml) | All public suites and their versioned fixtures | This repository or the calling repository |
 | [release.yml](../.github/workflows/release.yml) | The private caller's release checkout plus the 36 shared service cases | Private caller |
-| [monitor.yml](../.github/workflows/monitor.yml) | Published preview files, using the private caller's monitor | Private caller |
+| [monitor.yml](../.github/workflows/monitor.yml) | Published site files, using the private caller's monitor | Private caller |
 
 ## Push, pull request or manual run
 
@@ -55,7 +55,7 @@ The guidance command omits the AWS-specific metric export. Neither the packaging
 | Check | Public counterpart | Additional private coverage |
 | --- | --- | --- |
 | Conversations and reporting | contract, guidance, unit | Candidate chat, scoring code, session and evidence handling |
-| Pages, answers and citations | web, browser | Both built previews, the answer handler and its template, source mutations and monitor |
+| Pages, answers and citations | web, browser | Both site builds, the answer handler and its template, source mutations and monitor |
 | Routing and usage | web, telemetry, dashboard | Actual routes, counters, guests, traffic and trends |
 | Access and identity | access, forms, services | Candidate roles, session restoration, browser login with a local broker and generated identity templates |
 | Guidance tools and processing | advocacy, services | Candidate model policy, alerts, plan storage, mail, media processing and queues |
@@ -65,21 +65,21 @@ A failed command stops release verification. Only a successful private default-b
 release outputs for seven days. Review both reports and the package contents before switching any release consumers.
 The public jobs cannot validate these outputs. Live development-account exercises and physical device checks stay separate.
 
-## Scheduled production preview
+## Scheduled production checks
 
-The public browser job always runs the synthetic monitor. To check the published preview, the **private** release
+The public browser job always runs the synthetic monitor. To check the published site, the **private** release
 repository can call the following workflow from a separate file on its protected default branch. Replace
 `REVIEWED_SHA` with a reviewed commit ID.
 
 ```yaml
-name: Production preview
+name: Production site checks
 on:
   schedule:
     - cron: '17 0,6,12,18 * * *'
   workflow_dispatch:
 permissions: {}
 jobs:
-  preview:
+  site:
     permissions:
       contents: read
       id-token: write

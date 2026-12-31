@@ -66,7 +66,7 @@ loopback server. Allow Python and Node.js to bind to 127.0.0.1 for contract and 
 | `npm run test:advocacy` | Five journeys, 243 practice letters, plan restoration, keyboard access and expiry |
 | `npm run test:services` | 36 service contracts and five simulated operational exercises |
 | `npm run test:telemetry` | 34 checks for metrics, report validation, privacy and activity |
-| `npm run test:browser` | Browser preview, source mutations, consent, safety and search |
+| `npm run test:browser` | Browser interaction, source mutations, consent, safety and search |
 | `npm run test:beta` | [Beta](beta/README.md) invitations, participant and operator flows, local TLS, scorecard and offline monitoring |
 | `npm run test:dashboard` | [Dashboard](dashboard/README.md) filters, history, missing values and privacy of exported reports |
 
@@ -93,7 +93,7 @@ failed and `2` means a suite could not complete. A failure takes precedence over
 
 Use the [GitHub Actions examples](release/README.md) to call all public suites from another repository.
 A private application repository can also run the complete release checks against its checkout
-and the scheduled monitor against its published preview. Those jobs require a configured private caller.
+and the scheduled monitor against its published site. Those jobs require a configured private caller.
 
 ## Verify the Java agent contract
 

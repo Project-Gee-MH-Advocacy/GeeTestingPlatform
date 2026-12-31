@@ -2,8 +2,8 @@
 
 After installing the repository dependencies and the Playwright Chromium browser, run `node browser/run.cjs` from the repository root. A failed group does not prevent the other groups from running. Any failure makes the command exit with an error.
 
-- `monitor.cjs` runs 14 preview turns at each of two screen widths. It checks follow-ups, evidence links, confidence counts, urgent wording, fallback behavior and clearing. Two of the 28 replies are comfort responses with no factual grade.
-- `sources.cjs` runs 30 guide cases and 8 preview cases. It then injects 13 separate faults into wording, evidence and links and checks that each affected reply is withheld.
+- `monitor.cjs` runs 14 conversation turns at each of two screen widths. It checks follow-ups, evidence links, confidence counts, urgent wording, fallback behavior and clearing. Two of the 28 replies are comfort responses with no factual grade.
+- `sources.cjs` runs 30 guide cases and 8 question review cases. It then injects 13 separate faults into wording, evidence and links and checks that each affected reply is withheld.
 - `consent.cjs` exercises 86 safety inputs, including repeat cases, and 6 variations at each of three screen widths. It checks consent, question editing, what can leave the browser, mocked failures, source validation and clearing an outstanding request.
 - `search.cjs` covers source search, direct links, filter counts, empty results, focus and 200% text at 320, 390 and 1280 pixels.
 

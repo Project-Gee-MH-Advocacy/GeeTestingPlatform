@@ -1,4 +1,4 @@
-name: Production preview checks
+name: Production site checks
 on:
   workflow_call:
 
@@ -91,7 +91,7 @@ jobs:
         with:
           name: public-preview-${{ github.run_id }}
           path: ${{ runner.temp }}/preview
-      - name: Test the packaged preview at 390 and 1280 pixels
+      - name: Test the packaged site at 390 and 1280 pixels
         env:
           CI: 'true'
         run: |
