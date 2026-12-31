@@ -11,6 +11,7 @@ concurrency:
 jobs:
   read-preview:
     if: >-
+      false &&
       github.event.repository.private == true &&
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
       (github.event_name == 'workflow_dispatch' ||
@@ -95,4 +96,6 @@ jobs:
           set -euo pipefail
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
           ./node_modules/.bin/playwright install --with-deps chromium
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
           bash outputs/AWS/prod/gateway/monitor.sh "$RUNNER_TEMP/preview"

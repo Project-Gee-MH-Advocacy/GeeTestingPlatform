@@ -31,7 +31,7 @@ A push, pull request or merge queue entry provides no test result. Include local
 
 To add a suite, register its command and dependencies in [run.cjs](run.cjs), add the npm shortcut
 and document the inputs and limitations. Check `node run.cjs --matrix` before pushing.
-When enabled, GitHub reads that list to select suites and install Python, service dependencies and Chromium as needed.
+When enabled, GitHub reads that list to select suites and select JDK 21 and install Chromium as needed.
 
 For a new browser case give it a stable ID. Contract cases are unique by mode and ID.
 A shared case runs twice. Guided IDs use the topic, group and position. Append new examples

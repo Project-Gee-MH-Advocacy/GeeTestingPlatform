@@ -4,7 +4,6 @@ const { spawnSync } = require('node:child_process')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const python = process.env.TEST_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
 const suites = {
   agent: { args: ['bash', 'agent/test.sh'] },
   web: { args: [process.execPath, 'web/run.cjs'] },
@@ -13,7 +12,7 @@ const suites = {
   forms: { args: [process.execPath, 'journeys/private_form.cjs'], chromium: true },
   advocacy: { args: [process.execPath, 'journeys/advocacy.cjs'], chromium: true },
   telemetry: { args: ['bash', 'telemetry/run.sh'] },
-  services: { args: [python, '-B', 'services/run.py'], serviceDependencies: true },
+  services: { args: ['java', 'services/Run.java'] },
   browser: { args: [process.execPath, 'browser/run.cjs'], chromium: true },
   beta: { args: [process.execPath, 'beta/run.cjs'], chromium: true },
   dashboard: { args: [process.execPath, 'dashboard/run.cjs'], chromium: true },
@@ -33,14 +32,12 @@ const chosen = process.argv.slice(2)
 // Derive CI selection and setup from the same definitions as the local default run.
 if (chosen.length === 1 && chosen[0] === '--matrix') {
   const include = Object.entries(suites).map(([suite, spec]) => {
-    const entry = spec.args.find(arg => /\.(?:cjs|py|sh)$/.test(arg))
+    const entry = spec.args.find(arg => /\.(?:cjs|java|sh)$/.test(arg))
     if (!/^[a-z][a-z0-9-]*$/.test(suite) || !entry || !fs.existsSync(path.join(__dirname, entry))) {
       throw new Error('Invalid suite or missing entry point for ' + suite)
     }
     return {
       suite,
-      python: Boolean(spec.serviceDependencies),
-      services: Boolean(spec.serviceDependencies),
       chromium: Boolean(spec.chromium)
     }
   })
@@ -57,7 +54,6 @@ let status = 0
 for (const name of chosen) {
   const { args: [command, ...args], variable, report } = suites[name]
   const env = { ...process.env }
-  if (suites[name].serviceDependencies) Object.assign(env, { TEST_PYTHON: python, PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1' })
   // Always run the contributor version without an inherited private checkout.
   delete env.GEE_SOURCE_ROOT
   const output = report && path.join(__dirname, 'reports', report)

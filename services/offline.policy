@@ -1,0 +1,4 @@
+// JDK 21 only. No sockets, processes, writes or access to cloud profiles.
+grant {
+    permission java.io.FilePermission "doubles/model.json", "read";
+};

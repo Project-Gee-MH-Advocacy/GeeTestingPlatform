@@ -7,7 +7,7 @@ Keep workflow calls, manual dispatches, publishing and scheduled checks paused.
 Run `npm test` and the [source finder check](../modules/README.md) locally.
 For local verification, `bash release/verify.sh` checks and packages a clean, reviewed private checkout.
 Point `GEE_SOURCE_ROOT` to that checkout. Match the [release dependencies](../.github/workflows/release.yml),
-including JDK 21, Node.js 24, Python 3.12, Playwright 1.62.1 and cfn-lint 1.64.0. Keep all release files private.
+including JDK 21, Node.js 24 and Playwright 1.62.1. Keep all release files private.
 Packaging alone exercises neither the later Alpha and Gamma stages nor the published website.
 
 | Workflow | Code under test | Where results appear |
@@ -62,6 +62,8 @@ Exclude private records, workstation caches, live credentials and receipts. The 
 
 ### What the private release job adds
 
+The [Java template checks](Templates.java) inspect resource structure and packaged Java 21 Lambda handlers offline. They do not validate the entire CloudFormation resource specification. A maintainer can separately validate reviewed templates against AWS in the intended account before deployment.
+
 The release job uses JDK 21 and Bash for the answer Lambda, website builds and preview monitor, including the offline Nova response checks and the public resource tests for both sites. GitHub collects reports directly.
 The guidance command omits the AWS-specific metric export. Neither the packaging commands nor the tests deploy anything.
 
@@ -72,10 +74,10 @@ The guidance command omits the AWS-specific metric export. Neither the packaging
 | Routing and usage | web, telemetry, dashboard | Actual routes, counters, guests, traffic and trends |
 | Access and identity | access, forms, services | Candidate roles, session restoration, browser login with a local broker and generated identity templates |
 | Guidance tools and processing | advocacy, services | Candidate model policy, alerts, plan storage, mail, media processing and queues |
-| Build integrity | Release script preflight in unit | JavaScript syntax, infrastructure linting, worker bundle, ZIP and HTML generation |
+| Build integrity | Release script preflight in unit | JavaScript syntax, offline template checks, worker bundle, ZIP and HTML generation |
 
-A failed command stops release verification. When enabled, only a successful private default-branch push uploads the nine named
-release outputs for seven days. The answer JAR is tested locally and stays out of the website archive. Build it separately in the private checkout for a service release. Review both reports and the package contents before switching any release consumers.
+A failed command stops release verification. When enabled, only a successful private default-branch push uploads the ten named
+release outputs for seven days. The packaged `runtime.jar` supplies the page and account handlers. The answer JAR is tested locally and stays out of the website archive. Build it separately in the private checkout for a service release. Review both reports and the package contents before switching any release consumers.
 The public jobs cannot validate these outputs. Live development-account exercises and physical device checks stay separate.
 
 ## Scheduled production checks
