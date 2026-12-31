@@ -1,6 +1,8 @@
 # Offline web tests
 
-Run `node web/run.cjs` from the repository root with Node 24. The four test groups use Node’s built-in test runner. No package install, browser, cloud account or API key is needed.
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+
+Run `node web/run.cjs` from the repository root with Node.js 24. The four test groups use Node’s built-in test runner. No package install, browser, cloud account or API key is needed.
 
 | File | What to change |
 | --- | --- |
@@ -18,6 +20,12 @@ The checks exercise a frozen snapshot of the browser logic against an in-memory 
 The test checks that Form 7 is available locally, including when AI is offline. Reviewing the selection sends no question. After confirmation, the simulated service receives only the approved codes. A failed evidence check or a timeout leaves Form 7 and **Find an advocate** available. A timeout triggers no automatic retry. Clearing the conversation discards a late reply.
 
 The harness checks numeric reports for the local and optional replies. It does not send metrics to AWS.
+
+## Replay the documented answer
+
+The [README replay](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/README.md#replay-a-failed-answer)
+uses the public browser harness to check a cited reply, missing proof, a repeated citation and a late reply
+after clearing. Use the test revision named there. That older fixture has no confidence grade.
 
 ## Fixture boundaries
 

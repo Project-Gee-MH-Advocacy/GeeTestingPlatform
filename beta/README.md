@@ -1,5 +1,7 @@
 # Beta checks
 
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+
 Run `node beta/run.cjs` from the repository root after installing the shared browser and Python dependencies.
 Use Node.js 24, Playwright Chromium, Python 3.12, OpenSSL and permission to listen on loopback.
 

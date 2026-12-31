@@ -1,21 +1,26 @@
-# Trigger the tests from another repository
+# Cross-repository checks
+
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
 
 GitHub Actions is disabled. These examples document the configuration for a future approved restart.
 Keep workflow calls, manual dispatches, publishing and scheduled checks paused.
 Run `npm test` and the [source finder check](../modules/README.md) locally.
-For a private rehearsal, use a clean reviewed checkout and the [verification script](verify.sh) with
-`GEE_SOURCE_ROOT` pointing to that checkout. Keep all release files private.
+For local verification, `bash release/verify.sh` checks and packages a clean, reviewed private checkout.
+Point `GEE_SOURCE_ROOT` to that checkout. Match the [release dependencies](../.github/workflows/release.yml),
+including Node.js 24, Python 3.12, Playwright 1.62.1 and cfn-lint 1.64.0. Keep all release files private.
+Packaging alone exercises neither the later Alpha and Gamma stages nor the published website.
 
 | Workflow | Code under test | Where results appear |
 | --- | --- | --- |
 | [tests.yml](../.github/workflows/tests.yml) | The 13 contributor suites and their versioned fixtures | This repository or the calling repository |
+| [agent-contract.yml](../.github/workflows/agent-contract.yml) | Standalone Java 21 consumer contract | This repository only |
 | [modules.yml](../.github/workflows/modules.yml) | The public source finder and four pinned public repositories | This repository or the calling repository |
 | [release.yml](../.github/workflows/release.yml) | The private caller's release checkout plus the 36 shared service cases | Private caller |
 | [monitor.yml](../.github/workflows/monitor.yml) | Published site files, using the private caller's monitor | Private caller |
 
 ## Push, pull request or manual run
 
-For the public suites, put the following in `.github/workflows/gee-tests.yml` in the calling repository.
+After an approved restart, the public caller can put the following in `.github/workflows/gee-tests.yml` in the calling repository.
 Replace every `REVIEWED_SHA` with the same reviewed 40-character GeeTestingPlatform commit ID.
 The two jobs use only public inputs. The source finder job validates the supplied SHA before checking out the tests.
 
@@ -99,6 +104,6 @@ The reader job needs a protected `gee-monitor` environment in the private caller
 read access to the published index, stylesheet and logo, and decryption for those objects. The browser job receives
 only the three public files and runs without AWS credentials. No production role is used in pull request checks.
 
-Run manually first and compare the 28 monitor turns with the same release. Set the private repository variable
+Only after an approved restart, run manually first and compare the 28 monitor turns with the same release. Set the private repository variable
 `GEE_PROBE_ENABLED` to `true` to allow scheduled checks every six hours. Confirm the new reports and alerts
 before retiring the existing triggers. This repository alone does not alter any AWS resources.

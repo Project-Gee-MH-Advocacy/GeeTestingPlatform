@@ -1,5 +1,7 @@
 # Service contracts
 
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+
 From the repository root, use Python 3.12 in a virtual environment.
 
 ```sh

@@ -1,5 +1,7 @@
 # Offline telemetry checks
 
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+
 Run `python3 telemetry/run.py` from the repository root. Python 3.12's standard library is enough.
 The runner uses fictional events, numeric measurements, in-memory clients and a temporary HTML file.
 No credentials, live logs, browser or network requests are involved.

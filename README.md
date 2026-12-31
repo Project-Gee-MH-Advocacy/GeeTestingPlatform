@@ -1,18 +1,34 @@
 # GeeTestingPlatform
 
-**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
-Run `npm test` for the 13 contributor suites and `bash modules/check.sh` with the pinned sibling repositories.
-Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/quality/acceptance-cases.md)
 
-Test how Project Gee handles questions, private details, citations and interrupted conversations.
-The examples use fictional inputs and a simulated answer service. You can run them without
-an AWS account, an API key or access to the private backend.
+Test routing, consent, evidence and recovery with fictional inputs. Start with four offline browser
+groups using Node.js 24. The full contributor suite and the separate source finder checks use public
+fixtures and need no AWS account or private source code.
+
+[Quick start](#try-a-change) · [All 13 suites](#run-the-13-contributor-suites) · [Source finder](modules/README.md) · [Java contract](agent/README.md)
+
+> **Local verification** · Run `node web/run.cjs` first. Use `npm test` for the 13 suites and `bash modules/check.sh` for the separate integration.
+>
+> GitHub Actions is paused. Record the revision, commands and results in your review.
+> Keep Actions disabled until the owner explicitly resumes it.
+
+## Try a change
+
+Fork this repository, clone your fork and open its directory. With Node.js 24, run the web checks immediately.
+
+```sh
+node web/run.cjs
+```
+
+Expect four passing groups. The [web guide](web/README.md) explains what the simulated browser covers.
+Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
+push your branch and open a pull request against `main`. Include the local result in the pull request.
 
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and adjacent public checkouts.
-Run it separately from `npm test`
-because it needs four other public repositories.
+These checks need four sibling repositories and run separately from `npm test`.
 
 ```mermaid
 flowchart TD
@@ -29,17 +45,6 @@ flowchart TD
     H -->|No| I["Inspect the failing boundary"]
     H -->|Yes| J["Review the rendered page"]
 ```
-
-## Try a change
-
-Fork this repository, clone your fork and open its directory. With Node.js 24, run the web checks immediately.
-
-```sh
-node web/run.cjs
-```
-
-Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
-push your branch and open a pull request against `main`. Include the local result in the pull request.
 
 ## Run the 13 contributor suites
 
@@ -84,21 +89,25 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 The workflows below are paused, including manual and cross-repository calls. Run the local commands above.
 Both the repository setting and the individual workflows are disabled. A missing run is expected.
 
-| Workflow | Coverage |
+| Paused workflow | Local equivalent or purpose |
 | --- | --- |
-| [Project Gee tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml) | The same 13 suites as `npm test`. The inventory reads `node run.cjs --matrix` and starts one job per suite. |
-| [Verify source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/modules.yml) | Builds the frontend with pinned public dependencies and exercises the source finder. |
+| [Project Gee tests](.github/workflows/tests.yml) | `npm test` runs the 13 suites listed by `node run.cjs --matrix`. |
+| [Verify source finder integration](.github/workflows/modules.yml) | `bash modules/check.sh` builds the frontend and checks the pinned modules. |
+| [Agent consumer contract](.github/workflows/agent-contract.yml) | `bash agent/test.sh` runs the Java contract separately. It also belongs to the 13 suites. |
+| [Private checkout verification](.github/workflows/release.yml) | A private caller verifies its own release checkout. Keep outputs private. |
+| [Production site checks](.github/workflows/monitor.yml) | A private caller checks published files. The offline fixtures exercise different inputs. |
 
 Keep the synthetic contract and guidance reports local. Record the tested revision and any blocked suites.
 
 Locally, look in `reports/`. An exit code of `0` means all selected suites passed, `1` means a check
 failed and `2` means a suite could not complete. A failure takes precedence over a blocked suite.
 
-## Trigger checks from another repository
+<a name="trigger-checks-from-another-repository"></a>
 
-The [GitHub Actions examples](release/README.md) document the paused configuration for future reference.
-A private application repository can also run the complete release checks against its checkout
-and the scheduled monitor against its published site. Those jobs require a configured private caller.
+## Cross-repository checks
+
+The [caller examples](release/README.md) document the paused configuration for a future approved restart.
+A successful local test supplies no evidence of a deployment or a live monitor run.
 
 ## Verify the Java agent contract
 

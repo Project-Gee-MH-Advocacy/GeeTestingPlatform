@@ -1,5 +1,7 @@
 # GeeTestingPlatform agent contract
 
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+
 The [Java consumer contract](src/com/projectgee/testing/AgentContract.java) exercises a synthetic
 development handler with a fixed library question. It checks exactly what a caller can see after
 success, withheld evidence, cancellation, interruption and recovery.
