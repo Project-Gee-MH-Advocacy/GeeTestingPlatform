@@ -4,7 +4,7 @@
 
 Test routing, consent, evidence and recovery with fictional inputs. Start with four offline browser
 groups using Node.js 24. The 13 contributor suites use public fixtures and need no AWS account.
-The separate source finder integration needs read access to two private repositories,
+The source finder integration also uses two public repositories,
 **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**.
 
 [Quick start](#try-a-change) · [Test the source finder](#test-the-modular-source-finder) ·
@@ -42,7 +42,7 @@ npm run test:scripts -- --all
 ~~~
 
 The first command checks this repo. The second checks one sibling.
-The last checks all 11 Project Gee repos, including both private checkouts.
+The last checks all 11 Project Gee repos.
 Keep the checkouts side by side. Without the privacy repo, the telemetry
 test checks the missing dependency message. The tests use local fixtures
 and make no deployments.
@@ -90,7 +90,7 @@ other code. Its three reports contribute to one repository total.
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and four sibling checkouts.
-The two private checkouts supply the routing and privacy modules and their tests. This suite runs separately from `npm test`.
+The prompts and privacy checkouts supply the two browser modules and their tests. This suite runs separately from `npm test`.
 
 ```mermaid
 flowchart TD
