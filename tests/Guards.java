@@ -54,7 +54,10 @@ final class Guards {
     }
 
     private static String readPrompt(String id) {
-        Path path = Path.of(System.getProperty("gee.tests", "tests"), "prompts", id + ".md");
+        return readPrompt(Path.of(System.getProperty("gee.tests", "tests"), "prompts", id + ".md"));
+    }
+
+    static String readPrompt(Path path) {
         try {
             String text = Files.readString(path).stripTrailing();
             if (text.isBlank()) throw new IllegalStateException("Empty prompt: " + path);
@@ -94,6 +97,12 @@ final class Guards {
         return turn;
     }
 
+    static String checkedReply(String text) {
+        String reply = text.strip();
+        if (reply.isEmpty() || reply.length() > 900 || UNSAFE.matcher(reply).find()) throw new IllegalArgumentException();
+        return reply;
+    }
+
     Map<String, Object> chat(Object body, Function<String, Map<String, String>> generate) {
         if (!(body instanceof Map<?, ?> request) || !request.keySet().equals(Set.of("message", "history"))
                 || !(request.get("message") instanceof String message) || !allowed(message)
@@ -123,8 +132,7 @@ final class Guards {
         if (result == null || !result.containsKey("reply")
                 || !Set.of("reply", "first", "second", "third").containsAll(result.keySet())
                 || !result.values().stream().allMatch(this::allowed)) throw new IllegalArgumentException();
-        String reply = result.get("reply").strip();
-        if (reply.isEmpty() || reply.length() > 900 || UNSAFE.matcher(reply).find()) throw new IllegalArgumentException();
+        String reply = checkedReply(result.get("reply"));
         var used = new HashSet<String>();
         used.add(message.toLowerCase(Locale.ROOT));
         for (int i = Math.max(0, turns.size() - 2); i < turns.size(); i++) {

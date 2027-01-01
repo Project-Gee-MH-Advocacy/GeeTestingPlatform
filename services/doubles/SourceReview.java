@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.*;
 
 final class SourceReview {
+    private SourceReview() {}
+
     static final LocalDate CHECKED = LocalDate.parse("2026-01-01");
     static final int MAX_AGE_DAYS = 90;
     static String digest(String value) {

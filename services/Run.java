@@ -10,21 +10,24 @@ import javax.tools.ToolProvider;
 
 /** JDK 21 source launcher. Keep the checkout and synthetic fixtures in different processes. */
 final class Run {
-    private static final Path HERE = Path.of(System.getProperty("jdk.launcher.sourcefile")).toAbsolutePath().getParent();
     private static final Path JDK = Path.of(System.getProperty("java.home"));
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 0 || Runtime.version().feature() != 21) {
+        Path here = Path.of(System.getProperty("jdk.launcher.sourcefile")).toAbsolutePath().getParent();
+        launch(args, Runtime.version().feature(), here, System.getenv("GEE_SOURCE_ROOT"));
+    }
+
+    static void launch(String[] args, int feature, Path here, String root) throws Exception {
+        if (args.length != 0 || feature != 21) {
             throw new IllegalArgumentException("Run java services/Run.java with JDK 21");
         }
         Path tmp = Files.createTempDirectory("gee-contracts-");
         try {
-            compile(tmp);
-            String root = System.getenv("GEE_SOURCE_ROOT");
+            compile(here, tmp);
             var vm = new ProcessBuilder(JDK.resolve("bin/java").toString(), "--limit-modules", "java.base",
-                    "-Djava.security.manager", "-Djava.security.policy==" + HERE.resolve("offline.policy").toUri(),
+                    "-Djava.security.manager", "-Djava.security.policy==" + here.resolve("offline.policy").toUri(),
                     "-cp", tmp.toString(), "ServiceCases", root == null ? "public" : "manifest");
-            vm.directory(HERE.toFile());
+            vm.directory(here.toFile());
             vm.environment().clear();
             if (root == null) {
                 if (vm.inheritIO().start().waitFor() != 0) throw new AssertionError("Service tests failed");
@@ -42,12 +45,12 @@ final class Run {
         }
     }
 
-    private static void compile(Path tmp) throws Exception {
+    private static void compile(Path here, Path tmp) throws Exception {
         var opts = new ArrayList<>(List.of("--release", "21", "-Xlint:all", "-Werror", "-proc:none",
                 "-encoding", "UTF-8", "-classpath", tmp.toString(), "-d", tmp.toString(),
-                HERE.resolve("../tests/Json.java").toString()));
+                here.resolve("../tests/Json.java").toString()));
         for (String dir : List.of("cases", "doubles")) {
-            try (var files = Files.list(HERE.resolve(dir))) {
+            try (var files = Files.list(here.resolve(dir))) {
                 files.map(Path::toString).filter(p -> p.endsWith(".java")).sorted().forEach(opts::add);
             }
         }
@@ -55,7 +58,7 @@ final class Run {
             throw new IllegalStateException("Service fixture compilation failed");
     }
 
-    private static void privateCases(Path root, Set<String> missing, Path tmp) throws Exception {
+    static void privateCases(Path root, Set<String> missing, Path tmp) throws Exception {
         Path script = root.resolve("outputs/tests/services.sh");
         if (!Files.isRegularFile(script) || !script.toRealPath().startsWith(root) ||
                 !Files.isDirectory(root.resolve("outputs/AWS/dev")) || !Files.isDirectory(root.resolve("outputs/AWS/prod")))

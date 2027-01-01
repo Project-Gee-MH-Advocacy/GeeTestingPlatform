@@ -30,7 +30,7 @@ final class TestGateway {
         return new LinkedHashMap<>(Map.of("checks", checks, "result", result, "ms", ms, "unexpectedRecovery", recovery));
     }
 
-    private static List<Map<String, Object>> fixture() {
+    static List<Map<String, Object>> fixture() {
         var rows = new ArrayList<Map<String, Object>>();
         Gateway.EXPECTED.forEach((id, count) -> {
             var answers = new ArrayList<Map<String, Object>>();
@@ -44,7 +44,7 @@ final class TestGateway {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<Map<String, Object>> first(List<Map<String, Object>> rows) {
+    static List<Map<String, Object>> first(List<Map<String, Object>> rows) {
         return (List<Map<String, Object>>) rows.get(0).get("answers");
     }
 

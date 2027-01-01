@@ -203,7 +203,7 @@ final class Metrics {
                 boolean incomplete = marks.equals("8");
                 tally(totals, "ClaimAudits", true);
                 for (char mark : marks.toCharArray()) {
-                    if (mark >= '1' && mark <= '6') tally(totals, CLAIMS.get(mark - '0'), true);
+                    if ("123456".indexOf(mark) >= 0) tally(totals, CLAIMS.get(mark - '0'), true);
                     tally(totals, "ClaimsPresented", outcome == 1 && mark == '1');
                 }
                 tally(totals, "ClaimAuditIncomplete", incomplete);

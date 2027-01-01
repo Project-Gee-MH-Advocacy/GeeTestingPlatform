@@ -18,9 +18,12 @@ final class Model {
     Map<String, ?> lastRequest, quotaRequest;
 
     Model() {
+        this(Path.of("doubles"));
+    }
+    Model(Path fixtures) {
         try {
-            var config = (Map<?,?>) Json.parse(Files.readString(Path.of("doubles/model.json")));
-            activationPrompt = Files.readString(Path.of("doubles/prompts/activation.md")).stripTrailing();
+            var config = (Map<?,?>) Json.parse(Files.readString(fixtures.resolve("model.json")));
+            activationPrompt = Files.readString(fixtures.resolve("prompts/activation.md")).stripTrailing();
             if (activationPrompt.isBlank()) throw new IllegalStateException("Empty activation prompt");
             model = (String) config.get("modelId");
             enabled = (boolean) config.get("enabled");
@@ -79,6 +82,10 @@ final class Model {
         deliveries.add("dev@example.invalid");
         sent.add(outcome);
     }
+    void verifyActivation(String result) {
+        if (!result.equals("answered") || !PROFILE.equals(returnedModel)) throw new IllegalArgumentException();
+        verified = true;
+    }
     String watch() {
         if (!verified) {
             try {
@@ -87,8 +94,7 @@ final class Model {
                 if (!state.equals("ready")) throw new IllegalArgumentException();
                 String result = turn(Map.of("operation", "activate", "topic", "map"), 1000);
                 if (result.equals("cooldown")) return result;
-                if (!result.equals("answered") || !PROFILE.equals(returnedModel)) throw new IllegalArgumentException();
-                verified = true;
+                verifyActivation(result);
             } catch (IllegalArgumentException failure) {
                 notifyOwner("blocked");
                 throw failure;

@@ -34,9 +34,13 @@ final class BuildFeed {
         int start = tag + TAG.length(), end = html.indexOf("</script>",start);
         String replacement = pack(data);
         if (end < 0 || html.substring(start,end).equals(replacement)) return;
+        replaceIfUnchanged(file, html, html.substring(0,start) + replacement + html.substring(end));
+    }
+
+    static void replaceIfUnchanged(Path file, String html, String updated) throws IOException {
         Path temp = Files.createTempFile(file.toAbsolutePath().getParent(), ".gee-", ".html");
         try {
-            Files.writeString(temp,html.substring(0,start) + replacement + html.substring(end));
+            Files.writeString(temp,updated);
             try (var channel = FileChannel.open(temp,StandardOpenOption.WRITE)) { channel.force(true); }
             if (Files.readString(file).equals(html))
                 Files.move(temp,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
@@ -59,7 +63,9 @@ final class BuildFeed {
         return value instanceof Number n && n.doubleValue() >= 0 && n.doubleValue() <= limit;
     }
 
-    static Map<String,Object> metrics(Map<?,?> event) {
+    static Map<String,Object> metrics(Object input) {
+        Gateway.require(input instanceof Map<?,?>);
+        var event = (Map<?,?>) input;
         Gateway.require("PublicPreview".equals(event.get("Suite")) && "GeeGateway".equals(event.get("Service")));
         Gateway.require(event.get("_aws") instanceof Map<?,?> aws && aws.get("CloudWatchMetrics") instanceof List<?> rows
             && !rows.isEmpty() && rows.get(0) instanceof Map<?,?> first && "ProjectGee/Test".equals(first.get("Namespace")));
@@ -103,7 +109,7 @@ final class BuildFeed {
                         int start = text.indexOf('{');
                         if (start < 0) continue;
                         try {
-                            if (Json.parse(text.substring(start)) instanceof Map<?,?> data) reports.add(metrics(data));
+                            reports.add(metrics(Json.parse(text.substring(start))));
                         } catch (IllegalArgumentException ignored) {
                             // Retain no unstructured log content.
                         }
