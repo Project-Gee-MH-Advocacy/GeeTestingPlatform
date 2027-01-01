@@ -131,7 +131,25 @@ final class TestGateway {
         Function<String, Map<String, String>> safe = payload -> Map.of("reply", "A quiet walk can be pleasant.");
         var request = Map.of("message", "Tell me a story.", "history", List.of());
         var first = guards.chat(request, safe);
-        check(((List<?>) first.remove("suggestions")).size() == 3);
+        Path prompts = Path.of(System.getProperty("gee.tests", "tests"), "prompts");
+        String story = Files.readString(prompts.resolve("adventure.md")).stripTrailing();
+        String joke = Files.readString(prompts.resolve("joke.md")).stripTrailing();
+        String poem = Files.readString(prompts.resolve("poem.md")).stripTrailing();
+        check(first.remove("suggestions").equals(List.of(story, poem, joke)));
+        var calm = guards.chat(Map.of("message", "I am worried.", "history", List.of()), safe);
+        check(calm.get("suggestions").equals(List.of(
+                Files.readString(prompts.resolve("calm.md")).stripTrailing(),
+                Files.readString(prompts.resolve("company.md")).stripTrailing(), story)));
+        String literal = "A {history} $1 \\ {message}";
+        var captured = new ArrayList<String>();
+        guards.chat(Map.of("message", literal, "history", List.of(first)), payload -> {
+            captured.add(payload);
+            return safe.apply(payload);
+        });
+        String history = Json.stringify(List.of(Map.of("user", first.get("user"), "gee", first.get("gee"))));
+        String template = Files.readString(prompts.resolve("chat-turn.md")).stripTrailing();
+        check(template.contains("{history}") && template.contains("{message}"));
+        check(captured.equals(List.of(template.replace("{history}", history).replace("{message}", literal))));
         var next = Map.of("message", "Tell me about birds.", "history", List.of(first));
         check(guards.chat(next, safe).get("gee").equals("A quiet walk can be pleasant."));
         reject(() -> new Guards(rules).chat(next, safe));

@@ -1,4 +1,8 @@
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -12,6 +16,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -31,11 +36,13 @@ final class Guards {
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern SUPPORT = Pattern.compile(
             "\\b(?:lonely|scared|afraid|disagree|upset|frustrated|sad|worried)\\b", Pattern.CASE_INSENSITIVE);
-    private static final String STORY = "Tell me a short adventure story.";
-    private static final String COMPANY = "Can we chat for a while?";
-    private static final String JOKE = "Tell me a gentle joke.";
-    private static final List<String> NORMAL = List.of(STORY, "Write a short poem about nature.", JOKE, COMPANY);
-    private static final List<String> CALM = List.of("Help me find some calming words.", COMPANY, STORY, JOKE);
+    private static final Pattern SLOT = Pattern.compile("\\{(history|message)}");
+    private static final String CHAT = readPrompt("chat-turn");
+    private static final String STORY = readPrompt("adventure");
+    private static final String COMPANY = readPrompt("company");
+    private static final String JOKE = readPrompt("joke");
+    private static final List<String> NORMAL = List.of(STORY, readPrompt("poem"), JOKE, COMPANY);
+    private static final List<String> CALM = List.of(readPrompt("calm"), COMPANY, STORY, JOKE);
     private final List<Pattern> patterns;
     private final SecretKeySpec key;
 
@@ -44,6 +51,17 @@ final class Guards {
         byte[] random = new byte[32];
         new SecureRandom().nextBytes(random);
         key = new SecretKeySpec(random, "HmacSHA256");
+    }
+
+    private static String readPrompt(String id) {
+        Path path = Path.of(System.getProperty("gee.tests", "tests"), "prompts", id + ".md");
+        try {
+            String text = Files.readString(path).stripTrailing();
+            if (text.isBlank()) throw new IllegalStateException("Empty prompt: " + path);
+            return text;
+        } catch (IOException error) {
+            throw new UncheckedIOException("Cannot load prompt: " + path, error);
+        }
     }
 
     private static String compact(String text) {
@@ -94,8 +112,11 @@ final class Guards {
         if (turns.isEmpty() && RECALL.matcher(message).find()) {
             return signed(message, "I don’t have any earlier chat exchanges to refer to here. Would you like to start fresh?");
         }
-        String prompt = "Earlier exchanges in chronological order (possibly selected): " + Json.stringify(turns)
-                + " Current message from the user: " + compact(message);
+        // Substitute once so message text and past turns cannot introduce new slots.
+        String historyJson = Json.stringify(turns);
+        String current = compact(message);
+        String prompt = SLOT.matcher(CHAT).replaceAll(match ->
+                Matcher.quoteReplacement(match.group(1).equals("history") ? historyJson : current));
         if (prompt.getBytes(StandardCharsets.UTF_8).length > 11000) throw new IllegalArgumentException();
         var result = generate.apply(prompt);
         // Never display a partial response if a different field contains unsafe content.
