@@ -20,7 +20,7 @@ public final class JavaCoverage {
             "GeeAgentMCP", "com.projectgee.mcp.LookupTest",
             "GeeAgentOrchestrator", "com.projectgee.orchestration.OrchestrationTest",
             "GeeAgentTelemetry", "com.projectgee.telemetry.AttemptMetricsTest");
-    private static final List<String> REPOS = List.of("GeeAgentFactChecker", "GeeAgentMCP",
+    private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker", "GeeAgentMCP",
             "GeeAgentOrchestrator", "GeeAgentTelemetry", "GeeAwsInfrastructureCDK",
             "GeeTestingPlatform", "GeeFrontendWebApplication", "GeeLargeLanguageModelPrompts",
             "GeePrivacySafeguards", "GeeTechnicalDocumentation", "GeeBackendService");
@@ -97,6 +97,7 @@ public final class JavaCoverage {
         var sources = files.stream().filter(s -> s.endsWith(".java") && !s.startsWith("test/scripts/")).toList();
         var main = sources.stream().filter(s -> !testSource(s)).toList();
         if (name.equals("GeeBackendService")) return backend(main);
+        if (name.equals("GeeAgentBusinessLogicImpl")) return businessLogic(main, sources);
         if (AGENTS.containsKey(name) || name.equals("GeeAwsInfrastructureCDK") || name.equals("GeeTestingPlatform")) {
             Path app = work.resolve("main");
             compile(app, app, main);
@@ -108,6 +109,35 @@ public final class JavaCoverage {
         }
         if (!main.isEmpty()) throw new IOException("Add a Java suite for " + name + " " + main);
         return null;
+    }
+
+    private Path copyAgent() throws IOException {
+        Path build = work.resolve("copy");
+        for (String file : files) {
+            if (!file.startsWith("agent/")) continue;
+            Path target = build.resolve(file);
+            Files.createDirectories(target.getParent());
+            Files.copy(root.resolve(file), target);
+        }
+        return build;
+    }
+
+    private Counts businessLogic(List<String> main, List<String> sources) throws Exception {
+        // Use the backend's verified dependencies, never its pinned copy of the code under test.
+        Path build = new JavaCoverage(root.resolveSibling("GeeBackendService"), tools, work).copyAgent();
+        run(build, Map.of("GEE_SOURCES", root.getParent().toString()), "bash", "agent/build.sh", "--logic-only");
+        // The prompt failure tests load the library in isolation, with all its dependencies in one location.
+        Path app = Files.createDirectory(work.resolve("main"));
+        run(app, Map.of(), "jar", "xf", build.resolve("agent/build/GeeAgentBusinessLogicImpl.jar").toString(),
+                "com/projectgee/factchecker", "com/projectgee/orchestration", "com/projectgee/rpc", "rpc", "prompts");
+        compile(app, app, main);
+        compile(work.resolve("tests"), app, sources.stream().filter(JavaCoverage::testSource).toList());
+        test(root, "com.projectgee.businesslogic.BusinessLogicTest");
+        // Move only the three imported packages out of the report, retaining unexecuted local classes.
+        for (String dependency : List.of("factchecker", "orchestration", "rpc")) {
+            Files.move(app.resolve("com/projectgee").resolve(dependency), work.resolve(dependency));
+        }
+        return report("main");
     }
 
     private Counts backend(List<String> main) throws Exception {
@@ -143,18 +173,12 @@ public final class JavaCoverage {
             }
         }
         // Resolve the pinned sibling inputs locally. Never write to the checkout's build directory.
-        Path build = work.resolve("copy");
-        for (String file : files) {
-            if (!file.startsWith("agent/")) continue;
-            Path target = build.resolve(file);
-            Files.createDirectories(target.getParent());
-            Files.copy(root.resolve(file), target);
-        }
+        Path build = copyAgent();
         run(build, Map.of("GEE_SOURCES", root.getParent().toString(),
                 "JDK_JAVA_OPTIONS", "\"" + instrument("agent") + "\""), "bash", "agent/build.sh");
         Path agent = Files.createDirectory(work.resolve("agent"));
         run(agent, Map.of(), "jar", "xf", build.resolve("agent/build/agent.jar").toString(),
-                "com/projectgee/backend", "com/projectgee/businesslogic", "com/projectgee/rpc");
+                "com/projectgee/backend", "com/projectgee/rpc");
         for (String source : main) {
             if (!source.startsWith("agent/")) continue;
             int offset = source.indexOf("/src/main/java/");
