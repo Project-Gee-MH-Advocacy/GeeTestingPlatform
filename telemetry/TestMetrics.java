@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 
 /** Four receipt checks and five answer-series checks, using only in-memory clients. */
 final class TestMetrics {
-    private static final long STAMP = 1_700_000_000L;
+    static final long STAMP = 1_700_000_000L;
     private static final Metrics BASE = new Metrics(false, false);
 
     private static void check(boolean ok) {
@@ -25,7 +25,7 @@ final class TestMetrics {
         }
     }
 
-    private static List<Map<String, Object>> receipts(String... codes) {
+    static List<Map<String, Object>> receipts(String... codes) {
         var rows = new ArrayList<Map<String, Object>>();
         for (int i = 0; i < Metrics.CASES.size(); i++) {
             Metrics.Case test = Metrics.CASES.get(i);
@@ -112,7 +112,7 @@ final class TestMetrics {
         }
     }
 
-    private static final class Fixture implements Metrics.Client {
+    static final class Fixture implements Metrics.Client {
         final List<Map<String, Object>> rows = new ArrayList<>();
         final Map<String, Object> response = new HashMap<>();
         final Metrics metrics;

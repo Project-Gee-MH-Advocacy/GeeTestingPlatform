@@ -28,7 +28,7 @@ final class TestReports {
         return row;
     }
 
-    private List<Map<String,Object>> contract() {
+    List<Map<String,Object>> contract() {
         var rows = new ArrayList<Map<String,Object>>();
         for (String name : qa.cases) {
             String[] parts = name.split("/");
@@ -37,7 +37,7 @@ final class TestReports {
         return rows;
     }
 
-    private static List<Map<String,Object>> conversations(boolean legacy) {
+    static List<Map<String,Object>> conversations(boolean legacy) {
         var rows = new ArrayList<Map<String,Object>>();
         int ms=1140;
         for (var sample : Gateway.EXPECTED.entrySet()) {
@@ -112,7 +112,7 @@ final class TestReports {
         }
     }
 
-    private static Map<String,Object> preview() {
+    static Map<String,Object> preview() {
         return fields("Service","GeeGateway","Suite","PublicPreview",
             "_aws",Map.of("CloudWatchMetrics",List.of(Map.of("Namespace","ProjectGee/Test"))),
             "Answers",28,"CorrectAnswer",26,"WrongAnswer",0,"UngradedAnswer",2,"Friction",0,

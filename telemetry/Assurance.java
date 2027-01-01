@@ -9,7 +9,10 @@ final class Assurance {
     final Set<String> flags;
 
     Assurance() throws IOException {
-        Map<?,?> manifest = (Map<?,?>)Json.parse(Files.readString(Path.of("telemetry/contract.json")));
+        this((Map<?,?>)Json.parse(Files.readString(Path.of("telemetry/contract.json"))));
+    }
+
+    Assurance(Map<?,?> manifest) {
         cases = ((List<?>)manifest.get("cases")).stream().map(String.class::cast).toList();
         flags = Set.copyOf(((List<?>)manifest.get("flags")).stream().map(String.class::cast).toList());
         Gateway.require(cases.size() == 132 && new HashSet<>(cases).size() == cases.size());

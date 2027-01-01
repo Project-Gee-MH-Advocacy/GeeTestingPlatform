@@ -12,7 +12,7 @@ final class Monitoring {
     private final Map<?, ?> shapes;
     private final String root;
 
-    private Monitoring(Map<?, ?> model) {
+    Monitoring(Map<?, ?> model) {
         shapes = (Map<?, ?>) model.get("shapes");
         root = (String) model.get("root");
     }
@@ -27,7 +27,7 @@ final class Monitoring {
         if (shape.get("max") instanceof Number max) require(value <= max.doubleValue());
     }
 
-    private void validate(String name, Object value) {
+    void validate(String name, Object value) {
         var shape = (Map<?, ?>) shapes.get(name);
         switch ((String) shape.get("type")) {
             case "structure" -> {

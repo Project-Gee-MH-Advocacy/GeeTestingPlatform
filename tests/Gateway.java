@@ -134,7 +134,10 @@ final class Gateway {
         var suite = Path.of(System.getProperty("gee.tests", "tests"), "guidance.cjs");
         var process = new ProcessBuilder("node", suite.toString()).inheritIO();
         process.environment().put("GUIDE_REPORT", report.toString());
-        Process child = process.start();
+        return awaitBrowser(process.start());
+    }
+
+    static int awaitBrowser(Process child) throws IOException, InterruptedException {
         try {
             if (!child.waitFor(480, TimeUnit.SECONDS)) throw new IOException("Guidance timed out");
             return child.exitValue();
@@ -143,14 +146,13 @@ final class Gateway {
         }
     }
 
-    private static int guidance(BrowserRun run, PrintStream output) throws IOException, InterruptedException {
+    static int guidance(BrowserRun run, PrintStream output, String target) throws IOException, InterruptedException {
         Path folder = Files.createTempDirectory("gee-guidance-");
         Path file = folder.resolve("guidance.json");
         try {
             int code = run.run(file);
             var totals = validate(Json.parse(Files.readString(file)));
             require((code == 0) == totals.get("WrongAnswer").equals(0));
-            String target = System.getenv("GUIDE_REPORT");
             if (target != null && !target.isEmpty()) Files.copy(file, Path.of(target), StandardCopyOption.REPLACE_EXISTING);
             output.println(Json.stringify(totals));
             return code;
@@ -167,7 +169,7 @@ final class Gateway {
                 case "manifest" -> output.println(Json.stringify(Map.of("expected", EXPECTED, "flags", FLAGS.stream().sorted().toList())));
                 case "validate" -> output.println(Json.stringify(validate(Json.parse(
                         new String(System.in.readAllBytes(), StandardCharsets.UTF_8)))));
-                case "guidance" -> { return guidance(browser, output); }
+                case "guidance" -> { return guidance(browser, output, System.getenv("GUIDE_REPORT")); }
                 default -> { return 2; }
             }
             return 0;

@@ -77,13 +77,17 @@ final class Adapter {
     }
 
     public static void main(String[] args) throws IOException {
+        start(args, HttpServer.create());
+    }
+
+    static void start(String[] args, HttpServer server) throws IOException {
         if (args.length != 1 || !Set.of("mac", "preset").contains(args[0])) throw new IllegalArgumentException();
         var rules = (Map<?, ?>) Json.parse(Files.readString(Path.of("fixtures", "rules.json")));
         String script = Files.readString(Path.of("fixtures", args[0] + ".js"))
                 .replace("__GEE_RULES__", Json.stringify(rules)).replace("__CLASSIC_GAME__", "{}");
         String page = PAGE + script + "</script>";
         Guards guards = args[0].equals("mac") ? new Guards(rules) : null;
-        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.bind(new InetSocketAddress("127.0.0.1", 0), 0);
         String origin = "http://127.0.0.1:" + server.getAddress().getPort();
         server.createContext("/", exchange -> {
             try (exchange) {

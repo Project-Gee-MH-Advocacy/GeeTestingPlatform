@@ -58,6 +58,33 @@ and shell launchers with a Bash or sh shebang. Missing tests, orphan tests,
 name collisions, compilation errors and test failures stop the run.
 This checks behavior and pairing. It does not measure shell branch coverage.
 
+## Check Java coverage
+
+Use JDK 21, Node.js 24, Bash, Git, jq and an unpacked JaCoCo 0.8.16
+distribution. Pass the directory containing both `jacocoagent.jar` and
+`jacococli.jar`. Keep the repositories side by side under their GitHub names.
+
+~~~sh
+npm run test:coverage -- /path/to/jacoco/lib GeeTestingPlatform
+npm run test:coverage -- /path/to/jacoco/lib --all
+~~~
+
+The first command checks one repository. The second checks all 11 locally.
+The backend needs the pinned commits from its agent lockfile in the sibling
+checkouts. The runner never fetches them. It runs offline builds and tests,
+including the public site builders, with a temporary home directory.
+
+Each repository must cover every branch and at least 90% of executable
+lines. The check uses exact counts before rounding. A missing checkout,
+failed build, failed test or missed target makes the command exit nonzero.
+Repositories with only Java tests print `N/A`. Each measured repo prints
+the location of its temporary JaCoCo XML and CSV reports.
+
+The reports count application and tool classes, including unexecuted ones.
+Test suites, their helpers and pinned code owned by other repos are outside
+the totals. The backend has separate classpaths for the agent, workers and
+other code. Its three reports contribute to one repository total.
+
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and four sibling checkouts.

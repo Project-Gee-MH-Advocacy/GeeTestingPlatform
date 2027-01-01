@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node run.cjs",
     "test:scripts": "java test/ScriptTests.java",
+    "test:coverage": "java test/JavaCoverage.java",
     "test:web": "node web/run.cjs",
     "test:unit": "node run.cjs unit",
     "test:contract": "node run.cjs contract",
