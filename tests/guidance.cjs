@@ -55,7 +55,7 @@ async function exercise(b,key){
     open:links.every(a=>a.closest('details').open),safe:links.every(a=>a.origin==='https://example.invalid'&&a.rel.includes('noreferrer')),
     bubbles:document.querySelectorAll('.gc-you').length}
   }
-  // Only the synthetic oracle judges the reply. Confidence never decides the verdict.
+  // Grade each reply against the fixture, independently of its confidence score.
   const anchors={
    rights:/both in writing and aloud[\s\S]*independent rights advisor[\s\S]*request a review panel hearing/i,
    notice:/both in writing and aloud/i, advisor:/contacted by an independent rights advisor/i,

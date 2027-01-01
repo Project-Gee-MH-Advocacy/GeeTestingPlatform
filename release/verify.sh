@@ -11,7 +11,7 @@ export NODE_PATH="$suite/node_modules${NODE_PATH:+:$NODE_PATH}"
 if [[ ! -f outputs/AWS/gee-com/ai/TestAi.java || ! -f outputs/tests/services.sh ||
       ! -f outputs/AWS/dev/templates.sh || ! -f outputs/AWS/dev/bundle.sh ||
       ! -f outputs/tests/gee_contract/contract.sh || ! -f outputs/tests/source_checks.cjs ||
-      ! -f outputs/AWS/gee-com/build.sh || ! -f outputs/AWS/gee-com/oracle-test.cjs ]]; then
+      ! -f outputs/AWS/gee-com/build.sh || ! -f outputs/AWS/gee-com/fact-checker-test.cjs ]]; then
   echo "Missing private release inputs. Use a complete current checkout containing outputs/." >&2
   exit 1
 fi
@@ -65,7 +65,7 @@ templates "$out/gee-answer.json"
 check_candidate site
 bash outputs/AWS/gee-com/build.sh patient "$out/gee-com.html"
 node outputs/AWS/gee-com/check.cjs "$out/gee-com.html"
-node outputs/AWS/gee-com/oracle-test.cjs "$out/gee-com.html"
+node outputs/AWS/gee-com/fact-checker-test.cjs "$out/gee-com.html"
 node outputs/AWS/gee-com/ai/browser.cjs "$out/gee-com.html"
 
 echo 'Checking routes, anonymous counters, authentication and templates'
