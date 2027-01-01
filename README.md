@@ -1,10 +1,10 @@
 # GeeTestingPlatform
 
-[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/quality/acceptance-cases.md)
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/quality/acceptance-cases.md)
 
 Test routing, consent, evidence and recovery with fictional inputs. Start with four offline browser
 groups using Node.js 24. The 13 contributor suites use public fixtures and need no AWS account.
-The separate source finder integration needs read access to two private repositories,
+The source finder integration also uses two public repositories,
 **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**.
 
 [Quick start](#try-a-change) · [Test the source finder](#test-the-modular-source-finder) ·
@@ -42,7 +42,7 @@ npm run test:scripts -- --all
 ~~~
 
 The first command checks this repo. The second checks one sibling.
-The last checks all 11 Project Gee repos, including both private checkouts.
+The last checks all 11 Project Gee repos.
 Keep the checkouts side by side. Without the privacy repo, the telemetry
 test checks the missing dependency message. The tests use local fixtures
 and make no deployments.
@@ -50,6 +50,8 @@ and make no deployments.
 Give each shell script its own Java test under `test/scripts/`.
 Use the whole script path. Capitalize each part and append `Test.java`.
 For example, `tests/gateway.sh` maps to `test/scripts/TestsGatewayShTest.java`.
+For the technical guide, start both paths inside `documentation/`.
+Run the test from the repository root.
 Use a default-package class with a main method. Exercise the actual script.
 Check what it writes, prints or rejects. Use local doubles for cloud tools.
 
@@ -88,7 +90,7 @@ other code. Its three reports contribute to one repository total.
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and four sibling checkouts.
-The two private checkouts supply the routing and privacy modules and their tests. This suite runs separately from `npm test`.
+The prompts and privacy checkouts supply the two browser modules and their tests. This suite runs separately from `npm test`.
 
 ```mermaid
 flowchart TD

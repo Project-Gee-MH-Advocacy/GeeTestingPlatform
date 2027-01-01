@@ -1,6 +1,6 @@
 # Offline telemetry checks
 
-[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeTestingPlatform.md)
 
 Run `bash telemetry/run.sh` from the repository root. Use JDK 21. No dependency download is needed.
 The runner uses fictional events, numeric measurements, in-memory clients and a temporary HTML file.

@@ -1,10 +1,10 @@
 # Source finder integration
 
-[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeTestingPlatform.md)
 
 GitHub Actions is disabled. Use Node.js 24, Bash, a SHA-256 command and five adjacent checkouts.
-Three repositories are public. The routing and privacy modules and their tests require Git read access to
-**GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. Without that access, run [the public web tests](../README.md#try-a-change).
+All five repositories are public. The two browser modules and their tests come from
+**GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. To test without those checkouts, run [the public web tests](../README.md#try-a-change).
 The [workflow file](../.github/workflows/modules.yml) records the four dependency revisions.
 Use the same reviewed test revision and dependencies when reproducing a result. No cloud account is required.
 
