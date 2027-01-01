@@ -19,7 +19,8 @@ public final class ScriptTests {
     private static final String TEST_DIR = "test/scripts/";
     private static final String DOCS = "documentation/";
     private static final Pattern SHELL = Pattern.compile("^#![ \\t]*[^\\r\\n]*[/ \\t](?:bash|sh)(?:[ \\t\\r\\n]|$)");
-    private static final List<String> REPOS = List.of("GeeAgentFactChecker", "GeeAgentMCP", "GeeAgentOrchestrator",
+    private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker",
+            "GeeAgentMCP", "GeeAgentOrchestrator",
             "GeeAgentTelemetry", "GeeAwsInfrastructureCDK", "GeeBackendService", "GeeFrontendWebApplication",
             "GeeLargeLanguageModelPrompts", "GeePrivacySafeguards", "GeeTechnicalDocumentation", "GeeTestingPlatform");
 
@@ -118,6 +119,9 @@ public final class ScriptTests {
         builder.environment().putAll(Map.of("HOME", home.toString(), "TMPDIR", home.getParent().toString(),
                 "JAVA_HOME", JDK.toString(), "PATH", JDK.resolve("bin") + ":" + System.getenv("PATH"),
                 "LANG", "en_US.UTF-8", "AWS_EC2_METADATA_DISABLED", "true"));
+        if (root.getFileName().toString().equals("GeeAgentBusinessLogicImpl")) {
+            builder.environment().put("GEE_SOURCES", root.getParent().toString());
+        }
         Process child = builder.start();
         try {
             if (!child.waitFor(180, TimeUnit.SECONDS)) throw new IOException("Timeout running " + command);

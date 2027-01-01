@@ -42,7 +42,9 @@ npm run test:scripts -- --all
 ~~~
 
 The first command checks this repo. The second checks one sibling.
-The last checks all 11 Project Gee repos.
+The last checks all 12 repositories in the script test list.
+The [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) launcher
+uses sibling clones for its offline test. Include the backend, orchestrator, Fact Checker and prompt catalogue.
 Keep the checkouts side by side. Without the privacy repo, the telemetry
 test checks the missing dependency message. The tests use local fixtures
 and make no deployments.
@@ -71,7 +73,7 @@ npm run test:coverage -- /path/to/jacoco/lib GeeTestingPlatform
 npm run test:coverage -- /path/to/jacoco/lib --all
 ~~~
 
-The first command checks one repository. The second checks all 11 locally.
+The first command checks one repository. The second checks all 12 locally.
 The backend needs the pinned commits from its agent lockfile in the sibling
 checkouts. The runner never fetches them. It runs offline builds and tests,
 including the public site builders, with a temporary home directory.
@@ -86,6 +88,11 @@ The reports count application and tool classes, including unexecuted ones.
 Test suites, their helpers and pinned code owned by other repos are outside
 the totals. The backend has separate classpaths for the agent, workers and
 other code. Its three reports contribute to one repository total.
+
+To measure GeeAgentBusinessLogicImpl, pass that repository name instead of GeeTestingPlatform.
+The runner builds the pinned dependencies in a temporary copy of the backend agent.
+It compiles the local business logic and tests against those dependencies. Only the local
+implementation counts towards the library's result. The backend excludes the pinned copy.
 
 ## Test the modular source finder
 
