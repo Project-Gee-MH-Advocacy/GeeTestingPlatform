@@ -4,12 +4,14 @@
 
 Run `node web/run.cjs` from the repository root with Node.js 24. The four test groups use Node’s built-in test runner. No package install, browser, cloud account or API key is needed.
 
-| File | What to change |
-| --- | --- |
-| `routing.cjs` | Add fictional questions and expected heading patterns. Keep follow-ups with the question they refer to. |
-| `search.cjs` | Add a query and its expected first result, or assert an exact list for compound searches. |
-| `consent.cjs` | Simulate a reply and check the selection, request codes, visible answer or fallback. |
-| `evidence.cjs` | Change one source value in memory. Confirm the original passes and the changed reply is withheld. |
+- **File** — `routing.cjs`
+  - **What to change** — Add fictional questions and expected heading patterns. Keep follow-ups with the question they refer to.
+- **File** — `search.cjs`
+  - **What to change** — Add a query and its expected first result, or assert an exact list for compound searches.
+- **File** — `consent.cjs`
+  - **What to change** — Simulate a reply and check the selection, request codes, visible answer or fallback.
+- **File** — `evidence.cjs`
+  - **What to change** — Change one source value in memory. Confirm the original passes and the changed reply is withheld.
 
 The checks exercise a frozen snapshot of the browser logic against an in-memory document. They cover local behaviour only. Layout, accessibility on devices, the live website, the backend and the accuracy of guidance require separate review.
 

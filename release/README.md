@@ -10,13 +10,21 @@ Point `GEE_SOURCE_ROOT` to that checkout. Match the [release dependencies](../.g
 including JDK 21, Node.js 24 and Playwright 1.62.1. Keep all release files private.
 Packaging alone exercises neither the later Alpha and Gamma stages nor the published website.
 
-| Workflow | Code under test | Where results appear |
-| --- | --- | --- |
-| [tests.yml](../.github/workflows/tests.yml) | The 13 contributor suites and their versioned fixtures | This repository or the calling repository |
-| [agent-contract.yml](../.github/workflows/agent-contract.yml) | Standalone Java 21 consumer contract | This repository only |
-| [modules.yml](../.github/workflows/modules.yml) | The public source finder and four pinned public repositories | This repository or the calling repository |
-| [release.yml](../.github/workflows/release.yml) | The private caller's release checkout plus the 36 shared service cases | Private caller |
-| [monitor.yml](../.github/workflows/monitor.yml) | Published site files, using the private caller's monitor | Private caller |
+- **Workflow** — [tests.yml](../.github/workflows/tests.yml)
+  - **Code under test** — The 13 contributor suites and their versioned fixtures
+  - **Where results appear** — This repository or the calling repository
+- **Workflow** — [agent-contract.yml](../.github/workflows/agent-contract.yml)
+  - **Code under test** — Standalone Java 21 consumer contract
+  - **Where results appear** — This repository only
+- **Workflow** — [modules.yml](../.github/workflows/modules.yml)
+  - **Code under test** — The public source finder and four pinned public repositories
+  - **Where results appear** — This repository or the calling repository
+- **Workflow** — [release.yml](../.github/workflows/release.yml)
+  - **Code under test** — The private caller's release checkout plus the 36 shared service cases
+  - **Where results appear** — Private caller
+- **Workflow** — [monitor.yml](../.github/workflows/monitor.yml)
+  - **Code under test** — Published site files, using the private caller's monitor
+  - **Where results appear** — Private caller
 
 ## Push, pull request or manual run
 
@@ -67,14 +75,24 @@ The [Java template checks](Templates.java) inspect resource structure and packag
 The release job uses JDK 21 and Bash for the answer Lambda, website builds and preview monitor, including the offline Nova response checks and the public resource tests for both sites. GitHub collects reports directly.
 The guidance command omits the AWS-specific metric export. Neither the packaging commands nor the tests deploy anything.
 
-| Check | Public counterpart | Additional private coverage |
-| --- | --- | --- |
-| Conversations and reporting | contract, guidance, unit | Candidate chat, scoring code, session and evidence handling |
-| Pages, answers and citations | web, browser | Both site builds, the answer handler and its template, source mutations and monitor |
-| Routing and usage | web, telemetry, dashboard | Actual routes, counters, guests, traffic and trends |
-| Access and identity | access, forms, services | Candidate roles, session restoration, browser login with a local broker and generated identity templates |
-| Guidance tools and processing | advocacy, services | Candidate model policy, alerts, plan storage, mail, media processing and queues |
-| Build integrity | Release script preflight in unit | JavaScript syntax, offline template checks, worker bundle, ZIP and HTML generation |
+- **Check** — Conversations and reporting
+  - **Public counterpart** — contract, guidance, unit
+  - **Additional private coverage** — Candidate chat, scoring code, session and evidence handling
+- **Check** — Pages, answers and citations
+  - **Public counterpart** — web, browser
+  - **Additional private coverage** — Both site builds, the answer handler and its template, source mutations and monitor
+- **Check** — Routing and usage
+  - **Public counterpart** — web, telemetry, dashboard
+  - **Additional private coverage** — Actual routes, counters, guests, traffic and trends
+- **Check** — Access and identity
+  - **Public counterpart** — access, forms, services
+  - **Additional private coverage** — Candidate roles, session restoration, browser login with a local broker and generated identity templates
+- **Check** — Guidance tools and processing
+  - **Public counterpart** — advocacy, services
+  - **Additional private coverage** — Candidate model policy, alerts, plan storage, mail, media processing and queues
+- **Check** — Build integrity
+  - **Public counterpart** — Release script preflight in unit
+  - **Additional private coverage** — JavaScript syntax, offline template checks, worker bundle, ZIP and HTML generation
 
 A failed command stops release verification. When enabled, only a successful private default-branch push uploads the ten named
 release outputs for seven days. The packaged `runtime.jar` supplies the page and account handlers. The answer JAR is tested locally and stays out of the website archive. Build it separately in the private checkout for a service release. Review both reports and the package contents before switching any release consumers.

@@ -12,14 +12,24 @@ The [runner](Run.java) compiles with `--release 21` in a temporary directory. A 
 
 The [fixtures](doubles/) keep object versions, tags, queue messages, login grants, model replies and mail delivery in memory. Short text markers stand in for recordings and images. The pagination check follows page references in a generated in-memory PDF.
 
-| Shared IDs | Cases | Coverage |
-| --- | ---: | --- |
-| [Member sign-in](cases/AccessChecks.java) | 8 | Challenge replay, setup, expiry, revoked grants, origin, role and rate checks |
-| [Mail](cases/AccessChecks.java) | 2 | Destination, verified mailbox, duplicate entries and rejected aliases |
-| [Model activation](cases/ModelChecks.java) | 4 | Quota, regional routing, logging, request shape and cooldown |
-| [Watch](cases/ModelChecks.java) | 9 | Model identity, reply filtering, failed delivery, alerts and idempotence |
-| [Advocacy](cases/SourceChecks.java) | 5 | Source changes, conflicts, missing references and expiry |
-| [Processing](cases/ProcessingChecks.java) | 8 | Intake, scanning, versions, queue delivery, permissions, draft copies and pagination |
+- **Shared IDs** — [Member sign-in](cases/AccessChecks.java)
+  - **Cases** — 8
+  - **Coverage** — Challenge replay, setup, expiry, revoked grants, origin, role and rate checks
+- **Shared IDs** — [Mail](cases/AccessChecks.java)
+  - **Cases** — 2
+  - **Coverage** — Destination, verified mailbox, duplicate entries and rejected aliases
+- **Shared IDs** — [Model activation](cases/ModelChecks.java)
+  - **Cases** — 4
+  - **Coverage** — Quota, regional routing, logging, request shape and cooldown
+- **Shared IDs** — [Watch](cases/ModelChecks.java)
+  - **Cases** — 9
+  - **Coverage** — Model identity, reply filtering, failed delivery, alerts and idempotence
+- **Shared IDs** — [Advocacy](cases/SourceChecks.java)
+  - **Cases** — 5
+  - **Coverage** — Source changes, conflicts, missing references and expiry
+- **Shared IDs** — [Processing](cases/ProcessingChecks.java)
+  - **Cases** — 8
+  - **Coverage** — Intake, scanning, versions, queue delivery, permissions, draft copies and pagination
 
 Five [operator exercises](cases/Exercises.java) cover 100 isolated drafts, 24 record revisions, storage and queue controls, alarm and backup outcomes, and speech labels. Synthetic checks cannot verify deployed AWS settings, backups, transcription, email or a live authentication service.
 

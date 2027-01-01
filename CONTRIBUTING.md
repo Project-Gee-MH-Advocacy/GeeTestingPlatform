@@ -13,21 +13,45 @@ A push, pull request or merge queue entry provides no test result. Include local
 
 ## Where to add cases
 
-| Behaviour | Edit | Quick run |
-| --- | --- | --- |
-| Java agent request and reply contracts | [agent](agent/) | `npm run test:agent` |
-| Keyword search and direct links | [web/search.cjs](web/search.cjs) | `node web/run.cjs` |
-| Routing, consent or source checks | [web](web/) | `node web/run.cjs` |
-| Source finder controls and module integration | [modules](modules/README.md) | `bash modules/check.sh` with sibling checkouts |
-| Privacy, urgency, clearing or output checks | [tests/contract.cjs](tests/contract.cjs) | `node run.cjs contract` |
-| Follow-ups, interruptions and citations | [tests/guidance.cjs](tests/guidance.cjs) | `node run.cjs guidance` |
-| Report validation and failure handling | [tests/TestGateway.java](tests/TestGateway.java) | `node run.cjs unit` |
-| Access rules, form challenges or saved plans | [journeys](journeys/) | `node run.cjs access forms advocacy` |
-| Browser interaction, consent and citations | [browser](browser/) | `node run.cjs browser` |
-| Service contracts | [services](services/) | `node run.cjs services` |
-| Telemetry and activity | [telemetry](telemetry/) | `node run.cjs telemetry` |
-| Beta access, scorecards and monitoring | [beta](beta/) | `node run.cjs beta` |
-| History, report filters and export privacy | [dashboard](dashboard/) | `node run.cjs dashboard` |
+- **Behaviour** — Java agent request and reply contracts
+  - **Edit** — [agent](agent/)
+  - **Quick run** — `npm run test:agent`
+- **Behaviour** — Keyword search and direct links
+  - **Edit** — [web/search.cjs](web/search.cjs)
+  - **Quick run** — `node web/run.cjs`
+- **Behaviour** — Routing, consent or source checks
+  - **Edit** — [web](web/)
+  - **Quick run** — `node web/run.cjs`
+- **Behaviour** — Source finder controls and module integration
+  - **Edit** — [modules](modules/README.md)
+  - **Quick run** — `bash modules/check.sh` with sibling checkouts
+- **Behaviour** — Privacy, urgency, clearing or output checks
+  - **Edit** — [tests/contract.cjs](tests/contract.cjs)
+  - **Quick run** — `node run.cjs contract`
+- **Behaviour** — Follow-ups, interruptions and citations
+  - **Edit** — [tests/guidance.cjs](tests/guidance.cjs)
+  - **Quick run** — `node run.cjs guidance`
+- **Behaviour** — Report validation and failure handling
+  - **Edit** — [tests/TestGateway.java](tests/TestGateway.java)
+  - **Quick run** — `node run.cjs unit`
+- **Behaviour** — Access rules, form challenges or saved plans
+  - **Edit** — [journeys](journeys/)
+  - **Quick run** — `node run.cjs access forms advocacy`
+- **Behaviour** — Browser interaction, consent and citations
+  - **Edit** — [browser](browser/)
+  - **Quick run** — `node run.cjs browser`
+- **Behaviour** — Service contracts
+  - **Edit** — [services](services/)
+  - **Quick run** — `node run.cjs services`
+- **Behaviour** — Telemetry and activity
+  - **Edit** — [telemetry](telemetry/)
+  - **Quick run** — `node run.cjs telemetry`
+- **Behaviour** — Beta access, scorecards and monitoring
+  - **Edit** — [beta](beta/)
+  - **Quick run** — `node run.cjs beta`
+- **Behaviour** — History, report filters and export privacy
+  - **Edit** — [dashboard](dashboard/)
+  - **Quick run** — `node run.cjs dashboard`
 
 To add a suite, register its command and dependencies in [run.cjs](run.cjs), add the npm shortcut
 and document the inputs and limitations. Check `node run.cjs --matrix` before pushing.
