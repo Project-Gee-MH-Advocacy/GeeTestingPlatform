@@ -6,7 +6,12 @@ Test routing, consent, evidence and recovery with fictional inputs. Start with f
 groups using Node.js 24. The full contributor suite and the separate source finder checks use public
 fixtures and need no AWS account or private source code.
 
-[Quick start](#try-a-change) · [All 13 suites](#run-the-13-contributor-suites) · [Source finder](modules/README.md) · [Java contract](agent/README.md)
+[Quick start](#try-a-change) · [Test the source finder](#test-the-modular-source-finder) ·
+[All 13 suites](#run-the-13-contributor-suites) · [Paused workflows](#paused-github-workflows) ·
+[Cross-repository checks](#cross-repository-checks) · [Java agent contract](#verify-the-java-agent-contract) ·
+[Test scope](#scope)
+
+See the detailed guides for the [source finder](modules/README.md) and [Java contract](agent/README.md).
 
 > **Local verification** · Run `node web/run.cjs` first. Use `npm test` for the 13 suites and `bash modules/check.sh` for the separate integration.
 >
