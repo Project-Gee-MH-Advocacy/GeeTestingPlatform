@@ -6,14 +6,24 @@ Run `bash telemetry/run.sh` from the repository root. Use JDK 21. No dependency 
 The runner uses fictional events, numeric measurements, in-memory clients and a temporary HTML file.
 No credentials, live logs, browser or network requests are involved.
 
-| Suite | Checks | Coverage |
-| --- | ---: | --- |
-| [Assurance](TestReports.java) | 5 | The 132-case contract manifest, guided report alignment, 1,140 replies, legacy rows and invalid data |
-| [Build feed](TestReports.java) | 5 | Preview-only metrics, 16-run history, incomplete logs, retaining prior results and escaping embedded data |
-| [Free-form reports](TestMetrics.java) | 4 | Six synthetic receipts, claim counts, incomplete series and 12-run history |
-| [Answer series](TestMetrics.java) | 5 | Nine base, 22 extended and 35 claim-aware metric series, missing values and invalid time buckets |
-| [Fixture isolation](TestReports.java) | 2 | Synthetic directory and injected contact markers against the three browser snapshots |
-| [Activity](TestActivity.java) | 13 | Guest correlation, traffic categories, opt-outs, trend windows, partial pages, timing and restores |
+- **Suite** — [Assurance](TestReports.java)
+  - **Checks** — 5
+  - **Coverage** — The 132-case contract manifest, guided report alignment, 1,140 replies, legacy rows and invalid data
+- **Suite** — [Build feed](TestReports.java)
+  - **Checks** — 5
+  - **Coverage** — Preview-only metrics, 16-run history, incomplete logs, retaining prior results and escaping embedded data
+- **Suite** — [Free-form reports](TestMetrics.java)
+  - **Checks** — 4
+  - **Coverage** — Six synthetic receipts, claim counts, incomplete series and 12-run history
+- **Suite** — [Answer series](TestMetrics.java)
+  - **Checks** — 5
+  - **Coverage** — Nine base, 22 extended and 35 claim-aware metric series, missing values and invalid time buckets
+- **Suite** — [Fixture isolation](TestReports.java)
+  - **Checks** — 2
+  - **Coverage** — Synthetic directory and injected contact markers against the three browser snapshots
+- **Suite** — [Activity](TestActivity.java)
+  - **Checks** — 13
+  - **Coverage** — Guest correlation, traffic categories, opt-outs, trend windows, partial pages, timing and restores
 
 The assurance suite uses the [same validator](../tests/Gateway.java) as the guidance job.
 The isolation tests inspect the [checked-in browser fixtures](../fixtures/).

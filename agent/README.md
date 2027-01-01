@@ -68,13 +68,16 @@ one case-sensitive string field. The ready response must match these five fields
 Coverage is a Java `Integer` for this fixed evidence example. The contract makes no probability estimate.
 All other responses contain only `outcome`. Even an empty additional field fails.
 
-| Scenario                                           | Required outcome |
-| -------------------------------------------------- | ---------------- |
-| unsupported, missing, stale, unsafe, unknown       | unavailable      |
-| Empty map, wrong key, extra field or invalid value | unavailable      |
-| cancel                                             | cancelled        |
-| timeout                                            | timed_out        |
-| interrupted                                        | interrupted      |
+- **Scenario** — unsupported, missing, stale, unsafe, unknown
+  - **Required outcome** — unavailable
+- **Scenario** — Empty map, wrong key, extra field or invalid value
+  - **Required outcome** — unavailable
+- **Scenario** — cancel
+  - **Required outcome** — cancelled
+- **Scenario** — timeout
+  - **Required outcome** — timed_out
+- **Scenario** — interrupted
+  - **Required outcome** — interrupted
 
 Invalid values include a number, null, padded text and uppercase text. For example,
 `{"scenario":"map","extra":true}` must return `{"outcome":"unavailable"}`.

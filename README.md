@@ -135,21 +135,32 @@ On Linux, use `npx playwright install --with-deps chromium` if you need browser 
 Installation uses the network. The tests use local files, an in-memory service and a temporary
 loopback server. Allow Java and Node.js to bind to 127.0.0.1 for contract and beta checks.
 
-| Command | What it checks |
-| --- | --- |
-| `npm run test:agent` | [Java consumer contract](agent/README.md) for 17 synthetic requests, malformed responses and recovery |
-| `npm run test:web` | Question routing, search, consent, cancelled requests and corrupted source passages with a simulated browser |
-| `npm run test:unit` | Java tests for scoring, report integrity, missing results and output restrictions |
-| `npm run test:contract` | 132 Chromium checks across two chat fixtures, including privacy, urgent requests, draft clearing and unsafe generated replies |
-| `npm run test:guidance` | 420 multi-turn cases covering 1,140 replies, plus source integrity and session expiry |
-| `npm run test:access` | 11 permission, invitation, history and restore scenarios in a state model |
-| `npm run test:forms` | Four sign-in roles and challenge flows with simulated responses |
-| `npm run test:advocacy` | Five journeys, 243 practice letters, plan restoration, keyboard access and expiry |
-| `npm run test:services` | 36 service contracts and five simulated operational exercises |
-| `npm run test:telemetry` | 34 checks for metrics, report validation, privacy and activity |
-| `npm run test:browser` | Browser interaction, source mutations, consent, safety and search |
-| `npm run test:beta` | [Beta](beta/README.md) invitations, participant and operator flows, local TLS, scorecard and offline monitoring |
-| `npm run test:dashboard` | [Dashboard](dashboard/README.md) filters, history, missing values and privacy of exported reports |
+- **Command** — `npm run test:agent`
+  - **What it checks** — [Java consumer contract](agent/README.md) for 17 synthetic requests, malformed responses and recovery
+- **Command** — `npm run test:web`
+  - **What it checks** — Question routing, search, consent, cancelled requests and corrupted source passages with a simulated browser
+- **Command** — `npm run test:unit`
+  - **What it checks** — Java tests for scoring, report integrity, missing results and output restrictions
+- **Command** — `npm run test:contract`
+  - **What it checks** — 132 Chromium checks across two chat fixtures, including privacy, urgent requests, draft clearing and unsafe generated replies
+- **Command** — `npm run test:guidance`
+  - **What it checks** — 420 multi-turn cases covering 1,140 replies, plus source integrity and session expiry
+- **Command** — `npm run test:access`
+  - **What it checks** — 11 permission, invitation, history and restore scenarios in a state model
+- **Command** — `npm run test:forms`
+  - **What it checks** — Four sign-in roles and challenge flows with simulated responses
+- **Command** — `npm run test:advocacy`
+  - **What it checks** — Five journeys, 243 practice letters, plan restoration, keyboard access and expiry
+- **Command** — `npm run test:services`
+  - **What it checks** — 36 service contracts and five simulated operational exercises
+- **Command** — `npm run test:telemetry`
+  - **What it checks** — 34 checks for metrics, report validation, privacy and activity
+- **Command** — `npm run test:browser`
+  - **What it checks** — Browser interaction, source mutations, consent, safety and search
+- **Command** — `npm run test:beta`
+  - **What it checks** — [Beta](beta/README.md) invitations, participant and operator flows, local TLS, scorecard and offline monitoring
+- **Command** — `npm run test:dashboard`
+  - **What it checks** — [Dashboard](dashboard/README.md) filters, history, missing values and privacy of exported reports
 
 See [services](services/README.md), [telemetry](telemetry/README.md), [journeys](journeys/README.md) and [browser](browser/README.md)
 for the fixture boundaries. The contract and guidance suites cover **552 cases**. The 1,140 replies are part of the 420 conversations.
@@ -160,13 +171,16 @@ The 60 emotional-support turns are deliberately ungraded for factual correctness
 The workflows below are paused, including manual and cross-repository calls. The private monitor uses the Bash launcher and JDK 21. Verify the caller pins this suite before any future release.
 Both the repository setting and the individual workflows are disabled. A missing run is expected.
 
-| Paused workflow | Local equivalent or purpose |
-| --- | --- |
-| [Project Gee tests](.github/workflows/tests.yml) | `npm test` runs the 13 suites listed by `node run.cjs --matrix`. |
-| [Verify source finder integration](.github/workflows/modules.yml) | `bash modules/check.sh` builds the frontend and checks the pinned modules. |
-| [Agent consumer contract](.github/workflows/agent-contract.yml) | `bash agent/test.sh` runs the Java contract separately. It also belongs to the 13 suites. |
-| [Private checkout verification](.github/workflows/release.yml) | A private caller verifies its own release checkout. Keep outputs private. |
-| [Production site checks](.github/workflows/monitor.yml) | A private caller checks published files. The offline fixtures exercise different inputs. |
+- **Paused workflow** — [Project Gee tests](.github/workflows/tests.yml)
+  - **Local equivalent or purpose** — `npm test` runs the 13 suites listed by `node run.cjs --matrix`.
+- **Paused workflow** — [Verify source finder integration](.github/workflows/modules.yml)
+  - **Local equivalent or purpose** — `bash modules/check.sh` builds the frontend and checks the pinned modules.
+- **Paused workflow** — [Agent consumer contract](.github/workflows/agent-contract.yml)
+  - **Local equivalent or purpose** — `bash agent/test.sh` runs the Java contract separately. It also belongs to the 13 suites.
+- **Paused workflow** — [Private checkout verification](.github/workflows/release.yml)
+  - **Local equivalent or purpose** — A private caller verifies its own release checkout. Keep outputs private.
+- **Paused workflow** — [Production site checks](.github/workflows/monitor.yml)
+  - **Local equivalent or purpose** — A private caller checks published files. The offline fixtures exercise different inputs.
 
 Keep the synthetic contract and guidance reports local. Record the tested revision and any blocked suites.
 

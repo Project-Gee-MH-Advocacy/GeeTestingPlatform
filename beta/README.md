@@ -5,14 +5,18 @@
 Run `node beta/run.cjs` from the repository root after installing the shared browser dependencies.
 Use Node.js 24, Playwright Chromium, JDK 21, OpenSSL and permission to listen on loopback.
 
-| Group | What runs |
-| --- | --- |
-| Gate | A deterministic clock, 12 claims on one ticket, deadlines, revocation, a five-person cap, stop and simulated restart |
-| Scorecard | Five observations at 320 pixels, a missed target, reload and a critical incident |
-| Monitoring | Offline field validation of four fictional alarm requests, three budget notifications and malformed requests |
-| Access | Chromium at 320, 390, 768 and 1440 pixels, consent, session isolation, the shared chat interface, nickname clearing and group exit |
-| Operator | Issue, revoke, trial admission in another browser context, confirm stop and reset |
-| TLS | A one-use HTTPS responder on loopback with a temporary certificate, hostname checks, cookie flags and replay rejection |
+- **Group** — Gate
+  - **What runs** — A deterministic clock, 12 claims on one ticket, deadlines, revocation, a five-person cap, stop and simulated restart
+- **Group** — Scorecard
+  - **What runs** — Five observations at 320 pixels, a missed target, reload and a critical incident
+- **Group** — Monitoring
+  - **What runs** — Offline field validation of four fictional alarm requests, three budget notifications and malformed requests
+- **Group** — Access
+  - **What runs** — Chromium at 320, 390, 768 and 1440 pixels, consent, session isolation, the shared chat interface, nickname clearing and group exit
+- **Group** — Operator
+  - **What runs** — Issue, revoke, trial admission in another browser context, confirm stop and reset
+- **Group** — TLS
+  - **What runs** — A one-use HTTPS responder on loopback with a temporary certificate, hostname checks, cookie flags and replay rejection
 
 The model uses predictable test codes and in-memory state. Never use it for authentication.
 Chromium intercepts the fictional participant site. Its sessions and operator controls are test doubles.
