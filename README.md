@@ -4,7 +4,8 @@
 
 Test routing, consent, evidence and recovery with fictional inputs. Start with four offline browser
 groups using Node.js 24. The 13 contributor suites use public fixtures and need no AWS account.
-The separate source finder integration also needs read access to **GeeLargeLanguageModelPrompts**.
+The separate source finder integration needs read access to two private repositories,
+**GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**.
 
 [Quick start](#try-a-change) · [Test the source finder](#test-the-modular-source-finder) ·
 [All 13 suites](#run-the-13-contributor-suites) · [Paused workflows](#paused-github-workflows) ·
@@ -33,7 +34,7 @@ push your branch and open a pull request against `main`. Include the local resul
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and four sibling checkouts.
-The private prompts repository supplies the routing module and its tests. This suite runs separately from `npm test`.
+The two private checkouts supply the routing and privacy modules and their tests. This suite runs separately from `npm test`.
 
 ```mermaid
 flowchart TD
@@ -127,7 +128,7 @@ A successful local test supplies no evidence of a deployment or a live monitor r
 
 Run `bash agent/test.sh` with JDK 21. The [consumer contract](agent/README.md) checks a synthetic DEV response,
 rejects leaked drafts and tests recovery. This repository tests the contract against deliberately incorrect adapters.
-The private backend reruns the same 17 requests against its packaged Java handler. It also checks
+GeeBackendService reruns the same 17 requests against its packaged Java handler. It also checks
 24 cases for `GeeRpcFormat` v1, including version rejection and recovery. Those cases run in the
 [private DEV build](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#java-development-stack).
 A passing public adapter test covers the original scenario contract only.
