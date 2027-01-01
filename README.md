@@ -31,6 +31,33 @@ Expect four passing groups. The [web guide](web/README.md) explains what the sim
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
 push your branch and open a pull request against `main`. Include the local result in the pull request.
 
+## Test shell scripts with Java
+
+Use JDK 21, Git, Bash, Node.js 24 and jq. Run these commands here.
+
+~~~sh
+npm run test:scripts
+npm run test:scripts -- ../GeeBackendService
+npm run test:scripts -- --all
+~~~
+
+The first command checks this repo. The second checks one sibling.
+The last checks all 11 Project Gee repos, including both private checkouts.
+Keep the checkouts side by side. Without the privacy repo, the telemetry
+test checks the missing dependency message. The tests use local fixtures
+and make no deployments.
+
+Give each shell script its own Java test under `test/scripts/`.
+Use the whole script path. Capitalize each part and append `Test.java`.
+For example, `tests/gateway.sh` maps to `test/scripts/TestsGatewayShTest.java`.
+Use a default-package class with a main method. Exercise the actual script.
+Check what it writes, prints or rejects. Use local doubles for cloud tools.
+
+The runner checks tracked and new unignored files. It finds `.sh`, `.bash`
+and shell launchers with a Bash or sh shebang. Missing tests, orphan tests,
+name collisions, compilation errors and test failures stop the run.
+This checks behavior and pairing. It does not measure shell branch coverage.
+
 ## Test the modular source finder
 
 [Run the cross-repository checks](modules/README.md) with Node.js 24 and four sibling checkouts.
