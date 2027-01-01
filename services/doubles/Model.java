@@ -4,6 +4,7 @@ import java.nio.file.*;
 
 final class Model {
     static final String PROFILE = "ca.anthropic.claude-sonnet-5-5";
+    private final String activationPrompt;
     static final Map<String,String> TOPICS = Map.of("map", "map", "quiet", "quiet", "book", "sea");
     private static final Set<String> EXPECTED = Set.of("synthetic-central", "synthetic-west");
     final Set<String> destinations = new HashSet<>(EXPECTED);
@@ -19,6 +20,8 @@ final class Model {
     Model() {
         try {
             var config = (Map<?,?>) Json.parse(Files.readString(Path.of("doubles/model.json")));
+            activationPrompt = Files.readString(Path.of("doubles/prompts/activation.md")).stripTrailing();
+            if (activationPrompt.isBlank()) throw new IllegalStateException("Empty activation prompt");
             model = (String) config.get("modelId");
             enabled = (boolean) config.get("enabled");
         } catch (java.io.IOException error) { throw new java.io.UncheckedIOException(error); }
@@ -42,9 +45,8 @@ final class Model {
         if (!enabled) return "disabled";
         if (!run) return "ready";
         if (!reserve(1000)) return "cooldown";
-        String prompt = "Fictional test. A blue box contains four stars. Reply only with the digit for the number of stars.";
         lastRequest = Map.of("modelId", model, "inferenceConfig", Map.of("maxTokens", 64),
-                "messages", List.of(Map.of("role", "user", "content", List.of(Map.of("text", prompt)))));
+                "messages", List.of(Map.of("role", "user", "content", List.of(Map.of("text", activationPrompt)))));
         calls++;
         return reply.equals("4") && stopReason.equals("end_turn") ? "passed" : "invalid";
     }

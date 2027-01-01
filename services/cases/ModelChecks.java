@@ -1,3 +1,7 @@
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 final class ModelChecks extends ServiceCases {
@@ -49,7 +53,12 @@ final class ModelChecks extends ServiceCases {
             equal(model.check(true), "passed");
             equal(model.check(true), "cooldown");
             equal(model.calls, 1);
-            String prompt = "Fictional test. A blue box contains four stars. Reply only with the digit for the number of stars.";
+            String prompt;
+            try {
+                prompt = Files.readString(Path.of("doubles/prompts/activation.md")).stripTrailing();
+            } catch (IOException error) {
+                throw new UncheckedIOException(error);
+            }
             equal(model.lastRequest, Map.of("modelId", "ca.anthropic.claude-sonnet-5-5",
                     "inferenceConfig", Map.of("maxTokens", 64),
                     "messages", List.of(Map.of("role", "user", "content", List.of(Map.of("text", prompt))))));
