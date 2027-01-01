@@ -1,0 +1,115 @@
+// Run locally on a reviewed checkout. Only the explicit publisher talks to GitHub.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const platform = dirname(dirname(fileURLToPath(import.meta.url)))
+const owner = 'Project-Gee-MH-Advocacy'
+const context = 'Gee / merge tests'
+const repos = new Set(['GeeAgentBusinessLogicImpl', 'GeeAgentFactChecker', 'GeeAgentMCP', 'GeeAgentOrchestrator',
+  'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeFrontendWebApplication',
+  'GeeLargeLanguageModelPrompts', 'GeePrivacySafeguards', 'GeeTechnicalDocumentation', 'GeeTestingPlatform'])
+
+function git(cwd, ...args) {
+  return execFileSync('git', args, { cwd, encoding: 'utf8' }).trim()
+}
+
+function clean(cwd) {
+  assert.equal(realpathSync(git(cwd, 'rev-parse', '--show-toplevel')), realpathSync(cwd))
+  assert.equal(git(cwd, 'status', '--porcelain', '--untracked-files=all'), '', 'Uncommitted files in ' + cwd)
+  return git(cwd, 'rev-parse', 'HEAD')
+}
+
+export function validate(pr, repo, sha, main) {
+  assert.equal(pr.state, 'open', 'Pull request is closed')
+  assert.equal(pr.base.repo.full_name, owner + '/' + repo)
+  assert.equal(pr.base.ref, 'main')
+  assert.equal(pr.head.sha, sha, 'Check out the exact pull request head')
+  // GitHub can still show the base from when the request was opened.
+  assert.match(main, /^[0-9a-f]{40}$/)
+  return main
+}
+
+export function runChecks(repo, lib, run) {
+  assert.ok(repos.has(repo), 'Unknown Project Gee repository')
+  run('java', 'test/ScriptTests.java', '../' + repo)
+  run('java', 'test/JavaCoverage.java', lib, repo)
+  if (repo === 'GeeTestingPlatform') {
+    run('node', '--test', 'test/merge.test.mjs')
+    run('node', 'web/run.cjs')
+  }
+  if (repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform') {
+    run('bash', 'modules/check.sh')
+    run('node', '--test', 'modules/source-finder.browser.mjs')
+  }
+}
+
+export function publish(inspect, check, report) {
+  const base = inspect()
+  report('pending', 'Running local checks on the reviewed commit')
+  try {
+    check()
+    assert.equal(inspect(), base, 'Base changed during checks. Rebase and rerun.')
+  } catch (error) {
+    report('failure', 'Checks failed or revision changed. Review the local output.')
+    throw error
+  }
+  report('success', 'Java coverage and script tests passed for this revision. Web checks where applicable.')
+}
+
+function main([library, repo, flag, number, ...extra]) {
+  assert.ok(library && repos.has(repo) && !extra.length &&
+    (flag === undefined || (flag === '--publish' && /^[1-9][0-9]*$/.test(number))),
+  'Use node test/merge.mjs JACOCO_LIB REPO [--publish PR_NUMBER]')
+  assert.equal(process.versions.node.split('.')[0], '24', 'Use Node.js 24')
+  const target = resolve(platform, '..', repo)
+  const lib = realpathSync(library)
+  const sha = git(target, 'rev-parse', 'HEAD')
+  const runner = git(platform, 'rev-parse', 'HEAD')
+  console.log('Checking', repo, sha, 'with GeeTestingPlatform', runner)
+
+  function check() {
+    const home = mkdtempSync(join(tmpdir(), 'gee-merge-'))
+    try {
+      const env = { HOME: home, TMPDIR: home, LANG: 'en_US.UTF-8', PATH: process.env.PATH,
+        AWS_EC2_METADATA_DISABLED: 'true' }
+      for (const key of ['JAVA_HOME', 'GEE_USE_CHROME', 'PLAYWRIGHT_BROWSERS_PATH']) {
+        if (process.env[key]) env[key] = process.env[key]
+      }
+      const cache = process.platform === 'darwin' ? join(homedir(), 'Library', 'Caches')
+        : process.env.XDG_CACHE_HOME || join(homedir(), '.cache')
+      env.PLAYWRIGHT_BROWSERS_PATH ??= join(cache, 'ms-playwright')
+      runChecks(repo, lib, (tool, ...args) => {
+        if (tool === 'java') args.unshift('-Djava.io.tmpdir=' + home)
+        execFileSync(tool === 'node' ? process.execPath : tool, args,
+          { cwd: platform, env, stdio: 'inherit', timeout: 1200000 })
+      })
+    } finally {
+      rmSync(home, { recursive: true, force: true })
+    }
+  }
+
+  if (!flag) return check()
+  // Never derive a status destination or a shell command from pull request text.
+  const api = (...args) => JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com',
+    ...args], { encoding: 'utf8', timeout: 30000 }))
+  const path = 'repos/' + owner + '/' + repo
+  publish(() => {
+    assert.equal(clean(target), sha, 'Candidate changed during tests')
+    assert.equal(clean(platform), runner, 'Test runner changed during tests')
+    const base = validate(api(path + '/pulls/' + number), repo, sha, api(path + '/git/ref/heads/main').object.sha)
+    git(target, 'merge-base', '--is-ancestor', base, sha)
+    return base
+  }, check, (state, description) => {
+    const result = api(path + '/statuses/' + sha, '--method', 'POST',
+      '-f', 'context=' + context, '-f', 'state=' + state, '-f', 'description=' + description)
+    assert.equal(result.state, state)
+    assert.equal(result.context, context)
+    console.log(context, state, sha)
+  })
+}
+
+if (import.meta.main) main(process.argv.slice(2))
