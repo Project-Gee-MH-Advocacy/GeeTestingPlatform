@@ -2,7 +2,9 @@
 
 [GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
 
-GitHub Actions is disabled. Use Node.js 24, Bash, a SHA-256 command and five adjacent public checkouts.
+GitHub Actions is disabled. Use Node.js 24, Bash, a SHA-256 command and five adjacent checkouts.
+Four repositories are public. The browser module and its tests require Git read access to
+**GeeLargeLanguageModelPrompts**. For public checks without that access, run [the web tests](../README.md#try-a-change).
 The [workflow file](../.github/workflows/modules.yml) records the four dependency revisions.
 Use the same reviewed test revision and dependencies when reproducing a result. No cloud account is required.
 
@@ -12,15 +14,15 @@ Use a fresh directory. Clone the five repositories below.
 Keep this suite at the revision that supplied these instructions. Record all five commit IDs before running.
 
 ```bash
-for repo in GeeAgentTelemetry GeeFrontendWebApplication GeeHorizontalPromptAndRouting GeePrivacySafeguards GeeTestingPlatform
+for repo in GeeAgentTelemetry GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards GeeTestingPlatform
 do
   git clone "https://github.com/Project-Gee-MH-Advocacy/$repo.git" || exit 1
 done
 git -C GeeAgentTelemetry switch --detach 0e94a1b21cd1c87d4fbc7c458cb235e25206f51d || exit 1
-git -C GeeFrontendWebApplication switch --detach fc54539085090084cbae33c30d3daae369de1312 || exit 1
-git -C GeeHorizontalPromptAndRouting switch --detach d186d77c6314a2c6ad9071ae47c803b528e0ef3a || exit 1
+git -C GeeFrontendWebApplication switch --detach 8cda09f8654cb2c1d92aaa38d1584e087581bdb1 || exit 1
+git -C GeeLargeLanguageModelPrompts switch --detach 9a8a205c8f09af11d59150d6589875d19df5a541 || exit 1
 git -C GeePrivacySafeguards switch --detach 8fd0738d40212f6768c641a0e3c85fcb3f57c641 || exit 1
-for repo in GeeAgentTelemetry GeeFrontendWebApplication GeeHorizontalPromptAndRouting GeePrivacySafeguards GeeTestingPlatform
+for repo in GeeAgentTelemetry GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards GeeTestingPlatform
 do
   printf '%s %s\n' "$repo" "$(git -C "$repo" rev-parse HEAD)"
 done
@@ -30,7 +32,7 @@ bash modules/check.sh
 
 The [runner](check.sh) reads sibling checkouts and builds the frontend into its own ignored `dist` directory.
 The checks themselves run offline. The frontend lock verifies the two consumed JavaScript modules.
-If a digest has moved, inspect the [lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/fc54539085090084cbae33c30d3daae369de1312/modules.lock)
+If a digest has moved, inspect the [lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/8cda09f8654cb2c1d92aaa38d1584e087581bdb1/modules.lock)
 and check out the indicated revisions in clean sibling clones before retrying.
 
 ## 2. Interpret the result
@@ -44,4 +46,4 @@ late events after departure. It intercepts fetch, never follows a source link an
 The check cannot establish layout, browser policy enforcement, assistive technology compatibility or live delivery.
 
 Use the [frontend runbook](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) to review those behaviours separately.
-Report only the failing step and public revisions. Never include a real search or patient record.
+Report the failing step and public revisions. Keep private source files and credentials out of reports. Never include a real search or patient record.

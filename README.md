@@ -3,8 +3,8 @@
 [ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/quality/acceptance-cases.md)
 
 Test routing, consent, evidence and recovery with fictional inputs. Start with four offline browser
-groups using Node.js 24. The full contributor suite and the separate source finder checks use public
-fixtures and need no AWS account or private source code.
+groups using Node.js 24. The 13 contributor suites use public fixtures and need no AWS account.
+The separate source finder integration also needs read access to **GeeLargeLanguageModelPrompts**.
 
 [Quick start](#try-a-change) · [Test the source finder](#test-the-modular-source-finder) ·
 [All 13 suites](#run-the-13-contributor-suites) · [Paused workflows](#paused-github-workflows) ·
@@ -32,8 +32,8 @@ push your branch and open a pull request against `main`. Include the local resul
 
 ## Test the modular source finder
 
-[Run the cross-repository checks](modules/README.md) with Node.js 24 and adjacent public checkouts.
-These checks need four sibling repositories and run separately from `npm test`.
+[Run the cross-repository checks](modules/README.md) with Node.js 24 and four sibling checkouts.
+The private prompts repository supplies the routing module and its tests. This suite runs separately from `npm test`.
 
 ```mermaid
 flowchart TD

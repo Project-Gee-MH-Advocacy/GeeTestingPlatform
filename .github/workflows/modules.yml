@@ -42,14 +42,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: Project-Gee-MH-Advocacy/GeeFrontendWebApplication
-          ref: fc54539085090084cbae33c30d3daae369de1312
+          ref: 8cda09f8654cb2c1d92aaa38d1584e087581bdb1
           path: GeeFrontendWebApplication
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          repository: Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting
-          ref: d186d77c6314a2c6ad9071ae47c803b528e0ef3a
-          path: GeeHorizontalPromptAndRouting
+          # Private dependency. Keep this workflow paused. Use the local checkouts in modules/README.md.
+          repository: Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts
+          ref: 9a8a205c8f09af11d59150d6589875d19df5a541
+          path: GeeLargeLanguageModelPrompts
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
