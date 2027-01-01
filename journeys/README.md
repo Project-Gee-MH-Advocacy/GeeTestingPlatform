@@ -1,6 +1,6 @@
 # Access, forms and advocacy
 
-[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeTestingPlatform.md)
 
 Use Node.js 24. Run `node run.cjs access` for the eleven state transition cases without installing anything.
 After installing Playwright and Chromium, run `node run.cjs forms advocacy` for the two browser suites.

@@ -1,6 +1,6 @@
 # Dashboard checks
 
-[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeTestingPlatform.md)
 
 Run `node dashboard/run.cjs` from the repository root after installing JDK 21, Node.js 24,
 Playwright and Chromium. The Java fixture uses the public [telemetry validators](../telemetry/)

@@ -1,6 +1,6 @@
 # Source finder integration
 
-[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeTestingPlatform.md)
 
 GitHub Actions is disabled. Use Node.js 24, Bash, a SHA-256 command and five adjacent checkouts.
 Three repositories are public. The routing and privacy modules and their tests require Git read access to

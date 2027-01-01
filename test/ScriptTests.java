@@ -17,6 +17,7 @@ import java.util.regex.Pattern;
 public final class ScriptTests {
     private static final Path JDK = Path.of(System.getProperty("java.home"));
     private static final String TEST_DIR = "test/scripts/";
+    private static final String DOCS = "documentation/";
     private static final Pattern SHELL = Pattern.compile("^#![ \\t]*[^\\r\\n]*[/ \\t](?:bash|sh)(?:[ \\t\\r\\n]|$)");
     private static final List<String> REPOS = List.of("GeeAgentFactChecker", "GeeAgentMCP", "GeeAgentOrchestrator",
             "GeeAgentTelemetry", "GeeAwsInfrastructureCDK", "GeeBackendService", "GeeFrontendWebApplication",
@@ -66,23 +67,25 @@ public final class ScriptTests {
         var files = new ArrayList<String>();
         for (String relative : paths.split("\0")) {
             Path path = root.resolve(relative);
+            String local = relative.startsWith(DOCS) ? relative.substring(DOCS.length()) : relative;
             if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
-                if (relative.endsWith(".sh") || relative.endsWith(".bash") || relative.startsWith(TEST_DIR)) {
+                if (relative.endsWith(".sh") || relative.endsWith(".bash") || local.startsWith(TEST_DIR)) {
                     throw new IOException("Missing or linked script or test " + path);
                 }
                 continue;
             }
-            if (relative.startsWith(TEST_DIR) && relative.endsWith(".java")) {
+            if (local.startsWith(TEST_DIR) && relative.endsWith(".java")) {
                 files.add(relative);
                 if (relative.endsWith("Test.java")) tests.add(relative);
             }
             if (shell(path)) {
-                String previous = scripts.put(testName(relative), relative);
+                String previous = scripts.put(testName(local), relative);
                 if (previous != null) throw new IOException("Test name collision for " + previous + " and " + relative);
             }
         }
         for (var entry : scripts.entrySet()) {
-            String file = TEST_DIR + entry.getKey() + ".java";
+            String prefix = entry.getValue().startsWith(DOCS) ? DOCS : "";
+            String file = prefix + TEST_DIR + entry.getKey() + ".java";
             if (!tests.remove(file)) throw new IOException(root + " needs " + file + " for " + entry.getValue());
         }
         if (!tests.isEmpty()) throw new IOException("Tests without a matching script in " + root + ": " + tests);

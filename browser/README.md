@@ -1,6 +1,6 @@
 # Offline Chromium checks
 
-[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeeTestingPlatform.md)
+[GeeTestingPlatform](../README.md) · [Local setup](../README.md#run-the-13-contributor-suites) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeeTestingPlatform.md)
 
 After installing the repository dependencies and the Playwright Chromium browser, run `node browser/run.cjs` from the repository root. A failed group does not prevent the other groups from running. Any failure makes the command exit with an error.
 

@@ -1,6 +1,6 @@
 # GeeTestingPlatform
 
-[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/quality/acceptance-cases.md)
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Acceptance cases](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/quality/acceptance-cases.md)
 
 Test routing, consent, evidence and recovery with fictional inputs. Start with four offline browser
 groups using Node.js 24. The 13 contributor suites use public fixtures and need no AWS account.
@@ -50,6 +50,8 @@ and make no deployments.
 Give each shell script its own Java test under `test/scripts/`.
 Use the whole script path. Capitalize each part and append `Test.java`.
 For example, `tests/gateway.sh` maps to `test/scripts/TestsGatewayShTest.java`.
+For the technical guide, start both paths inside `documentation/`.
+Run the test from the repository root.
 Use a default-package class with a main method. Exercise the actual script.
 Check what it writes, prints or rejects. Use local doubles for cloud tools.
 
