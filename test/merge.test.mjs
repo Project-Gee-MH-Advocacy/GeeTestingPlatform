@@ -4,17 +4,20 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { publish, runChecks, validate } from './merge.mjs'
+import { needsBackend, publish, runChecks, validate } from './merge.mjs'
 
 test('check the candidate repository and stop when any test fails', () => {
   for (const repo of ['GeeBackendService', 'GeeAgentMCP', 'GeeFrontendWebApplication', 'GeeTestingPlatform',
-    'GeeAgentPatientJourneyTests', 'GeeDeveloperTools']) {
+    'GeeAgentPatientJourneyTests', 'GeeAgentIntegrationTests', 'GeeDeveloperTools']) {
     const calls = []
     runChecks(repo, 'lib', (...args) => calls.push(args))
     assert.deepEqual(calls[0], ['java', 'test/ScriptTests.java', '../' + repo])
     assert.deepEqual(calls[1], ['java', 'test/JavaCoverage.java', 'lib', repo])
     assert.equal(calls.some(call => call.includes('modules/source-finder.browser.mjs')),
       repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform')
+    assert.equal(needsBackend(repo), ['GeeAgentIntegrationTests', 'GeeAgentPatientJourneyTests'].includes(repo))
+    assert.deepEqual(calls.filter(call => call.some(arg => arg.endsWith('/test/run.mjs'))),
+      repo === 'GeeAgentIntegrationTests' ? [['node', '../GeeAgentIntegrationTests/test/run.mjs']] : [])
     assert.deepEqual(calls.filter(call => call.some(arg => arg.endsWith('journeys.test.mjs'))),
       repo === 'GeeAgentPatientJourneyTests'
         ? [['node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs']] : [])
@@ -58,7 +61,7 @@ test('publish only for the same open request, repository, head and base', () => 
   assert.deepEqual(states, [])
 })
 
-test('only publish journeys tested against the same current backend', () => {
+test('only publish backend-dependent suites tested against the same current backend', () => {
   const sha = 'a'.repeat(40)
   const backend = { sha, checkout: () => sha, main: () => sha }
   const states = []
