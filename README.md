@@ -28,6 +28,7 @@ node web/run.cjs
 ```
 
 Expect four passing groups. The [web guide](web/README.md) explains what the simulated browser covers.
+To choose the next check, run `node run.cjs --help`. It lists each suite and its tools without starting any tests.
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
 push your branch and open a pull request against `main`. Include the local result in the pull request.
 
@@ -172,6 +173,18 @@ flowchart TD
 ```
 
 ## Run the 13 contributor suites
+
+From the repository root, choose the smallest run that covers your change.
+
+- `node run.cjs --list` shows the tools each suite needs.
+- `node run.cjs web access` runs two suites with Node.js 24 alone.
+- `node run.cjs --no-browser` runs all six suites that need no Chromium. Have Bash and JDK 21 ready.
+- `npm test` runs all 13 suites after the installation below.
+
+Each run shows time in ms per suite. If any suites fail or are blocked, copy the
+printed `Rerun` command after fixing the problem. Exit code 1 means at least one
+suite failed. Code 2 means a blocked run or an invalid selection. A passing
+subset covers only those suites. Rerun the full set before claiming it passed.
 
 Use **JDK 21**, Bash, Node.js 24 with npm and OpenSSL. The gateway, telemetry, dashboard data, monitoring checks and all [service contracts](services/README.md) run on Java 21.
 
