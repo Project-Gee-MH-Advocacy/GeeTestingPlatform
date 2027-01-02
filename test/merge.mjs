@@ -41,6 +41,12 @@ export function runChecks(repo, lib, run) {
   assert.ok(repos.has(repo), 'Unknown Project Gee repository')
   run('java', 'test/ScriptTests.java', '../' + repo)
   run('java', 'test/JavaCoverage.java', lib, repo)
+  if (repo === 'GeeAwsInfrastructureCDK') {
+    run('npm', '--prefix', '../GeeAwsInfrastructureCDK', 'test')
+  }
+  if (repo === 'GeeBackendService') {
+    run('node', '--test', 'ci/site-release.test.cjs', 'ci/dev-workers/test.cjs', 'ci/dev-web/deploy.test.cjs')
+  }
   if (repo === 'GeeDeveloperTools') {
     run('npm', '--prefix', '../GeeDeveloperTools', 'test')
   }
@@ -98,7 +104,7 @@ function main([library, repo, flag, number, ...extra]) {
     const home = mkdtempSync(join(tmpdir(), 'gee-merge-'))
     try {
       const env = { HOME: home, TMPDIR: home, LANG: 'en_US.UTF-8', PATH: process.env.PATH,
-        AWS_EC2_METADATA_DISABLED: 'true' }
+        AWS_EC2_METADATA_DISABLED: 'true', npm_config_update_notifier: 'false' }
       for (const key of ['JAVA_HOME', 'GEE_USE_CHROME', 'PLAYWRIGHT_BROWSERS_PATH']) {
         if (process.env[key]) env[key] = process.env[key]
       }
@@ -107,8 +113,10 @@ function main([library, repo, flag, number, ...extra]) {
       env.PLAYWRIGHT_BROWSERS_PATH ??= join(cache, 'ms-playwright')
       runChecks(repo, lib, (tool, ...args) => {
         if (tool === 'java') args.unshift('-Djava.io.tmpdir=' + home)
+        // The release tests read workflow and policy files relative to the backend root.
+        const cwd = repo === 'GeeBackendService' && tool === 'node' ? target : platform
         execFileSync(tool === 'node' ? process.execPath : tool, args,
-          { cwd: platform, env, stdio: 'inherit', timeout: 1200000 })
+          { cwd, env, stdio: 'inherit', timeout: 1200000 })
       })
     } finally {
       rmSync(home, { recursive: true, force: true })

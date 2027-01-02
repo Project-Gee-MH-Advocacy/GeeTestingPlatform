@@ -53,6 +53,11 @@ still runs its script tests. Frontend and testing changes also run the assembled
 source finder in Chromium. Test changes exercise the check itself.
 These checks run locally and leave deployment and merging separate.
 
+For `GeeAwsInfrastructureCDK`, run `npm ci --ignore-scripts` in that checkout
+first. The merge check compiles TypeScript and tests the CDK templates.
+For `GeeBackendService`, it runs the offline website, DEV worker and DEV web
+release tests from the backend root.
+
 For [GeeDeveloperTools](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools),
 install the locked dependencies in that checkout with `npm ci --ignore-scripts`.
 Install Chromium or set `GEE_USE_CHROME=1` as above. Use `GeeDeveloperTools`
