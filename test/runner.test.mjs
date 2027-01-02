@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
+import diagnose from './doctor.cjs'
 
 const root = dirname(import.meta.dirname)
 function run(cwd, ...args) {
@@ -41,6 +42,7 @@ test('help and tool list agree with the JSON matrix without running tests', () =
     const help = run(root, flag)
     assert.equal(help.status, 0)
     assert.match(help.stdout, /--no-browser/)
+    assert.match(help.stdout, /--doctor/)
     assert.match(help.stdout, /GEE_USE_CHROME=1/)
     assert.ok(help.stdout.endsWith(list.stdout))
     assert.doesNotMatch(help.stdout, /Running /)
@@ -84,6 +86,80 @@ test('summarise outcomes and retry only failures and blocks, with failure taking
   assert.doesNotMatch(pass.stdout, /Rerun/)
 })
 
+test('doctor checks only selected tools and rejects mixed modes before probing', () => {
+  const check = (...args) => spawnSync(process.execPath, ['run.cjs', '--doctor', ...args],
+    { cwd: root, env: { PATH: '' }, encoding: 'utf8', timeout: 10000 })
+  const light = check('web', 'access')
+  assert.equal(light.status, 0, light.stderr)
+  assert.match(light.stdout, /Ready to run: node run.cjs web access/)
+  assert.doesNotMatch(light.stdout, /Bash|Java|JDK|OpenSSL|Chrom|Running /)
+  const local = check('--no-browser')
+  assert.equal(local.status, 2)
+  assert.match(local.stdout, /BLOCKED Bash/)
+  assert.match(local.stdout, /BLOCKED JDK 21/)
+  assert.match(local.stdout, /Blocked: agent, unit, telemetry, services/)
+  assert.match(local.stdout, /Ready to run: node run.cjs web access/)
+  assert.doesNotMatch(local.stdout, /Chrom|OpenSSL|Running /)
+  for (const bad of ['--list', '--matrix', '--doctor', 'unknown']) {
+    const result = check('web', bad)
+    assert.equal(result.status, 2)
+    assert.equal(result.stdout, '')
+    assert.match(result.stderr, /--help/)
+  }
+})
+
+test('doctor reports all missing tools and keeps unrelated suites usable', async () => {
+  const suites = { web: {}, agent: { bash: true, jdk: true, javac: true },
+    services: { jdk: true }, beta: { jdk: true, bash: true, openssl: true, chromium: true } }
+  const tools = { bash: 'GNU bash', java: 'jdk.compiler@21.0.3', javac: 'javac 21', openssl: 'OpenSSL' }
+  const calls = []
+  const run = name => { calls.push(name); return tools[name] }
+  const launch = async () => ({ close: async () => calls.push('closed') })
+  const check = node => diagnose(suites, { node, run, launch })
+  assert.deepEqual((await check('24.0.0')).ready, Object.keys(suites))
+  assert.deepEqual(calls, ['bash', 'java', 'javac', 'openssl', 'closed'])
+  tools.javac = 'javac 17.0.5'
+  tools.openssl = ''
+  assert.deepEqual((await check('24.0.0')).blocked, ['agent', 'beta'])
+  tools.java = 'jdk.compiler@210'
+  assert.deepEqual((await check('24.0.0')).ready, ['web'])
+  assert.deepEqual((await check('22.0.0')).ready, [])
+})
+
+test('doctor launches one browser, closes it, and leaves reports and suites untouched', t => {
+  const dir = browserFixture(t, `exports.chromium = { async launch(options) {
+    console.log('launch', options.channel ?? 'bundled')
+    return { close() { console.log('closed') } }
+  } }`)
+  mkdirSync(join(dir, 'reports'))
+  const report = join(dir, 'reports', 'gee-contract-results.json')
+  writeFileSync(report, 'previous')
+  const result = spawnSync(process.execPath, ['run.cjs', '--doctor', 'forms', 'contract', 'advocacy'], {
+    cwd: dir, env: { PATH: '', GEE_USE_CHROME: '1' }, encoding: 'utf8', timeout: 10000
+  })
+  assert.equal(result.status, 2, result.stderr)
+  assert.deepEqual(result.stdout.match(/launch .+|closed/g), ['launch chrome', 'closed'])
+  assert.match(result.stdout, /Blocked: contract/)
+  assert.match(result.stdout, /Ready to run: GEE_USE_CHROME=1 node run.cjs forms advocacy/)
+  assert.doesNotMatch(result.stdout, /Running |Bash|OpenSSL/)
+  assert.equal(readFileSync(report, 'utf8'), 'previous')
+})
+
+test('doctor gives browser setup hints without revealing local error details', t => {
+  const dir = browserFixture(t, "exports.chromium = { launch: async () => { throw Error('private path') } }")
+  const result = run(dir, '--doctor', 'web', 'forms')
+  assert.equal(result.status, 2)
+  assert.match(result.stdout, /npx playwright install chromium/)
+  assert.match(result.stdout, /Ready to run: node run.cjs web/)
+  assert.doesNotMatch(result.stdout + result.stderr, /private path/)
+  writeFileSync(join(dir, 'node_modules/playwright/index.js'),
+    "throw Object.assign(new Error('missing'), { code: 'MODULE_NOT_FOUND' })")
+  const missing = run(dir, '--doctor', 'forms')
+  assert.equal(missing.status, 2)
+  assert.match(missing.stdout, /npm ci --ignore-scripts/)
+  assert.doesNotMatch(missing.stdout, /Ready to run/)
+})
+
 test('a stale report cannot turn an incomplete run into a pass', t => {
   const report = 'reports/gee-contract-results.json'
   const dir = fixture(t, { [report]: '{}', 'tests/contract.cjs': 'process.exit(0)' })
@@ -118,7 +194,7 @@ function browserFixture(t, playwright) {
     'beta/gate.cjs': 'module.exports = () => {}', 'beta/sessions.cjs': '',
     'beta/monitoring.sh': 'exit 0', 'beta/tls.cjs': 'module.exports = () => {}'
   })
-  for (const file of ['browser/launch.cjs', 'journeys/private_form.cjs', 'journeys/advocacy.cjs', 'beta/run.cjs']) {
+  for (const file of ['browser/launch.cjs', 'test/doctor.cjs', 'journeys/private_form.cjs', 'journeys/advocacy.cjs', 'beta/run.cjs']) {
     mkdirSync(join(dir, dirname(file)), { recursive: true })
     copyFileSync(join(root, file), join(dir, file))
   }

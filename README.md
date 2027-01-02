@@ -257,9 +257,31 @@ flowchart TD
 From the repository root, choose the smallest run that covers your change.
 
 - `node run.cjs --list` shows the tools each suite needs.
+- `node run.cjs --doctor` checks the tools for all suites without running them.
 - `node run.cjs web access` runs two suites with Node.js 24 alone.
 - `node run.cjs --no-browser` runs all six suites that need no Chromium. Have Bash and JDK 21 ready.
 - `npm test` runs all 13 suites after the installation below.
+
+### Check your setup first
+
+Run the setup check for just the suites you want. It uses the same names as the runner.
+
+~~~sh
+node run.cjs --doctor web access
+node run.cjs --doctor --no-browser
+node run.cjs --doctor forms beta
+~~~
+
+The first command checks Node alone. The second checks the six browser-free suites.
+The third also needs a browser and OpenSSL. To check installed Chrome, use
+`GEE_USE_CHROME=1 node run.cjs --doctor forms beta`.
+
+The checker installs nothing and leaves existing reports in place. It checks the required tools
+once and opens and closes the selected browser without loading a page. Exit code 2 means a tool
+is missing or the selection is invalid. Fix the reported setup problem or copy the **Ready to run**
+command to run the available suites now. A successful setup check is not a test result.
+
+### Run selected suites
 
 Each run shows time in ms per suite. If any suites fail or are blocked, copy the
 printed `Rerun` command after fixing the problem. Exit code 1 means at least one
