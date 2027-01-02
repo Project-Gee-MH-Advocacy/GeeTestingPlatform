@@ -1,7 +1,7 @@
 // Run locally on a reviewed checkout. Only the explicit publisher talks to GitHub.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
+import { mkdtempSync, realpathSync, rmSync, statSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -89,12 +89,59 @@ export function publish(inspect, check, report, backend = null) {
     : 'Java coverage and script tests passed for this revision. Web checks where applicable.')
 }
 
-function main([library, repo, flag, number, ...extra]) {
-  assert.ok(library && repos.has(repo) && !extra.length &&
-    (flag === undefined || (flag === '--publish' && /^[1-9][0-9]*$/.test(number))),
-  'Use node test/merge.mjs JACOCO_LIB REPO [--publish PR_NUMBER]')
-  assert.equal(process.versions.node.split('.')[0], '24', 'Use Node.js 24')
+// The release tests read workflow and policy files relative to the backend root.
+function runsInTarget(repo, tool) {
+  return repo === 'GeeBackendService' && tool === 'node'
+}
+
+function usageError(message) {
+  console.error(message)
+  console.error('Run node test/merge.mjs --help for usage or --list for repository names.')
+  process.exitCode = 2
+}
+
+function main(args) {
+  const [library, repo, flag, number] = args
+  if (args.length === 1 && ['--help', '-h'].includes(library)) {
+    console.log(`Usage: node test/merge.mjs JACOCO_LIB REPO [--publish PR_NUMBER]
+
+  --list        List supported repositories.
+  --plan REPO   Show the checks for one repository without running them.
+
+Run from GeeTestingPlatform with Node.js 24 and JDK 21. Keep sibling checkouts
+under their GitHub names. JACOCO_LIB is the JaCoCo 0.8.16 lib directory.
+See README.md for each repository's dependencies.
+
+Checks run locally. Only --publish writes a GitHub status for an open pull
+request. It requires gh and clean checkouts at the reviewed revisions.`)
+    return
+  }
+  if (args.length === 1 && library === '--list') {
+    console.log([...repos].sort().join('\n'))
+    return
+  }
+  if (library === '--plan' && args.length === 2 && repos.has(repo)) {
+    console.log(`Plan for ${repo}. No checks run or status posted.`)
+    let step = 0
+    runChecks(repo, 'JACOCO_LIB', (tool, ...args) => {
+      const cwd = runsInTarget(repo, tool) ? repo : 'GeeTestingPlatform'
+      console.log(`${++step}. [${cwd}]`, tool, ...args)
+    })
+    return
+  }
+  const publishArgs = args.length === 4 && flag === '--publish' && /^[1-9][0-9]*$/.test(number)
+  if (!library || library.startsWith('--') || !repos.has(repo) || (args.length !== 2 && !publishArgs)) {
+    return usageError('Expected a JaCoCo directory and a supported repository, optionally followed by --publish PR_NUMBER.')
+  }
+  if (process.versions.node.split('.')[0] !== '24') return usageError('Use Node.js 24.')
+  const hasFile = path => statSync(path, { throwIfNoEntry: false })?.isFile()
+  if (!['jacocoagent.jar', 'jacococli.jar'].every(file => hasFile(join(library, file)))) {
+    return usageError('Use the JaCoCo 0.8.16 lib directory containing jacocoagent.jar and jacococli.jar.')
+  }
   const target = resolve(platform, '..', repo)
+  if (!statSync(join(target, '.git'), { throwIfNoEntry: false })) {
+    return usageError(`Expected a Git checkout named ${repo} beside GeeTestingPlatform.`)
+  }
   const lib = realpathSync(library)
   const sha = git(target, 'rev-parse', 'HEAD')
   const runner = git(platform, 'rev-parse', 'HEAD')
@@ -113,8 +160,7 @@ function main([library, repo, flag, number, ...extra]) {
       env.PLAYWRIGHT_BROWSERS_PATH ??= join(cache, 'ms-playwright')
       runChecks(repo, lib, (tool, ...args) => {
         if (tool === 'java') args.unshift('-Djava.io.tmpdir=' + home)
-        // The release tests read workflow and policy files relative to the backend root.
-        const cwd = repo === 'GeeBackendService' && tool === 'node' ? target : platform
+        const cwd = runsInTarget(repo, tool) ? target : platform
         execFileSync(tool === 'node' ? process.execPath : tool, args,
           { cwd, env, stdio: 'inherit', timeout: 1200000 })
       })

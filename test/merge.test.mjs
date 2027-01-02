@@ -1,10 +1,97 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { needsBackend, publish, runChecks, validate } from './merge.mjs'
+
+function cli(...args) {
+  // No git, Java or GitHub CLI available. Help and planning must work offline.
+  const result = spawnSync(process.execPath, [join(import.meta.dirname, 'merge.mjs'), ...args], {
+    env: { PATH: '' }, encoding: 'utf8', timeout: 10000
+  })
+  assert.ifError(result.error)
+  return result
+}
+
+test('show help and a plan from the same checks the runner would execute', () => {
+  const help = cli('--help')
+  assert.equal(help.status, 0)
+  assert.match(help.stdout, /--plan REPO/)
+  assert.match(help.stdout, /--publish PR_NUMBER/)
+  assert.equal(cli('-h').stdout, help.stdout)
+  const list = cli('--list')
+  assert.equal(list.status, 0)
+  const repos = list.stdout.trim().split('\n')
+  assert.ok(repos.includes('GeeTestingPlatform') && repos.includes('GeeDeveloperTools'))
+  assert.deepEqual(repos, [...new Set(repos)].sort())
+  for (const repo of repos) {
+    const result = cli('--plan', repo)
+    assert.equal(result.status, 0, result.stderr)
+    const commands = []
+    runChecks(repo, 'JACOCO_LIB', (...args) => {
+      const cwd = args.some(arg => arg.startsWith('ci/')) ? 'GeeBackendService' : 'GeeTestingPlatform'
+      commands.push(`${commands.length + 1}. [${cwd}] ${args.join(' ')}`)
+    })
+    assert.deepEqual(result.stdout.trim().split('\n').slice(1), commands)
+    assert.match(result.stdout, /No checks run/)
+    assert.equal(result.stderr, '')
+  }
+})
+
+test('the shell and coverage runners list the same repositories without starting checks', () => {
+  const list = cli('--list')
+  assert.equal(list.status, 0)
+  const options = { encoding: 'utf8', timeout: 30000 }
+  for (const script of ['ScriptTests.java', 'JavaCoverage.java']) {
+    const file = join(import.meta.dirname, script)
+    const names = execFileSync('java', [file, '--list'], options)
+    assert.equal(names.replaceAll('\r\n', '\n'), list.stdout, script)
+    const help = execFileSync('java', [file, '--help'], options)
+    assert.match(help, /Usage: java test\//)
+    assert.match(help, /--list/)
+    assert.match(help, /--all/)
+  }
+})
+
+test('reject invalid plans and publication arguments without running checks', () => {
+  for (const args of [[], ['--plan'], ['--plan', '../other'], ['--list', 'GeeAgentMCP'],
+    ['--plan', 'GeeAgentMCP', '--publish', '1'], ['lib', 'GeeAgentMCP', '--publish', '0'],
+    ['lib', 'GeeAgentMCP', '--publish', '1', 'extra'], ['lib', 'GeeAgentMCP', 'unexpected']]) {
+    const result = cli(...args)
+    assert.equal(result.status, 2, args.join(' '))
+    assert.match(result.stderr, /--help/)
+    assert.doesNotMatch(result.stderr, /AssertionError|ENOENT/)
+    assert.equal(result.stdout, '')
+  }
+})
+
+test('explain a missing JaCoCo installation before starting tests or posting a status', () => {
+  for (const path of [import.meta.dirname, join(import.meta.dirname, 'missing-lib')]) {
+    const result = cli(path, 'GeeTestingPlatform', '--publish', '1')
+    assert.equal(result.status, 2)
+    assert.match(result.stderr, /JaCoCo.*jacocoagent\.jar.*jacococli\.jar/)
+    assert.doesNotMatch(result.stderr, /ENOENT|AssertionError/)
+    assert.equal(result.stdout, '')
+  }
+})
+
+test('a missing sibling checkout names the project before Git or Java runs', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'gee-plan-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const folder = join(dir, 'GeeTestingPlatform', 'test')
+  mkdirSync(folder, { recursive: true })
+  const script = join(folder, 'merge.mjs')
+  copyFileSync(join(import.meta.dirname, 'merge.mjs'), script)
+  for (const jar of ['jacocoagent.jar', 'jacococli.jar']) writeFileSync(join(dir, jar), '')
+  const result = spawnSync(process.execPath, [script, dir, 'GeeDeveloperTools'], {
+    env: { PATH: '' }, encoding: 'utf8', timeout: 10000
+  })
+  assert.equal(result.status, 2)
+  assert.match(result.stderr, /GeeDeveloperTools beside GeeTestingPlatform/)
+  assert.equal(result.stdout, '')
+})
 
 test('check the candidate repository and stop when any test fails', () => {
   for (const repo of ['GeeBackendService', 'GeeAwsInfrastructureCDK', 'GeeAgentMCP', 'GeeFrontendWebApplication',
