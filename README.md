@@ -79,8 +79,9 @@ include a separate XML syntax check with `xmllint`.
 
 For `GeeAwsInfrastructureCDK`, run `npm ci --ignore-scripts` in that checkout
 first. The merge check compiles TypeScript and tests the CDK templates.
-For `GeeBackendService`, it runs the offline website, DEV worker and DEV web
-release tests from the backend root.
+For `GeeBackendService`, the offline website, DEV worker and DEV web release
+tests run first. The [patient checks](#patient-checks) then run against the
+same backend checkout. Install the browser dependencies in both test packages.
 
 For [GeeDeveloperTools](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools),
 install the locked dependencies in that checkout with `npm ci --ignore-scripts`.
@@ -115,6 +116,52 @@ Check that the status is green and required reviews have passed before merging.
 If the head or base changed, fetch, rebase, review and test the new commit.
 If a check stopped, fix the failure and rerun it. Never mark a missing check
 successful by hand. GitHub Actions stays paused here.
+
+## Patient checks
+
+Place clean checkouts of GeeBackendService, GeeAgentIntegrationTests and
+GeeAgentPatientJourneyTests beside GeeTestingPlatform. Use the reviewed backend
+commit and the latest main of both test packages. From GeeTestingPlatform run
+
+~~~sh
+npm ci --ignore-scripts
+npm ci --prefix ../GeeAgentPatientJourneyTests --ignore-scripts
+npx playwright install chromium
+node test/patient.mjs
+~~~
+
+The [runner](test/patient.mjs) tests both Java slots, then runs the real
+patient page in Chromium at 390 and 1280 pixels. Model replies and storage
+are simulated. Use fictional data only. Require at least 75 matching journeys
+at each width with no failures, cancellations, skips or unfinished tests.
+The [chat checks](test/patient-browser.mjs) use axe-core, keep a draft through
+a resize and compare the empty composer before and after. Images stay in memory.
+This comparison only checks the two states in one browser run.
+
+The standalone command does not publish a status. Use the full merge command
+for a backend review. It checks the two test revisions against GitHub before
+and after testing. If either moved, update that checkout and rerun. The
+backend stays on the reviewed candidate. A missing suite blocks the check.
+
+### Optional CodeBuild runner
+
+The [test buildspec](buildspec-patient.yml) is for an isolated, unprivileged
+Ubuntu standard 8.0 worker with no deployment access. Use a trusted
+GeeTestingPlatform revision as the primary source. Supply three secondary
+Git checkouts through read-only CodeConnections. Select the reviewed commits
+as source versions and supply the same full commit IDs as environment values.
+
+| Source identifier | Repository | Commit |
+| --- | --- | --- |
+| Primary | GeeTestingPlatform | `PLATFORM_SHA` |
+| `backend` | GeeBackendService | `BACKEND_SHA` |
+| `integration` | GeeAgentIntegrationTests | `INTEGRATION_SHA` |
+| `journeys` | GeeAgentPatientJourneyTests | `JOURNEYS_SHA` |
+
+Use a dedicated test role, private logs and no build artifacts. Run only
+reviewed code. A clean environment is not a sandbox. The buildspec creates
+no resources, posts no GitHub status and cannot replace the merge command.
+It is independent of both DEV deployment jobs.
 
 ## Test shell scripts with Java
 

@@ -1,0 +1,37 @@
+version: 0.2
+env:
+  shell: bash
+phases:
+  install:
+    runtime-versions:
+      java: corretto21
+      nodejs: 24
+    commands:
+      - |
+        set -euo pipefail
+        work="$(mktemp -d)"
+        export work
+        cd "$work"
+        checkout() {
+          local repo="$1" source="$2" sha="$3"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ && -d "$source/.git" ]]
+          test "$(git -C "$source" rev-parse HEAD)" = "$sha"
+          git init -q "$repo"
+          git -C "$repo" fetch -q --depth=1 "$source" "$sha"
+          git -C "$repo" checkout -q --detach "$sha"
+        }
+        checkout GeeTestingPlatform "$CODEBUILD_SRC_DIR" "$PLATFORM_SHA"
+        checkout GeeBackendService "$CODEBUILD_SRC_DIR_backend" "$BACKEND_SHA"
+        checkout GeeAgentIntegrationTests "$CODEBUILD_SRC_DIR_integration" "$INTEGRATION_SHA"
+        checkout GeeAgentPatientJourneyTests "$CODEBUILD_SRC_DIR_journeys" "$JOURNEYS_SHA"
+        npm ci --prefix GeeTestingPlatform --ignore-scripts --no-audit --no-fund
+        npm ci --prefix GeeAgentPatientJourneyTests --ignore-scripts --no-audit --no-fund
+        PLAYWRIGHT_BROWSERS_PATH="$work/browsers" GeeTestingPlatform/node_modules/.bin/playwright install --with-deps chromium
+  build:
+    commands:
+      - |
+        set -euo pipefail
+        cd "$work/GeeTestingPlatform"
+        mkdir "$work/home"
+        env -i PATH="$PATH" JAVA_HOME="$JAVA_HOME" HOME="$work/home" LANG=C.UTF-8 \
+          AWS_EC2_METADATA_DISABLED=true PLAYWRIGHT_BROWSERS_PATH="$work/browsers" node test/patient.mjs
