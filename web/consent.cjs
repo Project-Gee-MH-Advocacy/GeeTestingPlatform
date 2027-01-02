@@ -107,6 +107,20 @@ module.exports = async function consent() {
     assert(!q('input'))
   }
 
+  // A prepared answer changed on screen is withheld before its sentence is shown.
+  for (const [selector, value] of [
+    ['h3', 'A different question'], ['.answer-text', 'You can leave today.'],
+    ['.answer-phrase', '“I agree to stay.”'], ['.direct-source', 'A different source']
+  ]) {
+    ask('Can I request a hearing?')
+    const button = q('.qa-show'), count = shown.length
+    q(selector).textContent = value
+    button.onclick()
+    assert.equal(shown.length, count, selector)
+    assert.match(q('.prepared-answer').textContent, /withheld/, selector)
+    page.clearQuestions()
+  }
+
   // Previewing a general question only permits a readiness check.
   async function send() {
     q('.ai-request').open = true
@@ -172,8 +186,14 @@ module.exports = async function consent() {
   assert.match(q('.answer-text').textContent, /withheld/)
   assert.equal(requests.length, sent)
 
-  // Keep the prepared answer available if a reply is malformed.
+  // Each reply below breaks exactly one rule. Keep the prepared answer instead.
+  const extra = text => ({ ...pass, answer: pass.answer + ' ' + text })
   for (const bad of [
+    extra('You may go home today.'),
+    extra('Ask the desk at 604-555-0100.'),
+    extra('Ask for help at www.example.invalid today.'),
+    extra('Ask about how to stop taking it.'),
+    { ...pass, cite: ['P29'], proof: [[1, 'P29', 'a source for a different question']] },
     { state: 'offline' }, { ...pass, proof: [] },
     { ...pass, proof: [[1, 'P29', 'a mismatched source reference']] },
     { ...pass, cite: ['P29'] }, { ...pass, cite: ['A25', 'A25'] },
