@@ -70,6 +70,13 @@ still runs its script tests. Frontend and testing changes also run the assembled
 source finder in Chromium. Test changes exercise the check itself.
 These checks run locally and leave deployment and merging separate.
 
+For [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation),
+the merge check also verifies local links, headings and generated diagrams.
+It compares the three request diagrams with their generator in read-only mode.
+Use `node test/merge.mjs --plan GeeTechnicalDocumentation` to see both commands.
+The [standalone documentation checks](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/LOCAL_DEVELOPMENT.md#check-the-documentation)
+include a separate XML syntax check with `xmllint`.
+
 For `GeeAwsInfrastructureCDK`, run `npm ci --ignore-scripts` in that checkout
 first. The merge check compiles TypeScript and tests the CDK templates.
 For `GeeBackendService`, it runs the offline website, DEV worker and DEV web
