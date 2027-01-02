@@ -95,11 +95,18 @@ test('a missing sibling checkout names the project before Git or Java runs', t =
 
 test('check the candidate repository and stop when any test fails', () => {
   for (const repo of ['GeeBackendService', 'GeeAwsInfrastructureCDK', 'GeeAgentMCP', 'GeeFrontendWebApplication',
-    'GeeTestingPlatform', 'GeeAgentPatientJourneyTests', 'GeeAgentIntegrationTests', 'GeeDeveloperTools']) {
+    'GeeTestingPlatform', 'GeeAgentPatientJourneyTests', 'GeeAgentIntegrationTests', 'GeeDeveloperTools',
+    'GeeTechnicalDocumentation']) {
     const calls = []
     runChecks(repo, 'lib', (...args) => calls.push(args))
     assert.deepEqual(calls[0], ['java', 'test/ScriptTests.java', '../' + repo])
     assert.deepEqual(calls[1], ['java', 'test/JavaCoverage.java', 'lib', repo])
+    const docs = [
+      ['node', '../GeeTechnicalDocumentation/documentation/scripts/check-docs.mjs'],
+      ['node', '../GeeTechnicalDocumentation/documentation/scripts/request-flow.mjs', '--check']
+    ]
+    assert.deepEqual(calls.filter(call => call.some(arg => arg.includes('/documentation/scripts/'))),
+      repo === 'GeeTechnicalDocumentation' ? docs : [])
     assert.equal(calls.some(call => call.includes('modules/source-finder.browser.mjs')),
       repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform')
     assert.equal(needsBackend(repo), ['GeeAgentIntegrationTests', 'GeeAgentPatientJourneyTests'].includes(repo))

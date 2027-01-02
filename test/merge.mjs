@@ -50,6 +50,12 @@ export function runChecks(repo, lib, run) {
   if (repo === 'GeeDeveloperTools') {
     run('npm', '--prefix', '../GeeDeveloperTools', 'test')
   }
+  if (repo === 'GeeTechnicalDocumentation') {
+    // These scripts resolve their assets relative to the reviewed checkout.
+    // Without --check the request diagram generator would rewrite the files.
+    run('node', '../GeeTechnicalDocumentation/documentation/scripts/check-docs.mjs')
+    run('node', '../GeeTechnicalDocumentation/documentation/scripts/request-flow.mjs', '--check')
+  }
   if (repo === journeys) {
     run('node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs')
   }
