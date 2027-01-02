@@ -27,6 +27,7 @@
     "test:agent": "node run.cjs agent"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright": "1.62.1"
   }
 }

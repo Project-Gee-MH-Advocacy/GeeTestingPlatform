@@ -12,6 +12,8 @@ const context = 'Gee / merge tests'
 const journeys = 'GeeAgentPatientJourneyTests'
 const integration = 'GeeAgentIntegrationTests'
 export const needsBackend = repo => repo === journeys || repo === integration
+export const dependencies = repo => repo === 'GeeBackendService' ? [integration, journeys]
+  : needsBackend(repo) ? ['GeeBackendService'] : []
 const repos = new Set(['GeeAgentBusinessLogicImpl', 'GeeAgentFactChecker', 'GeeAgentMCP', 'GeeAgentOrchestrator',
   integration, journeys, 'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeDeveloperTools',
   'GeeFrontendWebApplication',
@@ -46,6 +48,7 @@ export function runChecks(repo, lib, run) {
   }
   if (repo === 'GeeBackendService') {
     run('node', '--test', 'ci/site-release.test.cjs', 'ci/dev-workers/test.cjs', 'ci/dev-web/deploy.test.cjs')
+    run('node', 'test/patient.mjs')
   }
   if (repo === 'GeeDeveloperTools') {
     run('npm', '--prefix', '../GeeDeveloperTools', 'test')
@@ -63,7 +66,7 @@ export function runChecks(repo, lib, run) {
     run('node', '../GeeAgentIntegrationTests/test/run.mjs')
   }
   if (repo === 'GeeTestingPlatform') {
-    run('node', '--test', 'test/merge.test.mjs', 'test/runner.test.mjs')
+    run('node', '--test', 'test/merge.test.mjs', 'test/runner.test.mjs', 'test/patient.test.mjs')
     run('node', 'web/run.cjs')
   }
   if (repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform') {
@@ -72,12 +75,12 @@ export function runChecks(repo, lib, run) {
   }
 }
 
-export function publish(inspect, check, report, backend = null) {
+export function publish(inspect, check, report, inputs = []) {
   const verify = () => {
     const base = inspect()
-    if (backend) {
-      assert.equal(backend.checkout(), backend.sha, 'Backend changed during tests')
-      assert.equal(backend.main(), backend.sha, 'Run tests against the current GeeBackendService main')
+    for (const input of inputs) {
+      assert.equal(input.checkout(), input.sha, input.repo + ' changed during tests')
+      assert.equal(input.main(), input.sha, 'Run tests against the current ' + input.repo + ' main')
     }
     return base
   }
@@ -90,14 +93,19 @@ export function publish(inspect, check, report, backend = null) {
     report('failure', 'Checks failed or revision changed. Review the local output.')
     throw error
   }
-  report('success', backend
-    ? 'All required tests passed with GeeBackendService ' + backend.sha
-    : 'Java coverage and script tests passed for this revision. Web checks where applicable.')
+  if (inputs.length === 2) {
+    report('success', 'Backend and patient tests passed. Integration ' + inputs[0].sha.slice(0, 12)
+      + ', journeys ' + inputs[1].sha.slice(0, 12))
+  } else {
+    report('success', inputs.length
+      ? 'All required tests passed with GeeBackendService ' + inputs[0].sha
+      : 'Java coverage and script tests passed for this revision. Web checks where applicable.')
+  }
 }
 
 // The release tests read workflow and policy files relative to the backend root.
-function runsInTarget(repo, tool) {
-  return repo === 'GeeBackendService' && tool === 'node'
+function runsInTarget(repo, tool, args) {
+  return repo === 'GeeBackendService' && tool === 'node' && args[0] === '--test'
 }
 
 function usageError(message) {
@@ -130,7 +138,7 @@ request. It requires gh and clean checkouts at the reviewed revisions.`)
     console.log(`Plan for ${repo}. No checks run or status posted.`)
     let step = 0
     runChecks(repo, 'JACOCO_LIB', (tool, ...args) => {
-      const cwd = runsInTarget(repo, tool) ? repo : 'GeeTestingPlatform'
+      const cwd = runsInTarget(repo, tool, args) ? repo : 'GeeTestingPlatform'
       console.log(`${++step}. [${cwd}]`, tool, ...args)
     })
     return
@@ -145,8 +153,10 @@ request. It requires gh and clean checkouts at the reviewed revisions.`)
     return usageError('Use the JaCoCo 0.8.16 lib directory containing jacocoagent.jar and jacococli.jar.')
   }
   const target = resolve(platform, '..', repo)
-  if (!statSync(join(target, '.git'), { throwIfNoEntry: false })) {
-    return usageError(`Expected a Git checkout named ${repo} beside GeeTestingPlatform.`)
+  for (const name of [repo, ...dependencies(repo)]) {
+    if (!statSync(resolve(platform, '..', name, '.git'), { throwIfNoEntry: false })) {
+      return usageError(`Expected a Git checkout named ${name} beside GeeTestingPlatform.`)
+    }
   }
   const lib = realpathSync(library)
   const sha = git(target, 'rev-parse', 'HEAD')
@@ -166,7 +176,7 @@ request. It requires gh and clean checkouts at the reviewed revisions.`)
       env.PLAYWRIGHT_BROWSERS_PATH ??= join(cache, 'ms-playwright')
       runChecks(repo, lib, (tool, ...args) => {
         if (tool === 'java') args.unshift('-Djava.io.tmpdir=' + home)
-        const cwd = runsInTarget(repo, tool) ? target : platform
+        const cwd = runsInTarget(repo, tool, args) ? target : platform
         execFileSync(tool === 'node' ? process.execPath : tool, args,
           { cwd, env, stdio: 'inherit', timeout: 1200000 })
       })
@@ -180,11 +190,11 @@ request. It requires gh and clean checkouts at the reviewed revisions.`)
   const api = (...args) => JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com',
     ...args], { encoding: 'utf8', timeout: 30000 }))
   const path = 'repos/' + owner + '/' + repo
-  const checkout = () => clean(resolve(platform, '..', 'GeeBackendService'))
-  const backend = needsBackend(repo) ? {
-    sha: checkout(), checkout,
-    main: () => api('repos/' + owner + '/GeeBackendService/git/ref/heads/main').object.sha
-  } : null
+  const inputs = dependencies(repo).map(name => {
+    const checkout = () => clean(resolve(platform, '..', name))
+    return { repo: name, sha: checkout(), checkout,
+      main: () => api('repos/' + owner + '/' + name + '/git/ref/heads/main').object.sha }
+  })
   publish(() => {
     assert.equal(clean(target), sha, 'Candidate changed during tests')
     assert.equal(clean(platform), runner, 'Test runner changed during tests')
@@ -197,7 +207,7 @@ request. It requires gh and clean checkouts at the reviewed revisions.`)
     assert.equal(result.state, state)
     assert.equal(result.context, context)
     console.log(context, state, sha)
-  }, backend)
+  }, inputs)
 }
 
 if (import.meta.main) main(process.argv.slice(2))

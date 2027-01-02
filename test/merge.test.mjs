@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { needsBackend, publish, runChecks, validate } from './merge.mjs'
+import { dependencies, needsBackend, publish, runChecks, validate } from './merge.mjs'
 
 function cli(...args) {
   // No git, Java or GitHub CLI available. Help and planning must work offline.
@@ -110,6 +110,8 @@ test('check the candidate repository and stop when any test fails', () => {
     assert.equal(calls.some(call => call.includes('modules/source-finder.browser.mjs')),
       repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform')
     assert.equal(needsBackend(repo), ['GeeAgentIntegrationTests', 'GeeAgentPatientJourneyTests'].includes(repo))
+    assert.deepEqual(calls.filter(call => call.includes('test/patient.mjs')),
+      repo === 'GeeBackendService' ? [['node', 'test/patient.mjs']] : [])
     assert.deepEqual(calls.filter(call => call.some(arg => arg.endsWith('/test/run.mjs'))),
       repo === 'GeeAgentIntegrationTests' ? [['node', '../GeeAgentIntegrationTests/test/run.mjs']] : [])
     assert.deepEqual(calls.filter(call => call.some(arg => arg.endsWith('journeys.test.mjs'))),
@@ -161,12 +163,12 @@ test('publish only for the same open request, repository, head and base', () => 
 
 test('only publish backend-dependent suites tested against the same current backend', () => {
   const sha = 'a'.repeat(40)
-  const backend = { sha, checkout: () => sha, main: () => sha }
+  const backend = { repo: 'GeeBackendService', sha, checkout: () => sha, main: () => sha }
   const states = []
   const run = check => publish(() => 'base', check, (state, detail) => {
     states.push(state)
     if (state === 'success') assert.ok(detail.includes(sha))
-  }, backend)
+  }, [backend])
   run(() => {})
   assert.deepEqual(states, ['pending', 'success'])
   for (const read of ['checkout', 'main']) {
@@ -177,6 +179,35 @@ test('only publish backend-dependent suites tested against the same current back
     assert.throws(() => run(() => assert.fail('stale backend ran')), /backend/i)
     assert.deepEqual(states, [])
     backend[read] = () => sha
+  }
+})
+
+test('check both suites against their current main before and after a backend run', () => {
+  const names = dependencies('GeeBackendService')
+  assert.deepEqual(names, ['GeeAgentIntegrationTests', 'GeeAgentPatientJourneyTests'])
+  for (const name of names) {
+    assert.deepEqual(dependencies(name), ['GeeBackendService'])
+    for (const source of ['checkout', 'main']) {
+      const inputs = names.map((repo, index) => {
+        const sha = String(index).repeat(40)
+        return { repo, sha, checkout: () => sha, main: () => sha }
+      })
+      const states = []
+      const run = check => publish(() => 'base', check, (state, detail) => {
+        states.push(state)
+        if (state === 'success') {
+          for (const input of inputs) assert.ok(detail.includes(input.sha.slice(0, 12)))
+        }
+      }, inputs)
+      run(() => {})
+      assert.deepEqual(states, ['pending', 'success'])
+      states.length = 0
+      assert.throws(() => run(() => { inputs.find(i => i.repo === name)[source] = () => 'stale' }), new RegExp(name))
+      assert.deepEqual(states, ['pending', 'failure'])
+      states.length = 0
+      assert.throws(() => run(() => assert.fail('stale suite ran')), new RegExp(name))
+      assert.deepEqual(states, [])
+    }
   }
 })
 
