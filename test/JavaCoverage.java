@@ -20,7 +20,8 @@ public final class JavaCoverage {
             "GeeAgentMCP", "com.projectgee.mcp.LookupTest",
             "GeeAgentOrchestrator", "com.projectgee.orchestration.OrchestrationTest",
             "GeeAgentTelemetry", "com.projectgee.telemetry.AttemptMetricsTest");
-    private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker", "GeeAgentMCP",
+    private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker",
+            "GeeAgentIntegrationTests", "GeeAgentMCP",
             "GeeAgentOrchestrator", "GeeAgentPatientJourneyTests", "GeeAgentTelemetry", "GeeAwsInfrastructureCDK",
             "GeeTestingPlatform", "GeeDeveloperTools", "GeeFrontendWebApplication", "GeeLargeLanguageModelPrompts",
             "GeePrivacySafeguards", "GeeTechnicalDocumentation", "GeeBackendService");

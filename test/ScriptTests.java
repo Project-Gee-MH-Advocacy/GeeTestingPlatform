@@ -20,7 +20,7 @@ public final class ScriptTests {
     private static final String DOCS = "documentation/";
     private static final Pattern SHELL = Pattern.compile("^#![ \\t]*[^\\r\\n]*[/ \\t](?:bash|sh)(?:[ \\t\\r\\n]|$)");
     private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker",
-            "GeeAgentMCP", "GeeAgentOrchestrator", "GeeAgentPatientJourneyTests",
+            "GeeAgentIntegrationTests", "GeeAgentMCP", "GeeAgentOrchestrator", "GeeAgentPatientJourneyTests",
             "GeeAgentTelemetry", "GeeAwsInfrastructureCDK", "GeeBackendService", "GeeDeveloperTools",
             "GeeFrontendWebApplication",
             "GeeLargeLanguageModelPrompts", "GeePrivacySafeguards", "GeeTechnicalDocumentation", "GeeTestingPlatform");

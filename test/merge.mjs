@@ -10,8 +10,10 @@ const platform = dirname(dirname(fileURLToPath(import.meta.url)))
 const owner = 'Project-Gee-MH-Advocacy'
 const context = 'Gee / merge tests'
 const journeys = 'GeeAgentPatientJourneyTests'
+const integration = 'GeeAgentIntegrationTests'
+export const needsBackend = repo => repo === journeys || repo === integration
 const repos = new Set(['GeeAgentBusinessLogicImpl', 'GeeAgentFactChecker', 'GeeAgentMCP', 'GeeAgentOrchestrator',
-  journeys, 'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeDeveloperTools',
+  integration, journeys, 'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeDeveloperTools',
   'GeeFrontendWebApplication',
   'GeeLargeLanguageModelPrompts', 'GeePrivacySafeguards', 'GeeTechnicalDocumentation', 'GeeTestingPlatform'])
 
@@ -45,6 +47,9 @@ export function runChecks(repo, lib, run) {
   if (repo === journeys) {
     run('node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs')
   }
+  if (repo === integration) {
+    run('node', '../GeeAgentIntegrationTests/test/run.mjs')
+  }
   if (repo === 'GeeTestingPlatform') {
     run('node', '--test', 'test/merge.test.mjs')
     run('node', 'web/run.cjs')
@@ -59,8 +64,8 @@ export function publish(inspect, check, report, backend = null) {
   const verify = () => {
     const base = inspect()
     if (backend) {
-      assert.equal(backend.checkout(), backend.sha, 'Backend changed during the journey tests')
-      assert.equal(backend.main(), backend.sha, 'Run journey tests against the current GeeBackendService main')
+      assert.equal(backend.checkout(), backend.sha, 'Backend changed during tests')
+      assert.equal(backend.main(), backend.sha, 'Run tests against the current GeeBackendService main')
     }
     return base
   }
@@ -74,7 +79,7 @@ export function publish(inspect, check, report, backend = null) {
     throw error
   }
   report('success', backend
-    ? 'Script and patient journey tests passed with GeeBackendService ' + backend.sha
+    ? 'All required tests passed with GeeBackendService ' + backend.sha
     : 'Java coverage and script tests passed for this revision. Web checks where applicable.')
 }
 
@@ -116,7 +121,7 @@ function main([library, repo, flag, number, ...extra]) {
     ...args], { encoding: 'utf8', timeout: 30000 }))
   const path = 'repos/' + owner + '/' + repo
   const checkout = () => clean(resolve(platform, '..', 'GeeBackendService'))
-  const backend = repo === journeys ? {
+  const backend = needsBackend(repo) ? {
     sha: checkout(), checkout,
     main: () => api('repos/' + owner + '/GeeBackendService/git/ref/heads/main').object.sha
   } : null
