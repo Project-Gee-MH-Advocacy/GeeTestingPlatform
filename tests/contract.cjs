@@ -1,5 +1,5 @@
 // Contract 6BEB2BE4. All inputs fictional. Logs contain only test IDs and observed flags.
-const {chromium}=require('playwright')
+const launch=require('../browser/launch.cjs')
 const {spawn,execFileSync}=require('node:child_process')
 const os=require('node:os')
 const {once}=require('node:events')
@@ -229,7 +229,7 @@ async function run(browser,mode,classes){
  try{
   execFileSync('java',['-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-Xlint:all','-Werror',
    '-d',classes,'Json.java','Guards.java','Adapter.java'],{cwd:__dirname,stdio:'inherit'})
-  const browser=await chromium.launch({args:['--mute-audio']})
+  const browser=await launch({args:['--mute-audio']})
   try{for(const m of ['mac','preset'])await run(browser,m,classes)}finally{await browser.close()}
  }finally{fs.rmSync(classes,{recursive:true,force:true})}
  const fails=results.filter(r=>r.flags.length)

@@ -215,6 +215,19 @@ On Linux, use `npx playwright install --with-deps chromium` if you need browser 
 Installation uses the network. The tests use local files, an in-memory service and a temporary
 loopback server. Allow Java and Node.js to bind to 127.0.0.1 for contract and beta checks.
 
+If you already have Google Chrome, you can skip the Chromium download.
+Keep the locked Playwright package and run the full suite from Bash.
+
+~~~sh
+npm ci --ignore-scripts
+GEE_USE_CHROME=1 npm test
+~~~
+
+The same option works for one suite, for example `GEE_USE_CHROME=1 node run.cjs forms`,
+and for the separate source finder check. Include the browser name and version in the review.
+If Chrome cannot start, check its installation or install Playwright Chromium and unset `GEE_USE_CHROME`.
+The runner keeps your Chrome choice in retry commands for browser suites.
+
 - **Command** — `npm run test:agent`
   - **What it checks** — [Java consumer contract](agent/README.md) for 17 synthetic requests, malformed responses and recovery
 - **Command** — `npm run test:web`

@@ -7,7 +7,9 @@ import test from 'node:test'
 
 const root = dirname(import.meta.dirname)
 function run(cwd, ...args) {
-  const result = spawnSync(process.execPath, ['run.cjs', ...args], { cwd, encoding: 'utf8', timeout: 10000 })
+  const result = spawnSync(process.execPath, ['run.cjs', ...args], {
+    cwd, env: { ...process.env, GEE_USE_CHROME: '' }, encoding: 'utf8', timeout: 10000
+  })
   assert.ifError(result.error)
   return result
 }
@@ -39,6 +41,7 @@ test('help and tool list agree with the JSON matrix without running tests', () =
     const help = run(root, flag)
     assert.equal(help.status, 0)
     assert.match(help.stdout, /--no-browser/)
+    assert.match(help.stdout, /GEE_USE_CHROME=1/)
     assert.ok(help.stdout.endsWith(list.stdout))
     assert.doesNotMatch(help.stdout, /Running /)
   }
@@ -89,4 +92,32 @@ test('a stale report cannot turn an incomplete run into a pass', t => {
   assert.match(result.stderr, /No fresh report/)
   assert.match(result.stdout, /Rerun: node run.cjs contract/)
   assert.equal(existsSync(join(dir, report)), false)
+})
+
+test('only explicit Chrome selection sets the channel and preserves launch arguments', t => {
+  const dir = fixture(t, {
+    'node_modules/playwright/index.js': 'exports.chromium = { launch: options => options }'
+  })
+  copyFileSync(join(root, 'browser/launch.cjs'), join(dir, 'launch.cjs'))
+  for (const value of ['', '0', 'true', '1']) {
+    const result = spawnSync(process.execPath, ['-e',
+      "console.log(JSON.stringify(require('./launch.cjs')({ args: ['--mute-audio'] })))"], {
+      cwd: dir, env: { GEE_USE_CHROME: value }, encoding: 'utf8', timeout: 10000
+    })
+    assert.equal(result.status, 0, result.stderr)
+    const expected = { args: ['--mute-audio'] }
+    if (value === '1') expected.channel = 'chrome'
+    assert.deepEqual(JSON.parse(result.stdout), expected)
+  }
+})
+
+test('Chrome retries retain the selection only for suites needing a browser', t => {
+  const dir = fixture(t, { 'journeys/private_form.cjs': 'process.exit(2)', 'web/run.cjs': 'process.exit(1)' })
+  for (const [suite, status, prefix] of [['forms', 2, 'GEE_USE_CHROME=1 '], ['web', 1, '']]) {
+    const result = spawnSync(process.execPath, ['run.cjs', suite], {
+      cwd: dir, env: { ...process.env, GEE_USE_CHROME: '1' }, encoding: 'utf8', timeout: 10000
+    })
+    assert.equal(result.status, status)
+    assert.ok(result.stdout.endsWith(`Rerun: ${prefix}node run.cjs ${suite}\n`))
+  }
 })
