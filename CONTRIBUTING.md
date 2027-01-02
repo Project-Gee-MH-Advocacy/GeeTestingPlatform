@@ -5,7 +5,7 @@ If you are fixing a bug, show which check fails before your change and passes af
 
 1. Fork the repository and create a branch.
 2. Pick the smallest relevant suite below. Add a test, then run that suite locally.
-3. Use `node run.cjs --list` to check requirements. Run `npm test` with Playwright Chromium installed. Without Chromium, run `node run.cjs --no-browser` with Bash and JDK 21 and record which browser checks remain open.
+3. Use `node run.cjs --list` to check requirements. Run `npm test` with Playwright Chromium or `GEE_USE_CHROME=1 npm test` with installed Chrome. Without a browser, run `node run.cjs --no-browser` with Bash and JDK 21 and record which checks remain open.
 4. Open a pull request. Include the command you ran and any checks you could not run.
 
 GitHub Actions is disabled. Run the [source finder check](modules/README.md) separately.
@@ -81,5 +81,9 @@ appeared on an observed surface. `local-POST` means a blocked input reached the 
 A guidance row includes per-reply measurements. The four structural checks and the expected-answer
 verdict are independent. `stale-context` means an interrupted topic affected a later response.
 
-If a browser cannot launch, install Chromium with the matching Playwright version.
+If Playwright is missing, run `npm ci --ignore-scripts`. For a browser that cannot start, check the launch error.
+Run `npx playwright install chromium` for the locked Playwright version or use installed Chrome as above.
+Fix the setup, then copy the printed `Rerun` command. If you switch browsers, adjust `GEE_USE_CHROME` too.
+
+A blocked run exits with code 2. A failed check exits with code 1, even if a later launch is blocked.
 Missing or incomplete results block verification. Report a failing case by ID and flag.

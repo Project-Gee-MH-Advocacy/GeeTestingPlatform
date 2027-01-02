@@ -101,7 +101,7 @@ test('only explicit Chrome selection sets the channel and preserves launch argum
   copyFileSync(join(root, 'browser/launch.cjs'), join(dir, 'launch.cjs'))
   for (const value of ['', '0', 'true', '1']) {
     const result = spawnSync(process.execPath, ['-e',
-      "console.log(JSON.stringify(require('./launch.cjs')({ args: ['--mute-audio'] })))"], {
+      "require('./launch.cjs')({ args: ['--mute-audio'] }).then(options => console.log(JSON.stringify(options)))"], {
       cwd: dir, env: { GEE_USE_CHROME: value }, encoding: 'utf8', timeout: 10000
     })
     assert.equal(result.status, 0, result.stderr)
@@ -109,6 +109,66 @@ test('only explicit Chrome selection sets the channel and preserves launch argum
     if (value === '1') expected.channel = 'chrome'
     assert.deepEqual(JSON.parse(result.stdout), expected)
   }
+})
+
+function browserFixture(t, playwright) {
+  const dir = fixture(t, {
+    'node_modules/playwright/index.js': playwright,
+    'fixtures/guided.js': '', 'journeys/fixtures/features.css': '', 'journeys/fixtures/advocacy.css': '',
+    'beta/gate.cjs': 'module.exports = () => {}', 'beta/sessions.cjs': '',
+    'beta/monitoring.sh': 'exit 0', 'beta/tls.cjs': 'module.exports = () => {}'
+  })
+  for (const file of ['browser/launch.cjs', 'journeys/private_form.cjs', 'journeys/advocacy.cjs', 'beta/run.cjs']) {
+    mkdirSync(join(dir, dirname(file)), { recursive: true })
+    copyFileSync(join(root, file), join(dir, file))
+  }
+  return dir
+}
+
+test('missing Playwright blocks browser checks and explains how to install dependencies', t => {
+  const dir = browserFixture(t, "throw Object.assign(new Error('missing'), { code: 'MODULE_NOT_FOUND' })")
+  const result = run(dir, 'forms', 'advocacy', 'beta')
+  assert.equal(result.status, 2, result.stderr)
+  assert.match(result.stderr, /npm ci --ignore-scripts/)
+  assert.match(result.stdout, /0 passed, 0 failed, 3 blocked/)
+  assert.match(result.stdout, /Rerun: node run.cjs forms advocacy beta/)
+})
+
+test('a browser that cannot open blocks checks but preserves earlier beta failures', t => {
+  const dir = browserFixture(t, "exports.chromium = { launch: async () => { throw Error('no browser') } }")
+  const blocked = run(dir, 'forms', 'advocacy', 'beta')
+  assert.equal(blocked.status, 2, blocked.stderr)
+  assert.match(blocked.stderr, /npx playwright install chromium/)
+  assert.match(blocked.stdout, /0 passed, 0 failed, 3 blocked/)
+  writeFileSync(join(dir, 'beta/gate.cjs'), "module.exports = () => { throw Error('gate failed') }")
+  const failed = run(dir, 'beta')
+  assert.equal(failed.status, 1)
+  assert.match(failed.stderr, /gate failed/)
+  assert.match(failed.stdout, /1 failed, 0 blocked/)
+})
+
+test('a broken Chrome install stays blocked without a fallback or a lost browser choice', t => {
+  const dir = browserFixture(t, `exports.chromium = { async launch(options) {
+    if (options.channel !== 'chrome') throw Error('unexpected fallback')
+    throw Error('missing chrome executable')
+  } }`)
+  const result = spawnSync(process.execPath, ['run.cjs', 'forms'], {
+    cwd: dir, env: { ...process.env, GEE_USE_CHROME: '1' }, encoding: 'utf8', timeout: 10000
+  })
+  assert.equal(result.status, 2, result.stderr)
+  assert.match(result.stderr, /Chrome could not start/)
+  assert.match(result.stderr, /missing chrome executable/)
+  assert.match(result.stdout, /Rerun: GEE_USE_CHROME=1 node run.cjs forms/)
+})
+
+test('errors after launch still fail the suite', t => {
+  const dir = browserFixture(t, `exports.chromium = { launch: async () => ({
+    newPage() { throw Error('page failed') }, close() {}
+  }) }`)
+  const result = run(dir, 'forms')
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /page failed/)
+  assert.match(result.stdout, /forms FAIL/)
 })
 
 test('Chrome retries retain the selection only for suites needing a browser', t => {
