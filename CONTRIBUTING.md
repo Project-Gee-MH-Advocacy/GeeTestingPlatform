@@ -5,7 +5,10 @@ If you are fixing a bug, show which check fails before your change and passes af
 
 1. Fork the repository and create a branch.
 2. Pick the smallest relevant suite below. Add a test, then run that suite locally.
-3. Use `node run.cjs --list` to check requirements. Run `npm test` with Playwright Chromium or `GEE_USE_CHROME=1 npm test` with installed Chrome. Without a browser, run `node run.cjs --no-browser` with Bash and JDK 21 and record which checks remain open.
+3. Use `node run.cjs --list` to see requirements. [Check your setup](README.md#check-your-setup-first) with
+   `node run.cjs --doctor`, or add suite names to check only those tools.
+   Run `npm test` with Playwright Chromium or `GEE_USE_CHROME=1 npm test` with installed Chrome.
+   Without a browser, run `node run.cjs --no-browser` with Bash and JDK 21 and record which checks remain open.
 4. Open a pull request. Include the command you ran and any checks you could not run.
 
 GitHub Actions is disabled. Run the [source finder check](modules/README.md) separately.

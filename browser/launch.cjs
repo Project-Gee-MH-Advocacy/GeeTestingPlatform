@@ -34,4 +34,5 @@ launch.reportFailure = error => {
   }
 }
 
+launch.BrowserUnavailable = BrowserUnavailable
 module.exports = launch
