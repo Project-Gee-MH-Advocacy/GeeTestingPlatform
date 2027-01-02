@@ -228,9 +228,19 @@ public final class JavaCoverage {
     }
 
     public static void main(String[] args) throws Exception {
-        if (Runtime.version().feature() != 21 || args.length != 2 ||
-                !(args[1].equals("--all") || REPOS.contains(args[1]))) {
-            throw new IllegalArgumentException("JDK 21: java test/JavaCoverage.java JACOCO_LIB --all|REPO_NAME");
+        if (Runtime.version().feature() != 21) throw new IllegalStateException("Use JDK 21");
+        if (args.length == 1 && args[0].equals("--list")) {
+            REPOS.stream().sorted().forEach(System.out::println);
+            return;
+        }
+        String usage = "Usage: java test/JavaCoverage.java JACOCO_LIB (--all | REPO_NAME)";
+        if (args.length == 1 && (args[0].equals("--help") || args[0].equals("-h"))) {
+            System.out.println(usage);
+            System.out.println("Use --list alone for repository names. JACOCO_LIB is the JaCoCo 0.8.16 lib directory.");
+            return;
+        }
+        if (args.length != 2 || !(args[1].equals("--all") || REPOS.contains(args[1]))) {
+            throw new IllegalArgumentException(usage + " or use --list alone");
         }
         Path tools = Path.of(args[0]).toRealPath();
         for (String jar : List.of("jacocoagent.jar", "jacococli.jar")) {

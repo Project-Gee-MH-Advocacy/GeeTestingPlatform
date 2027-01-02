@@ -34,6 +34,23 @@ push your branch and open a pull request against `main`. Include the local resul
 
 ## Before merging into main
 
+To see what a repository needs, start in GeeTestingPlatform with Node.js 24.
+These commands work before installing packages or setting up sibling checkouts.
+They run no tests and post no GitHub status.
+
+~~~sh
+node test/merge.mjs --help
+node test/merge.mjs --list
+node test/merge.mjs --plan GeeDeveloperTools
+~~~
+
+Use the exact name from `--list`. The preview shows each step in order,
+with its working directory in brackets. For example, the portal plan ends
+with its npm tests. To run the checks together,
+set `JACOCO_LIB` to the folder containing `jacocoagent.jar` and `jacococli.jar`,
+follow the setup below and run `node test/merge.mjs "$JACOCO_LIB" GeeDeveloperTools`.
+Exit code 2 flags a usage or setup problem before tests start.
+
 Run the [merge check](test/merge.mjs) on the reviewed commit in a clean, isolated
 checkout. Use trusted test tooling. Review changed scripts and dependencies before
 running them. A temporary home directory does not sandbox untrusted code.
@@ -95,6 +112,8 @@ successful by hand. GitHub Actions stays paused here.
 ## Test shell scripts with Java
 
 Use JDK 21, Git, Bash, Node.js 24 and jq. Run these commands here.
+Before cloning siblings, use `java test/ScriptTests.java --list` to print their names.
+Use `--help` to see how to pass a checkout path.
 
 ~~~sh
 npm run test:scripts
@@ -103,7 +122,7 @@ npm run test:scripts -- --all
 ~~~
 
 The first command checks this repo. The second checks one sibling.
-The last checks all 15 repositories in the script test list.
+The last checks every repository in the script test list.
 The [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) launcher
 uses sibling clones for its offline test. Include the backend, orchestrator, Fact Checker and prompt catalogue.
 Keep the checkouts side by side. Without the privacy repo, the telemetry
@@ -128,13 +147,15 @@ This checks behavior and pairing. It does not measure shell branch coverage.
 Use JDK 21, Node.js 24, Bash, Git, jq and an unpacked JaCoCo 0.8.16
 distribution. Pass the directory containing both `jacocoagent.jar` and
 `jacococli.jar`. Keep the repositories side by side under their GitHub names.
+Run `java test/JavaCoverage.java --list` with JDK 21 alone to see those names.
+Use `--help` to check the argument order.
 
 ~~~sh
 npm run test:coverage -- /path/to/jacoco/lib GeeTestingPlatform
 npm run test:coverage -- /path/to/jacoco/lib --all
 ~~~
 
-The first command checks one repository. The second checks all 15 locally.
+The first command checks one repository. The second checks the full list locally.
 The backend needs the pinned commits from its agent lockfile in the sibling
 checkouts. The runner never fetches them. It runs offline builds and tests,
 including the public site builders, with a temporary home directory.

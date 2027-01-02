@@ -27,12 +27,22 @@ public final class ScriptTests {
 
     public static void main(String[] args) throws Exception {
         if (Runtime.version().feature() != 21) throw new IllegalStateException("Use JDK 21");
+        if (args.length == 1 && args[0].equals("--list")) {
+            REPOS.stream().sorted().forEach(System.out::println);
+            return;
+        }
+        String usage = "Usage: java test/ScriptTests.java [--list | --all | REPO_PATH]";
+        if (args.length == 1 && (args[0].equals("--help") || args[0].equals("-h"))) {
+            System.out.println(usage);
+            System.out.println("Check this checkout by default. Use --list to see which siblings --all needs.");
+            return;
+        }
         Path here = Path.of(System.getProperty("jdk.launcher.sourcefile")).toRealPath().getParent().getParent();
         List<Path> roots = switch (args.length) {
             case 0 -> List.of(here);
             case 1 -> args[0].equals("--all") ? REPOS.stream().map(here::resolveSibling).toList()
                     : List.of(Path.of(args[0]));
-            default -> throw new IllegalArgumentException("Use java test/ScriptTests.java [--all | REPO]");
+            default -> throw new IllegalArgumentException(usage);
         };
         int count = 0;
         for (Path root : roots) count += verify(root.toRealPath());
