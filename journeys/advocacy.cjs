@@ -1,5 +1,5 @@
 // Synthetic origin and one in-memory fixture. No network, external libraries or live patient data.
-const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const launch=require('../browser/launch.cjs'),assert=require('node:assert/strict')
 const fs=require('node:fs')
 const fixture=fs.readFileSync(__dirname+'/../fixtures/guided.js','utf8')
 const css=['features','advocacy'].map(n=>fs.readFileSync(__dirname+'/fixtures/'+n+'.css','utf8')).join('\n')
@@ -7,7 +7,7 @@ const key='projectGee.dev.advocacy.v1'
 const example='Fictional passphrase for synthetic tests'
 const failures=[]
 ;(async()=>{
- const browser=await chromium.launch()
+ const browser=await launch()
  try{
  const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width:390,height:844}})
  context.setDefaultTimeout(5500)

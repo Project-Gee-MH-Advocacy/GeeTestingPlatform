@@ -35,6 +35,7 @@ if (chosen.length === 1 && ['--help', '-h', '--list'].includes(chosen[0])) {
     console.log('Usage: node run.cjs [suite ... | --no-browser | --list | --matrix]')
     console.log('Run all suites with no arguments. Use --no-browser to run only suites without Chromium.')
     console.log('Use --list for requirements or --matrix for JSON. Neither runs tests.')
+    console.log('Set GEE_USE_CHROME=1 to use installed Chrome with Playwright instead of its Chromium download.')
     console.log('Exit codes: 0 passed, 1 failed, 2 blocked or invalid selection.\n')
   }
   console.log('Suite        Requirements beyond Node.js 24 and Bash')
@@ -100,5 +101,9 @@ const passed = chosen.length - failed.length - blocked.length
 console.log('\nSuites:', passed, 'passed,', failed.length, 'failed,', blocked.length, 'blocked')
 if (failed.length) console.log('Failed:', failed.join(', '))
 if (blocked.length) console.log('Blocked:', blocked.join(', '))
-if (failed.length || blocked.length) console.log('Rerun: node run.cjs', [...failed, ...blocked].join(' '))
+const retry = [...failed, ...blocked]
+if (retry.length) {
+  const chrome = process.env.GEE_USE_CHROME === '1' && retry.some(name => suites[name].chromium)
+  console.log('Rerun:', chrome ? 'GEE_USE_CHROME=1 node run.cjs' : 'node run.cjs', retry.join(' '))
+}
 process.exitCode = failed.length ? 1 : blocked.length ? 2 : 0

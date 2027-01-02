@@ -4,7 +4,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs/promises')
 const path = require('node:path')
 const { execFileSync } = require('node:child_process')
-const { chromium } = require('playwright')
+const launch = require('../browser/launch.cjs')
 
 async function check(page, data) {
   const errors = []
@@ -109,7 +109,7 @@ async function main() {
   const input = execFileSync('bash', [path.join(__dirname, '..', 'telemetry', 'run.sh'), 'dashboard'], { encoding: 'utf8' })
   assert.doesNotMatch(input, /fictional-marker/)
   const data = JSON.parse(input)
-  const browser = await chromium.launch()
+  const browser = await launch()
   try {
     const page = await browser.newPage({ acceptDownloads: true, serviceWorkers: 'block' })
     await check(page, data)

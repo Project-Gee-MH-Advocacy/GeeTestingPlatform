@@ -1,7 +1,7 @@
 'use strict'
 
 const { execFileSync } = require('node:child_process')
-const { chromium } = require('playwright')
+const launch = require('../browser/launch.cjs')
 const { access, operator } = require('./sessions.cjs')
 
 async function check(name, fn) {
@@ -19,7 +19,7 @@ async function main() {
   await check('monitoring', () => execFileSync('bash',
     ['monitoring.sh'], { cwd: __dirname, stdio: 'inherit' }))
   await check('TLS', require('./tls.cjs'))
-  const browser = await chromium.launch()
+  const browser = await launch()
   try {
     for (const [name, test] of Object.entries({ scorecard: require('./scorecard.cjs'), access, operator })) {
       await check(name, () => test(browser))

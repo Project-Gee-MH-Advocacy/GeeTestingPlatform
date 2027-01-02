@@ -1,6 +1,6 @@
-const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=require('playwright')
+const assert=require('node:assert/strict'),path=require('node:path'),launch=require('../browser/launch.cjs')
 ;(async()=>{
- const b=await chromium.launch()
+ const b=await launch()
  try{
   for (const role of ['admin','Friend or Family Member','Medical Treatment Provider','Retained Legal Counsel']){
    const p=await b.newPage({serviceWorkers:'block'})
