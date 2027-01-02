@@ -49,8 +49,16 @@ npm run test:merge -- /path/to/jacoco/lib GeeFrontendWebApplication
 The offline check runs each script's Java test, then requires 100% Java branches
 and at least 90% lines in that repository. A repository without production Java
 still runs its script tests. Frontend and testing changes also run the assembled
-source finder in Chromium. Test changes exercise the check itself. There is no
-cloud build, deployment, automatic approval or merge.
+source finder in Chromium. Test changes exercise the check itself.
+These checks run locally and leave deployment and merging separate.
+
+For [GeeAgentPatientJourneyTests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentPatientJourneyTests),
+install the locked browser dependencies in that checkout too. Place a clean
+GeeBackendService checkout beside it. Run the merge check with
+`GeeAgentPatientJourneyTests` as the repository name to exercise the patient
+page and Java gateway in Chromium. Publishing requires the same backend
+commit at the start and end, matching GitHub's current backend main.
+The commit status includes that backend revision.
 
 After pushing a rebased branch and opening the pull request, a maintainer can
 use GitHub CLI with commit status write access. Replace 123 with the request
@@ -78,7 +86,7 @@ npm run test:scripts -- --all
 ~~~
 
 The first command checks this repo. The second checks one sibling.
-The last checks all 12 repositories in the script test list.
+The last checks all 13 repositories in the script test list.
 The [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) launcher
 uses sibling clones for its offline test. Include the backend, orchestrator, Fact Checker and prompt catalogue.
 Keep the checkouts side by side. Without the privacy repo, the telemetry
@@ -109,7 +117,7 @@ npm run test:coverage -- /path/to/jacoco/lib GeeTestingPlatform
 npm run test:coverage -- /path/to/jacoco/lib --all
 ~~~
 
-The first command checks one repository. The second checks all 12 locally.
+The first command checks one repository. The second checks all 13 locally.
 The backend needs the pinned commits from its agent lockfile in the sibling
 checkouts. The runner never fetches them. It runs offline builds and tests,
 including the public site builders, with a temporary home directory.
