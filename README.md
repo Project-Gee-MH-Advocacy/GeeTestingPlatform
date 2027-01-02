@@ -31,6 +31,42 @@ Expect four passing groups. The [web guide](web/README.md) explains what the sim
 Try adding a search phrase in [web/search.cjs](web/search.cjs). Run the same command again,
 push your branch and open a pull request against `main`. Include the local result in the pull request.
 
+## Before merging into main
+
+Run the [merge check](test/merge.mjs) on the reviewed commit in a clean, isolated
+checkout. Use trusted test tooling. Review changed scripts and dependencies before
+running them. A temporary home directory does not sandbox untrusted code.
+Use Node.js 24, JDK 21, Git, Bash, jq and JaCoCo 0.8.16. Keep sibling repositories
+under their GitHub names. The backend and business logic need the pinned history
+in those clones. For frontend and testing changes install the locked dependencies
+with `npm ci --ignore-scripts` and run `npx playwright install chromium`.
+Set `GEE_USE_CHROME=1` to use installed Chrome instead.
+
+~~~sh
+npm run test:merge -- /path/to/jacoco/lib GeeFrontendWebApplication
+~~~
+
+The offline check runs each script's Java test, then requires 100% Java branches
+and at least 90% lines in that repository. A repository without production Java
+still runs its script tests. Frontend and testing changes also run the assembled
+source finder in Chromium. Test changes exercise the check itself. There is no
+cloud build, deployment, automatic approval or merge.
+
+After pushing a rebased branch and opening the pull request, a maintainer can
+use GitHub CLI with commit status write access. Replace 123 with the request
+number and use the repository containing the reviewed commit.
+
+~~~sh
+node test/merge.mjs /path/to/jacoco/lib GeeFrontendWebApplication --publish 123
+~~~
+
+This reruns the tests and posts `Gee / merge tests` to the exact head commit.
+Only the publisher contacts GitHub. No test logs or inputs are uploaded.
+Check that the status is green and required reviews have passed before merging.
+If the head or base changed, fetch, rebase, review and test the new commit.
+If a check stopped, fix the failure and rerun it. Never mark a missing check
+successful by hand. GitHub Actions stays paused here.
+
 ## Test shell scripts with Java
 
 Use JDK 21, Git, Bash, Node.js 24 and jq. Run these commands here.

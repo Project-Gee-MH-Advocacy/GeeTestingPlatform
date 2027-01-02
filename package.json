@@ -8,6 +8,8 @@
   },
   "scripts": {
     "test": "node run.cjs",
+    "test:merge": "node test/merge.mjs",
+    "test:finder": "bash modules/check.sh && node --test modules/source-finder.browser.mjs",
     "test:scripts": "java test/ScriptTests.java",
     "test:coverage": "java test/JavaCoverage.java",
     "test:web": "node web/run.cjs",

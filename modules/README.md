@@ -35,7 +35,22 @@ The checks themselves run offline. The frontend lock verifies the two consumed J
 If a digest has moved, inspect the [lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/8cda09f8654cb2c1d92aaa38d1584e087581bdb1/modules.lock)
 and check out the indicated revisions in clean sibling clones before retrying.
 
-## 2. Interpret the result
+## 2. Check the current source finder in Chromium
+
+Use the reviewed frontend candidate or current main for this test. The historical
+fixture above predates the Enter key fix. Use the module digests in the candidate's
+lockfile. Run `npm ci --ignore-scripts`, then `npx playwright install chromium`
+and `npm run test:finder`. With Chrome already installed, use
+`GEE_USE_CHROME=1 npm run test:finder` after installing the locked dependencies.
+
+The [browser test](source-finder.browser.mjs) serves the built files in memory.
+It checks 320, 390, 768, 1024 and 1440 pixel widths. A held Enter must leave
+the confirmation open. A new press applies the choice. Clear returns focus
+to search. The four links and help remain available without JavaScript.
+Unexpected requests fail the test. This does not test physical phone keyboards
+or screen readers.
+
+## 3. Interpret the result
 
 Expect 18 routing tests and nine privacy tests, the aggregate counter check, three search tests,
 five guide attempts and two [page checks](source-finder.test.mjs). A failure stops the runner.
