@@ -21,7 +21,8 @@ public final class ScriptTests {
     private static final Pattern SHELL = Pattern.compile("^#![ \\t]*[^\\r\\n]*[/ \\t](?:bash|sh)(?:[ \\t\\r\\n]|$)");
     private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker",
             "GeeAgentMCP", "GeeAgentOrchestrator", "GeeAgentPatientJourneyTests",
-            "GeeAgentTelemetry", "GeeAwsInfrastructureCDK", "GeeBackendService", "GeeFrontendWebApplication",
+            "GeeAgentTelemetry", "GeeAwsInfrastructureCDK", "GeeBackendService", "GeeDeveloperTools",
+            "GeeFrontendWebApplication",
             "GeeLargeLanguageModelPrompts", "GeePrivacySafeguards", "GeeTechnicalDocumentation", "GeeTestingPlatform");
 
     public static void main(String[] args) throws Exception {

@@ -11,7 +11,8 @@ const owner = 'Project-Gee-MH-Advocacy'
 const context = 'Gee / merge tests'
 const journeys = 'GeeAgentPatientJourneyTests'
 const repos = new Set(['GeeAgentBusinessLogicImpl', 'GeeAgentFactChecker', 'GeeAgentMCP', 'GeeAgentOrchestrator',
-  journeys, 'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeFrontendWebApplication',
+  journeys, 'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeDeveloperTools',
+  'GeeFrontendWebApplication',
   'GeeLargeLanguageModelPrompts', 'GeePrivacySafeguards', 'GeeTechnicalDocumentation', 'GeeTestingPlatform'])
 
 function git(cwd, ...args) {
@@ -38,6 +39,9 @@ export function runChecks(repo, lib, run) {
   assert.ok(repos.has(repo), 'Unknown Project Gee repository')
   run('java', 'test/ScriptTests.java', '../' + repo)
   run('java', 'test/JavaCoverage.java', lib, repo)
+  if (repo === 'GeeDeveloperTools') {
+    run('npm', '--prefix', '../GeeDeveloperTools', 'test')
+  }
   if (repo === journeys) {
     run('node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs')
   }

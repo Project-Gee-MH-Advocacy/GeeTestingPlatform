@@ -52,6 +52,12 @@ still runs its script tests. Frontend and testing changes also run the assembled
 source finder in Chromium. Test changes exercise the check itself.
 These checks run locally and leave deployment and merging separate.
 
+For [GeeDeveloperTools](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools),
+install the locked dependencies in that checkout with `npm ci --ignore-scripts`.
+Install Chromium or set `GEE_USE_CHROME=1` as above. Use `GeeDeveloperTools`
+as the repository name to run the offline portal and AWS template tests.
+These checks use simulated GitHub and site responses and never deploy.
+
 For [GeeAgentPatientJourneyTests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentPatientJourneyTests),
 install the locked browser dependencies in that checkout too. Place a clean
 GeeBackendService checkout beside it. Run the merge check with
