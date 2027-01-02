@@ -1,5 +1,5 @@
 // Exercise the assembled DEV script in a browser. Only fictional inputs and test IDs.
-const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict')
+const launch=require('../browser/launch.cjs'),fs=require('node:fs'),assert=require('node:assert/strict')
 const script=fs.readFileSync(require('node:path').join(__dirname,'../fixtures/guided.js'),'utf8')
 const topics={
  rights:['My rights','notice,advisor,hearing','notice','rights notice'],
@@ -148,7 +148,7 @@ async function boundaries(b){
  console.log('Source integrity, idle clear, draft erasure and absolute expiry passed')
 }
 ;(async()=>{
- const b=await chromium.launch()
+ const b=await launch()
  try{
   await boundaries(b)
   await Promise.all(Object.keys(topics).map(k=>exercise(b,k)))

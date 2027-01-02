@@ -1,6 +1,6 @@
 'use strict'
 
-const { chromium } = require('playwright')
+const launch = require('./launch.cjs')
 const suites = {
   monitor: require('./monitor.cjs'),
   sources: require('./sources.cjs'),
@@ -9,7 +9,7 @@ const suites = {
 }
 
 async function main() {
-  const browser = await chromium.launch({ args: ['--mute-audio'] })
+  const browser = await launch({ args: ['--mute-audio'] })
   try {
     for (const [name, check] of Object.entries(suites)) {
       console.log('Running browser suite', name)

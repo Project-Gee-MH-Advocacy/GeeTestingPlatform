@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { chromium } from 'playwright'
+import launch from '../browser/launch.cjs'
 
 const origin = 'http://127.0.0.1'
 const assets = new Map()
@@ -14,7 +14,7 @@ for (const file of ['index.html', 'style.css', 'src/page.mjs', 'src/guide.mjs',
 }
 
 test('source finder works in a real browser without sending input', async t => {
-  const browser = await chromium.launch(process.env.GEE_USE_CHROME === '1' ? { channel: 'chrome' } : {})
+  const browser = await launch()
   t.after(() => browser.close())
 
   async function open(width, javaScriptEnabled = true) {
