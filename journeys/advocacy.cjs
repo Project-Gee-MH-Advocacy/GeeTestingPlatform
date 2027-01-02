@@ -221,4 +221,4 @@ const failures=[]
  console.log('PASS · five journeys, six sources, 243 letter variants, encrypted plan, stale source and responsive layouts')
  console.log('PASS · keyboard, encrypted plan reopen and replacement, idle passphrase cleanup and session expiry')
  }finally{await browser.close()}
-})().catch(e=>{console.error(e);process.exitCode=1})
+})().catch(launch.reportFailure)

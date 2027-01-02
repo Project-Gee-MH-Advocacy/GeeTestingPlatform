@@ -35,4 +35,4 @@ const assert=require('node:assert/strict'),path=require('node:path'),launch=requ
   }
   console.log('Four private browser flows passed against simulated responses')
  } finally {await b.close()}
-})()
+})().catch(launch.reportFailure)
