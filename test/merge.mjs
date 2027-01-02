@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url'
 const platform = dirname(dirname(fileURLToPath(import.meta.url)))
 const owner = 'Project-Gee-MH-Advocacy'
 const context = 'Gee / merge tests'
+const journeys = 'GeeAgentPatientJourneyTests'
 const repos = new Set(['GeeAgentBusinessLogicImpl', 'GeeAgentFactChecker', 'GeeAgentMCP', 'GeeAgentOrchestrator',
-  'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeFrontendWebApplication',
+  journeys, 'GeeAgentTelemetry', 'GeeAwsInfrastructureCDK', 'GeeBackendService', 'GeeFrontendWebApplication',
   'GeeLargeLanguageModelPrompts', 'GeePrivacySafeguards', 'GeeTechnicalDocumentation', 'GeeTestingPlatform'])
 
 function git(cwd, ...args) {
@@ -37,6 +38,9 @@ export function runChecks(repo, lib, run) {
   assert.ok(repos.has(repo), 'Unknown Project Gee repository')
   run('java', 'test/ScriptTests.java', '../' + repo)
   run('java', 'test/JavaCoverage.java', lib, repo)
+  if (repo === journeys) {
+    run('node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs')
+  }
   if (repo === 'GeeTestingPlatform') {
     run('node', '--test', 'test/merge.test.mjs')
     run('node', 'web/run.cjs')
@@ -47,17 +51,27 @@ export function runChecks(repo, lib, run) {
   }
 }
 
-export function publish(inspect, check, report) {
-  const base = inspect()
+export function publish(inspect, check, report, backend = null) {
+  const verify = () => {
+    const base = inspect()
+    if (backend) {
+      assert.equal(backend.checkout(), backend.sha, 'Backend changed during the journey tests')
+      assert.equal(backend.main(), backend.sha, 'Run journey tests against the current GeeBackendService main')
+    }
+    return base
+  }
+  const base = verify()
   report('pending', 'Running local checks on the reviewed commit')
   try {
     check()
-    assert.equal(inspect(), base, 'Base changed during checks. Rebase and rerun.')
+    assert.equal(verify(), base, 'Base changed during checks. Rebase and rerun.')
   } catch (error) {
     report('failure', 'Checks failed or revision changed. Review the local output.')
     throw error
   }
-  report('success', 'Java coverage and script tests passed for this revision. Web checks where applicable.')
+  report('success', backend
+    ? 'Script and patient journey tests passed with GeeBackendService ' + backend.sha
+    : 'Java coverage and script tests passed for this revision. Web checks where applicable.')
 }
 
 function main([library, repo, flag, number, ...extra]) {
@@ -97,6 +111,11 @@ function main([library, repo, flag, number, ...extra]) {
   const api = (...args) => JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com',
     ...args], { encoding: 'utf8', timeout: 30000 }))
   const path = 'repos/' + owner + '/' + repo
+  const checkout = () => clean(resolve(platform, '..', 'GeeBackendService'))
+  const backend = repo === journeys ? {
+    sha: checkout(), checkout,
+    main: () => api('repos/' + owner + '/GeeBackendService/git/ref/heads/main').object.sha
+  } : null
   publish(() => {
     assert.equal(clean(target), sha, 'Candidate changed during tests')
     assert.equal(clean(platform), runner, 'Test runner changed during tests')
@@ -109,7 +128,7 @@ function main([library, repo, flag, number, ...extra]) {
     assert.equal(result.state, state)
     assert.equal(result.context, context)
     console.log(context, state, sha)
-  })
+  }, backend)
 }
 
 if (import.meta.main) main(process.argv.slice(2))

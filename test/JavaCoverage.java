@@ -21,7 +21,7 @@ public final class JavaCoverage {
             "GeeAgentOrchestrator", "com.projectgee.orchestration.OrchestrationTest",
             "GeeAgentTelemetry", "com.projectgee.telemetry.AttemptMetricsTest");
     private static final List<String> REPOS = List.of("GeeAgentBusinessLogicImpl", "GeeAgentFactChecker", "GeeAgentMCP",
-            "GeeAgentOrchestrator", "GeeAgentTelemetry", "GeeAwsInfrastructureCDK",
+            "GeeAgentOrchestrator", "GeeAgentPatientJourneyTests", "GeeAgentTelemetry", "GeeAwsInfrastructureCDK",
             "GeeTestingPlatform", "GeeFrontendWebApplication", "GeeLargeLanguageModelPrompts",
             "GeePrivacySafeguards", "GeeTechnicalDocumentation", "GeeBackendService");
     private final Path root, tools, work;

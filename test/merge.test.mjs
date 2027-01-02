@@ -6,14 +6,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { publish, runChecks, validate } from './merge.mjs'
 
-test('check the candidate repository and stop when either test fails', () => {
-  for (const repo of ['GeeBackendService', 'GeeAgentMCP', 'GeeFrontendWebApplication', 'GeeTestingPlatform']) {
+test('check the candidate repository and stop when any test fails', () => {
+  for (const repo of ['GeeBackendService', 'GeeAgentMCP', 'GeeFrontendWebApplication', 'GeeTestingPlatform',
+    'GeeAgentPatientJourneyTests']) {
     const calls = []
     runChecks(repo, 'lib', (...args) => calls.push(args))
     assert.deepEqual(calls[0], ['java', 'test/ScriptTests.java', '../' + repo])
     assert.deepEqual(calls[1], ['java', 'test/JavaCoverage.java', 'lib', repo])
     assert.equal(calls.some(call => call.includes('modules/source-finder.browser.mjs')),
       repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform')
+    assert.deepEqual(calls.filter(call => call.some(arg => arg.endsWith('journeys.test.mjs'))),
+      repo === 'GeeAgentPatientJourneyTests'
+        ? [['node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs']] : [])
     assert.ok(calls.every(([command]) => ['java', 'node', 'bash'].includes(command)))
     for (let fail = 0; fail < calls.length; fail++) {
       let step = 0
@@ -50,6 +54,27 @@ test('publish only for the same open request, repository, head and base', () => 
   states.length = 0
   assert.throws(() => publish(inspect, () => {}, report))
   assert.deepEqual(states, [])
+})
+
+test('only publish journeys tested against the same current backend', () => {
+  const sha = 'a'.repeat(40)
+  const backend = { sha, checkout: () => sha, main: () => sha }
+  const states = []
+  const run = check => publish(() => 'base', check, (state, detail) => {
+    states.push(state)
+    if (state === 'success') assert.ok(detail.includes(sha))
+  }, backend)
+  run(() => {})
+  assert.deepEqual(states, ['pending', 'success'])
+  for (const read of ['checkout', 'main']) {
+    states.length = 0
+    assert.throws(() => run(() => { backend[read] = () => 'b'.repeat(40) }), /backend/i)
+    assert.deepEqual(states, ['pending', 'failure'])
+    states.length = 0
+    assert.throws(() => run(() => assert.fail('stale backend ran')), /backend/i)
+    assert.deepEqual(states, [])
+    backend[read] = () => sha
+  }
 })
 
 test('real script runner rejects unpaired scripts, including extensionless launchers', () => {
