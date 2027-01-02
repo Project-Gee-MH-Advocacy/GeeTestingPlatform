@@ -51,7 +51,7 @@ export function runChecks(repo, lib, run) {
     run('node', '../GeeAgentIntegrationTests/test/run.mjs')
   }
   if (repo === 'GeeTestingPlatform') {
-    run('node', '--test', 'test/merge.test.mjs')
+    run('node', '--test', 'test/merge.test.mjs', 'test/runner.test.mjs')
     run('node', 'web/run.cjs')
   }
   if (repo === 'GeeFrontendWebApplication' || repo === 'GeeTestingPlatform') {
