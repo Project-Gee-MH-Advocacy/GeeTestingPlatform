@@ -8,7 +8,7 @@ import { publish, runChecks, validate } from './merge.mjs'
 
 test('check the candidate repository and stop when any test fails', () => {
   for (const repo of ['GeeBackendService', 'GeeAgentMCP', 'GeeFrontendWebApplication', 'GeeTestingPlatform',
-    'GeeAgentPatientJourneyTests']) {
+    'GeeAgentPatientJourneyTests', 'GeeDeveloperTools']) {
     const calls = []
     runChecks(repo, 'lib', (...args) => calls.push(args))
     assert.deepEqual(calls[0], ['java', 'test/ScriptTests.java', '../' + repo])
@@ -18,7 +18,9 @@ test('check the candidate repository and stop when any test fails', () => {
     assert.deepEqual(calls.filter(call => call.some(arg => arg.endsWith('journeys.test.mjs'))),
       repo === 'GeeAgentPatientJourneyTests'
         ? [['node', '--test', '../GeeAgentPatientJourneyTests/test/journeys.test.mjs']] : [])
-    assert.ok(calls.every(([command]) => ['java', 'node', 'bash'].includes(command)))
+    assert.deepEqual(calls.filter(([command]) => command === 'npm'), repo === 'GeeDeveloperTools'
+      ? [['npm', '--prefix', '../GeeDeveloperTools', 'test']] : [])
+    assert.ok(calls.every(([command]) => ['java', 'node', 'bash', 'npm'].includes(command)))
     for (let fail = 0; fail < calls.length; fail++) {
       let step = 0
       const states = []
